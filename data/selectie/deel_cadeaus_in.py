@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from doelgroep import product_audience
+from handmatige_controle import AGE_LIMITS, CATEGORIES, SECOND_CATEGORIES
 
 DIRECTORY = Path(__file__).parent
 # Specific Shopify categories go before broad parent categories.
@@ -227,11 +228,14 @@ def categorize(row):
              or re.search(TITLE_CONTEXTS[category], path, re.IGNORECASE)]
     if not source and not clues:
         raise ValueError(f'No category for {row["product_id"]}: {path}')
-    reviewed = REVIEWED_CATEGORIES.get(row['product_id'])
+    corrected = CATEGORIES.get(row['product_id'])
+    reviewed = corrected or REVIEWED_CATEGORIES.get(row['product_id'])
     primary = reviewed or (clues[0] if clues else source[0])
     product_details = f'{path}\n{title}'
     secondary = [category for main, category, pattern in SECONDARY_RULES
                  if main == primary and re.search(pattern, product_details, re.IGNORECASE)]
+    if row['product_id'] in SECOND_CATEGORIES:
+        secondary = [SECOND_CATEGORIES[row['product_id']]]
     categories = [primary, *dict.fromkeys(secondary)][:5]
     weights = {
         1: [100], 2: [80, 20], 3: [70, 20, 10],
@@ -244,11 +248,12 @@ def categorize(row):
         review.append('brede categorie')
     if row['product_id'] in REVIEWED_EXCLUSIONS:
         review.append(f'ongeschikt voor cadeauadvies: {REVIEWED_EXCLUSIONS[row["product_id"]]}')
-    if source and clues and source[0] != primary and source[0] not in secondary:
+    # These warnings ask for a manual check, which a corrected product has already had.
+    if not corrected and source and clues and source[0] != primary and source[0] not in secondary:
         review.append('titel wijkt af van Shopify-categorie')
     if len(clues) > len(categories):
         review.append('meerdere categorieën mogelijk op basis van titel')
-    if title_matches != clues:
+    if not corrected and title_matches != clues:
         review.append('titelterm heeft een andere betekenis binnen de Shopify-categorie')
     leaf = path.rsplit(' > ', maxsplit=1)[-1]
     accessory = bool(ACCESSORY_PATH.search(leaf) or re.search(
@@ -256,6 +261,7 @@ def categorize(row):
     if accessory:
         review.append('accessoire of onderdeel; controleer of het los geschikt is als cadeau')
     audience = product_audience(row, primary)
+    minimum, maximum = AGE_LIMITS.get(row['product_id'], (audience.minimum, audience.maximum))
     if audience.review:
         review.append('leeftijdsdoelgroep controleren')
     return {
@@ -263,8 +269,8 @@ def categorize(row):
         'titel': title,
         'originele_categorie': path,
         'categoriegewichten_pct': dict(zip(categories, weights)),
-        'leeftijd_min': audience.minimum,
-        'leeftijd_max': audience.maximum,
+        'leeftijd_min': minimum,
+        'leeftijd_max': maximum,
         'controlepunten': review,
     }
 

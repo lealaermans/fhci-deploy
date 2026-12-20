@@ -5,7 +5,7 @@ import rawShopifyGifts from '../data/shopify-gifts-all.json';
 import { questions } from '../data/questions';
 import { parseGifts } from '../services/gifts/validateGift';
 import type { AboutRecipient, Answers, Gift } from '../types';
-import { giftFits, hobbyPicks } from './about';
+import { giftFits, hobbyPicks, productPreferenceFitsAge } from './about';
 import { rankGifts } from './scoring';
 import { allPicks, productLabelProfile } from './profile';
 import { sum, toVector } from './vector';
@@ -58,14 +58,14 @@ describe('rankGifts with info about the recipient', () => {
 
   it('uses hobbies before any answer and only offers gifts with a product-label match', () => {
     const ranked = rankGifts(gifts, questions, {}, about({ hobbyIds: ['reading'] }));
-    expect(ranked.map(({ gift }) => gift.primaryGiftCategory)).toEqual(['Kinderboeken', 'Kinderboeken']);
+    expect(ranked.map(({ gift }) => gift.id)).toEqual(['book-box', 'animal-encyclopedia']);
     expect(ranked[0].reasons[0].optionLabel).toBe('Lezen');
   });
 
   it('ranks a repeated outdoor preference above an earlier reading hobby', () => {
     const allOutdoors: Answers = { 'q-free-time': 'outside', 'q-hobby': 'team-sport', 'q-holiday': 'adventure' };
     const ranked = rankGifts(gifts, questions, allOutdoors, about({ hobbyIds: ['reading', 'outdoors'] }));
-    expect(ranked[0].gift.primaryGiftCategory).toBe('Kamperen & wandelen');
+    expect(ranked[0].gift.id).toBe('camping-set');
   });
 });
 
@@ -79,12 +79,17 @@ describe('age-aware product preferences', () => {
     const answers = { 'q-evening': 'book', 'q-hobby': 'instrument' };
     const adultProfile = productLabelProfile(allPicks(questions, answers, adult));
     const childProfile = productLabelProfile(allPicks(questions, answers, youngChild));
-    expect(adultProfile.Boeken).toBeGreaterThan(0);
-    expect(adultProfile.Muziekinstrumenten).toBeGreaterThan(0);
-    expect(adultProfile).not.toHaveProperty('Kinderboeken');
-    expect(adultProfile).not.toHaveProperty('Muzikaal speelgoed');
-    expect(childProfile.Kinderboeken).toBeGreaterThan(0);
-    expect(childProfile['Muzikaal speelgoed']).toBeGreaterThan(0);
+    expect(adultProfile.Lezen).toBeGreaterThan(0);
+    expect(adultProfile['Instrument spelen']).toBeGreaterThan(0);
+    expect(childProfile).toEqual(adultProfile);
+    expect(productPreferenceFitsAge('Baby & peuter', '0-5')).toBe(true);
+    expect(productPreferenceFitsAge('Baby & peuter', '25-39')).toBe(false);
+  });
+
+  it('keeps every children’s book and musical toy away from adults, now that they share interests with adult gifts', () => {
+    const childish = gifts.filter((gift) => ['Kinderboeken', 'Muzikaal speelgoed'].includes(gift.primaryGiftCategory ?? ''));
+    expect(childish.length).toBeGreaterThan(10);
+    for (const match of childish) expect(giftFits(match, adult), match.id).toBe(false);
   });
 
   it('rejects the board book and confirmed children’s toys for an adult without a budget limit', () => {

@@ -30,4 +30,20 @@ describe('Shopify test catalogs', () => {
       expect(gift.name, gift.id).not.toMatch(/[⁇�]|…|\.{3}/);
     }
   });
+
+  it('never offers adult products to children', async () => {
+    vi.stubEnv('MODE', 'shopify-all');
+    const gifts = await (await import('./index')).giftRepository.getAll();
+    const { giftFits } = await import('../../engine/about');
+    const children = ['0-5', '6-9', '10-12', '13-17'];
+
+    const adultOnly = gifts.filter((gift) => /alleen voor volwassenen|voor volwassenen\.|\bcbd\b|\bthc\b/i.test(gift.description)
+      || ['Rookaccessoires', 'Keukenmessen & slijpen'].includes(gift.primaryGiftCategory ?? ''));
+    expect(adultOnly.length).toBeGreaterThan(10);
+    for (const gift of adultOnly) {
+      for (const ageGroupId of children) {
+        expect(giftFits(gift, { ageGroupId, budgetMax: null, hobbyIds: [] } as never), `${gift.id} ${ageGroupId}`).toBe(false);
+      }
+    }
+  });
 });

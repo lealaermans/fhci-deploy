@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import rawGifts from '../../data/gifts.json';
+import interests from '../../data/interests.json';
+import { productPreferences } from '../../data/productPreferences';
+import rawAllShopifyGifts from '../../data/shopify-gifts-all.json';
 import rawShopifyGifts from '../../data/shopify-gifts.json';
 import { questions } from '../../data/questions';
 import { isCategoryId } from '../../data/categories';
@@ -34,6 +37,30 @@ describe('Shopify gift data', () => {
       ));
       expect(gift.categories).toEqual({});
     }
+  });
+
+  it('shows only interests from the agreed list, at most three per gift, adding up to 100%', () => {
+    for (const { id, productLabelWeights } of [...rawAllShopifyGifts, ...rawShopifyGifts, ...rawGifts]) {
+      const weights = Object.entries(productLabelWeights as Record<string, number>);
+      expect(weights.length, id).toBeGreaterThanOrEqual(1);
+      expect(weights.length, id).toBeLessThanOrEqual(3);
+      expect(weights.reduce((sum, [, percent]) => sum + percent, 0), id).toBe(100);
+      for (const [name] of weights) expect(interests, id).toContain(name);
+    }
+  });
+
+  it('links choices only to interests that exist, and never to “Overig”', () => {
+    for (const [choice, labels] of Object.entries(productPreferences)) {
+      for (const name of Object.keys(labels)) {
+        expect(interests, choice).toContain(name);
+        expect(name, choice).not.toBe('Overig');
+      }
+    }
+  });
+
+  it('keeps a shop category that is not one of the interests', () => {
+    const { gifts } = parseGifts([{ id: 'a', name: 'Pan', price: 5, description: '', productLabelWeights: { Koken: 100 }, primaryGiftCategory: 'Koken & keukengerei' }]);
+    expect(gifts[0].primaryGiftCategory).toBe('Koken & keukengerei');
   });
 
   it('accepts five weighted labels and rejects a sixth', () => {
