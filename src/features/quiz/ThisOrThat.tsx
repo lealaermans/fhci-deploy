@@ -8,13 +8,15 @@ interface Props {
   selectedOptionId?: string;
   onAnswer: (optionId: string) => void;
   onFlip: (optionId: string) => void;
+  /** Waiting for the next question: cards can't be clicked. */
+  busy?: boolean;
 }
 
-export function ThisOrThat({ question, recipientName, selectedOptionId, onAnswer, onFlip }: Props) {
+export function ThisOrThat({ question, recipientName, selectedOptionId, onAnswer, onFlip, busy = false }: Props) {
   const [a, b] = question.options;
   return (
-    <section className="this-or-that">
-      <h2 className="this-or-that__prompt">{question.prompt.replace('{name}', recipientName)}</h2>
+    <section className={`this-or-that ${busy ? 'is-busy' : ''}`} aria-busy={busy}>
+      <h2 className="this-or-that__prompt">{question.prompt.split('{name}').join(recipientName)}</h2>
       {/* key: flip state resets for every new question */}
       <div className="this-or-that__cards" key={question.id}>
         <OptionCard option={a} selected={selectedOptionId === a.id} onSelect={() => onAnswer(a.id)} onFlip={() => onFlip(a.id)} />

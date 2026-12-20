@@ -42,7 +42,7 @@ export function useRecommendations({ gifts, questions, answers, lastAnsweredId, 
 }
 
 /** The chart shows the strongest labels and combines the smaller slices for readability. */
-function chartShares(weights: ProductLabelWeights): ProductLabelWeights {
+export function chartShares(weights: ProductLabelWeights): ProductLabelWeights {
   const ordered = Object.entries(weights).sort(([, a], [, b]) => b - a);
   const total = ordered.reduce((sum, [, weight]) => sum + weight, 0);
   if (!total) return {};

@@ -8,7 +8,7 @@ export interface StudyEvent {
   at: string;
   ms: number;
   mode: QuizMode;
-  type: 'start' | 'about' | 'answer' | 'previous' | 'info_flip' | 'results' | 'restart';
+  type: 'start' | 'about' | 'answer' | 'previous' | 'info_flip' | 'results' | 'restart' | 'ai' | 'ai_error';
   data?: Record<string, unknown>;
 }
 

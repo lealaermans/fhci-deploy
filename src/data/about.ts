@@ -1,5 +1,5 @@
 import type { AgeGroup, Hobby } from '../types';
-import { productPreferences as labels } from './productPreferences';
+import { productPreferences as labels } from './productPreferences.js';
 
 /**
  * General questions about the recipient, asked once before the this/that questions.

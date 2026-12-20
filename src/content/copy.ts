@@ -92,6 +92,23 @@ export const copy = {
     downloadLog: 'Sessielog downloaden (onderzoek)',
   },
 
+  access: {
+    title: 'Cadeauzoeker',
+    lead: 'Deze app hoort bij een onderzoek van KU Leuven. Vul de toegangscode in die je van de onderzoekers kreeg.',
+    label: 'Toegangscode',
+    submit: 'Verder',
+    checking: 'Even controleren…',
+    wrong: 'Deze code klopt niet. Kijk ze na en probeer opnieuw.',
+    error: 'De code kon niet gecontroleerd worden. Probeer het straks opnieuw.',
+  },
+
+  claude: {
+    starting: 'Even nadenken over passende cadeaus…',
+    thinking: 'Even denken…',
+    error: 'Er ging iets mis bij het ophalen van de aanbevelingen.',
+    retry: 'Opnieuw proberen',
+  },
+
   status: {
     loading: 'Cadeaus laden…',
     error: 'De cadeaus konden niet geladen worden.',
