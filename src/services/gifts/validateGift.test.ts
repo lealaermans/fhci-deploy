@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import rawGifts from '../../data/gifts.json';
+import { interestColors } from '../../data/interestColors';
 import interests from '../../data/interests.json';
 import { productPreferences } from '../../data/productPreferences';
 import rawAllShopifyGifts from '../../data/shopify-gifts-all.json';
@@ -56,6 +57,11 @@ describe('Shopify gift data', () => {
         expect(name, choice).not.toBe('Overig');
       }
     }
+  });
+
+  it('gives every interest its own fixed colour', () => {
+    expect(Object.keys(interestColors).sort()).toEqual([...interests].sort());
+    expect(new Set(Object.values(interestColors)).size).toBe(interests.length);
   });
 
   it('keeps a shop category that is not one of the interests', () => {

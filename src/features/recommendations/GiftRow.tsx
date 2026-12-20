@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react';
-import { FlipCard } from '../../components/FlipCard';
+import { useRef } from 'react';
 import { InfoButton } from '../../components/InfoButton';
 import { copy } from '../../content/copy';
 import type { RankedGift } from '../../types';
@@ -8,14 +7,12 @@ import { GiftDetails } from './GiftDetails';
 import { GiftImage } from './GiftImage';
 import { MatchBadge } from './MatchBadge';
 import { RankChange } from './RankChange';
-import { ReasonList } from './ReasonList';
 
 /**
  * One row of the live top 3: ① [image] colour bar / TITEL (i).
- * (i) flips the row to show price + why it is recommended.
+ * Photo, name and (i) all open the same window: what the gift is about and why it is recommended.
  */
 export function GiftRow({ item }: { item: RankedGift }) {
-  const [open, setOpen] = useState(false);
   const { gift } = item;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const showGift = () => dialogRef.current?.showModal();
@@ -36,29 +33,17 @@ export function GiftRow({ item }: { item: RankedGift }) {
       >
         <GiftImage gift={gift} />
       </button>
-      <FlipCard
-        flipped={open}
-        className="gift-row__main"
-        front={
-          <>
-            <CategoryBar weights={gift.productLabelWeights ?? gift.categories} />
-            <div className="gift-row__title">
-              <button type="button" className="gift-details-trigger gift-row__name" aria-haspopup="dialog" onClick={showGift}>
-                {gift.name}
-              </button>
-              <InfoButton label={copy.live.giftInfo(gift.name)} onClick={() => setOpen(true)} />
-            </div>
-            <MatchBadge percent={item.matchPercent} delta={item.matchDelta} />
-          </>
-        }
-        back={
-          <div className="gift-row__back">
-            <ReasonList reasons={item.reasons} compact />
-            <InfoButton label={copy.quiz.flipBack} onClick={() => setOpen(false)} active />
-          </div>
-        }
-      />
-      <GiftDetails gift={gift} dialogRef={dialogRef} />
+      <div className="gift-row__main">
+        <CategoryBar weights={gift.productLabelWeights ?? gift.categories} />
+        <div className="gift-row__title">
+          <button type="button" className="gift-details-trigger gift-row__name" aria-haspopup="dialog" onClick={showGift}>
+            {gift.name}
+          </button>
+          <InfoButton label={copy.gift.info(gift.name)} onClick={showGift} opensDialog />
+        </div>
+        <MatchBadge percent={item.matchPercent} delta={item.matchDelta} />
+      </div>
+      <GiftDetails gift={gift} reasons={item.reasons} dialogRef={dialogRef} />
     </li>
   );
 }

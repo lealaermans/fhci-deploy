@@ -58,18 +58,17 @@ export const copy = {
     title: 'Je top 3 tot nu toe',
     subtitle: 'ter info',
     empty: 'Beantwoord de eerste vraag om hier je eerste suggesties te zien.',
-    giftInfo: (name: string) => `Waarom ${name}?`,
   },
 
   gift: {
     openDetails: (name: string) => `Bekijk ${name}`,
+    info: (name: string) => `Meer informatie over ${name}`,
     closeDetails: 'Sluiten',
     noMatches: 'Er zijn geen passende cadeaus binnen deze voorkeuren en dit budget.',
     match: (percent: number) => `${percent}% match`,
     matchHint: 'Hoe goed dit cadeau bij de persoon past',
     compositionLabel: 'Waar dit cadeau over gaat',
     because: (label: string) => `Omdat je “${label}” koos`,
-    becauseShort: 'Je koos:',
     price: (price: number) =>
       new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR' }).format(price),
     movement: {
@@ -86,7 +85,6 @@ export const copy = {
     profileHint: 'Op basis van je antwoorden: hoe groter het stuk, hoe sterker de interesse.',
     profileInfo: 'Wat betekent deze grafiek?',
     profileCenter: 'Interesses',
-    giftInfo: (name: string) => `Waar gaat ${name} over?`,
     restart: 'Opnieuw beginnen',
     back: 'Vorige',
     downloadLog: 'Sessielog downloaden (onderzoek)',

@@ -3,10 +3,12 @@ interface Props {
   onClick: () => void;
   active?: boolean;
   className?: string;
+  /** The button opens a window (instead of flipping a card). */
+  opensDialog?: boolean;
 }
 
 /** The round (i) from the prototype. */
-export function InfoButton({ label, onClick, active = false, className = '' }: Props) {
+export function InfoButton({ label, onClick, active = false, className = '', opensDialog = false }: Props) {
   return (
     <button
       type="button"
@@ -16,7 +18,8 @@ export function InfoButton({ label, onClick, active = false, className = '' }: P
         onClick();
       }}
       aria-label={label}
-      aria-pressed={active}
+      aria-pressed={opensDialog ? undefined : active}
+      aria-haspopup={opensDialog ? 'dialog' : undefined}
     >
       i
     </button>
