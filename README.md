@@ -6,7 +6,7 @@
 
 - `npm run dev:shopify` gebruikt geselecteerde cadeaus met een gevonden prijs.
 - `npm run dev:shopify:all` gebruikt alle geschikte cadeaus, ook met de gekozen bedragen uit de kolom `prijs_te_gebruiken_eur`.
-- `npm run dev` gebruikt de normale catalogusconfiguratie.
+- `npm run dev` doet hetzelfde als `npm run dev:shopify:all`. Voor de voorbeeldcadeaus: `npx vite`.
 
 Op de startpagina kun je in beide Shopify-modi de live of statische quiz kiezen.
 De export koppelt de prijzen uit `prijzen_werkbestand.xlsx` via de product-ID

@@ -13,6 +13,13 @@ DATA = Path(__file__).resolve().parent
 ROOT = DATA.parent.parent
 XLSX_NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 
+# Checked by hand: the shop photo does not show the gift clearly.
+UNUSABLE_PHOTOS = {
+    'shopify_00097', 'shopify_00106', 'shopify_00117', 'shopify_00145', 'shopify_00176',
+    'shopify_00251', 'shopify_00288', 'shopify_00800', 'shopify_00812', 'shopify_02111', 'shopify_02506',
+    'shopify_02574', 'shopify_02622', 'shopify_02661',
+}
+
 def read_csv(path):
     with path.open(encoding='utf-8-sig', newline='') as source:
         rows = list(csv.DictReader(source))
@@ -92,6 +99,9 @@ def build_catalog(image_directory, *, include_estimates=False):
             continue
         if not math.isfinite(price) or price <= 0 or (status == 'gevonden' and not row['winkel_url']):
             skipped['onbruikbare prijs'] += 1
+            continue
+        if product_id in UNUSABLE_PHOTOS:
+            skipped['geen bruikbare foto'] += 1
             continue
         weights = json.loads(tag['categoriegewichten_pct'])
         if not 1 <= len(weights) <= 5 or sum(weights.values()) != 100 or min(weights.values()) <= 0:

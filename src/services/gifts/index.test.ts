@@ -19,7 +19,7 @@ describe('Shopify test catalogs', () => {
     expect(expanded.length).toBeGreaterThan(small.length);
     for (const gift of small) expect(indexed.get(gift.id)).toEqual(gift);
     expect(expanded.some((gift) => gift.primaryGiftCategory === 'Verrekijkers & natuurobservatie')).toBe(true);
-    expect(indexed.get('shopify_02414')?.name).toBe('X3 Sports draadloze sportkoptelefoon met beengeleiding');
+    expect(indexed.get('shopify_02414')?.name).toBe('Draadloze sportkoptelefoon X3 Sports met beengeleiding');
     expect(indexed.get('shopify_02414')?.description).toContain('draadloze sportkoptelefoon');
     expect(indexed.get('shopify_00017')?.description).toContain('balansbal');
     for (const gift of expanded) {
