@@ -94,7 +94,22 @@ export function validateQuestion(q: ModelQuestion | undefined, history: HistoryI
   if (!ka || !kb || ka === kb) return null;
   const seen = new Set(history.flatMap((h) => [optionKey(h.a), optionKey(h.b)]));
   if (seen.has(ka) && seen.has(kb)) return null; // same question again
-  return { id: `ai-q${number}`, prompt, options: [opts[0], opts[1]], source: 'claude' };
+  const topic = clip(q.topic ?? '', 60);
+  if (topic && history.some((h) => h.topic && optionKey(h.topic) === optionKey(topic))) return null; // same subject again
+  return { id: `ai-q${number}`, prompt, options: [opts[0], opts[1]], source: 'claude', topic };
+}
+
+/** The model sometimes writes "de ontvanger" instead of {name}: make every explanation personal. */
+export function withNamePlaceholder(text: string): string {
+  return text.replace(/\b[Dd]e ontvanger\b/g, '{name}');
+}
+
+/** Did the model copy the chosen option (and not the other one)? */
+export function echoMatches(echo: string, chosen: string, other: string): boolean {
+  const e = optionKey(echo);
+  const c = optionKey(chosen);
+  const o = optionKey(other);
+  return e === c || (e.includes(c) && !e.includes(o));
 }
 
 function firstEmoji(s: string): string {
@@ -111,6 +126,7 @@ export function reserveQuestion(history: HistoryItem[]): StoredQuestion {
     prompt: q.prompt,
     options: [0, 1].map((i) => ({ id: q.options[i].id, label: q.options[i].label, emoji: q.options[i].emoji ?? '✨', info: q.options[i].info })) as StoredQuestion['options'],
     source: 'reserve',
+    topic: `${q.options[0].label} of ${q.options[1].label}`,
   };
 }
 
@@ -194,7 +210,7 @@ export function applyStart(out: StartOutput, poolIds: string[]) {
   for (const c of out.candidates) {
     if (!allowed.has(c.gift_id) || c.gift_id in weights || Object.keys(weights).length >= N_CANDIDATES) continue;
     weights[c.gift_id] = clamp(Math.round(c.weight), MIN_WEIGHT, MAX_WEIGHT);
-    if (c.reason) explanations[c.gift_id] = clip(c.reason, 300);
+    if (c.reason) explanations[c.gift_id] = withNamePlaceholder(clip(c.reason, 300));
   }
   // Model chose too few valid ids: top up from the prefilter order (marked by a low weight).
   const minimum = Math.min(10, poolIds.length);
@@ -202,7 +218,7 @@ export function applyStart(out: StartOutput, poolIds: string[]) {
     if (Object.keys(weights).length >= minimum) break;
     if (!(id in weights)) weights[id] = 20;
   }
-  for (const e of out.top_explanations) if (e.gift_id in weights && e.explanation) explanations[e.gift_id] = clip(e.explanation, 300);
+  for (const e of out.top_explanations) if (e.gift_id in weights && e.explanation) explanations[e.gift_id] = withNamePlaceholder(clip(e.explanation, 300));
   return { weights, explanations };
 }
 
@@ -231,36 +247,57 @@ export async function stepSession(prev: SessionState, choice: 0 | 1, settings: S
   const { byId } = loadCatalog(settings.catalog);
 
   const q = prev.question;
-  const item: HistoryItem = { questionId: q.id, prompt: q.prompt, a: q.options[0].label, b: q.options[1].label, chosen: choice, source: q.source };
+  const item: HistoryItem = { questionId: q.id, prompt: q.prompt, a: q.options[0].label, b: q.options[1].label, chosen: choice, source: q.source, topic: q.topic };
   const state: SessionState = structuredClone(prev);
   state.history.push(item);
   const answered = state.history.length;
   const isLast = answered >= N_QUESTIONS;
+  const chosenLabel = choice === 0 ? item.a : item.b;
+  const otherLabel = choice === 0 ? item.b : item.a;
+  const asked = (h: HistoryItem) => h.prompt.split('{name}').join('de ontvanger');
 
   const candidateLines = Object.keys(state.weights).map((id) => byId.get(id)).filter((g): g is Gift => !!g).map(asLine).join('\n');
   const system = systemStep(candidateLines, isLast);
+  const earlier = state.history.slice(0, -1);
   const prompt = [
     `PROFIEL: ${state.profile}`,
     `KANDIDATEN MET HUIDIG GEWICHT:\n${Object.entries(state.weights).map(([id, w]) => `${id} | gewicht ${w}`).join('\n')}`,
-    `VRAGEN TOT NU TOE:\n${state.history.map((h, i) => `${i + 1}. ${h.prompt.split('{name}').join('de ontvanger')} — "${h.a}" of "${h.b}" → gekozen: "${h.chosen === 0 ? h.a : h.b}"`).join('\n')}`,
-    `Dit was ${stepLabel(answered)}.${isLast ? ' Dit was de laatste vraag: bedenk geen nieuwe vraag.' : ''}`,
+    `EERDERE ANTWOORDEN (al verwerkt in de gewichten):\n${earlier.length
+      ? earlier.map((h, i) => `${i + 1}. ${asked(h)} — "${h.a}" of "${h.b}" → gekozen: "${h.chosen === 0 ? h.a : h.b}"`).join('\n')
+      : 'geen'}`,
+    ...(isLast ? [] : [`ONDERWERPEN AL GEVRAAGD: ${state.history.map((h) => h.topic || asked(h)).join('; ')}`]),
+    `LAATSTE ANTWOORD (${stepLabel(answered)}):\nVraag: ${asked(item)}\nGEKOZEN: "${chosenLabel}"\nNIET GEKOZEN: "${otherLabel}"${isLast ? '\n\nDit was de laatste vraag: bedenk geen nieuwe vraag.' : ''}`,
   ].join('\n\n');
   const base = { sessionId: state.sessionId, mode: state.mode, step: `step${answered}`, model: settings.model, promptVersion: PROMPT_VERSION };
   const t0 = Date.now();
+  const rejected: unknown[] = [];
+  let attempts = 0;
 
   try {
     if (settings.mock) throw new Error('mock');
-    const r = isLast
-      ? await callModel(settings, LastStepSchema, system, prompt, 5000)
-      : await callModel(settings, StepSchema, system, prompt, 5000);
+    // The model must first copy the chosen option. If it misread the answer, ask once more;
+    // if it is still wrong, this step falls back (weights from the wrong answer are never applied).
+    let r: ModelResult<StepOutput> | undefined;
+    while (attempts < 2) {
+      attempts++;
+      const attempt: ModelResult<StepOutput> = isLast
+        ? await callModel(settings, LastStepSchema, system, prompt, 5000)
+        : await callModel(settings, StepSchema, system, prompt, 5000);
+      if (echoMatches(attempt.output.gekozen_optie, chosenLabel, otherLabel)) {
+        r = attempt;
+        break;
+      }
+      rejected.push(attempt.output);
+    }
+    if (!r) throw new Error(`gekozen_optie klopte ${attempts} keer niet met "${chosenLabel}"`);
     const applied = applyStep(state, item, r.output);
     state.question = isLast ? null : validateQuestion((r.output as z.infer<typeof StepSchema>).next_question, state.history, answered + 1) ?? reserveQuestion(state.history);
-    return { state, log: { ...base, fallback: false, durationMs: Date.now() - t0, usage: r.usage, stopReason: r.stopReason, system, prompt, output: r.output, applied: { ...applied, question: state.question } } };
+    return { state, log: { ...base, fallback: false, durationMs: Date.now() - t0, usage: r.usage, stopReason: r.stopReason, attempts, ...(rejected.length ? { rejected } : {}), system, prompt, output: r.output, applied: { ...applied, question: state.question } } };
   } catch (e) {
     // Never block a participant: keep or nudge the weights in code, take a reserve question.
     const applied = fallbackStep(state, item, byId);
     state.question = isLast ? null : reserveQuestion(state.history);
-    return { state, log: { ...base, fallback: true, fallbackReason: reasonOf(e), durationMs: Date.now() - t0, system, prompt, applied: { ...applied, question: state.question } } };
+    return { state, log: { ...base, fallback: true, fallbackReason: reasonOf(e), durationMs: Date.now() - t0, attempts, ...(rejected.length ? { rejected } : {}), system, prompt, applied: { ...applied, question: state.question } } };
   }
 }
 
@@ -278,7 +315,7 @@ export function applyStep(state: SessionState, item: HistoryItem, out: StepOutpu
     updates.push({ giftId: u.gift_id, delta, reason: clip(u.reason, 200) });
   }
   for (const e of out.top_explanations.slice(0, N_EXPLANATIONS + 2)) {
-    if (e.gift_id in state.weights && e.explanation) state.explanations[e.gift_id] = clip(e.explanation, 300);
+    if (e.gift_id in state.weights && e.explanation) state.explanations[e.gift_id] = withNamePlaceholder(clip(e.explanation, 300));
   }
   return { updates, weights: { ...state.weights } };
 }

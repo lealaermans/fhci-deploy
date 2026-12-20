@@ -11,14 +11,14 @@ export const PREFILTER_LIMIT = 250;
 export const MAX_DELTA = 20;
 export const MIN_WEIGHT = 0;
 export const MAX_WEIGHT = 100;
-/** Number of gifts the model writes an explanation for after each answer. */
-export const N_EXPLANATIONS = 5;
+/** Number of gifts the model writes an explanation for after each answer (fewer = faster). */
+export const N_EXPLANATIONS = 3;
 
 /**
  * Bump this whenever a system prompt or a rule above changes, so every
  * logged call can be traced back to the exact prompt version (methodesectie).
  */
-export const PROMPT_VERSION = 'studie-v1-2026-12-20';
+export const PROMPT_VERSION = 'studie-v2-2026-12-20';
 
 export interface ServerSettings {
   apiKey: string | undefined;

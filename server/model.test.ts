@@ -25,7 +25,7 @@ function fakeClient(outputs: ((req: Record<string, unknown>) => unknown)[], seen
 
 const env = { ANTHROPIC_API_KEY: 'test', GIFT_CATALOG: 'shopify-all' };
 const about = { ageGroupId: '25-39', budgetMax: 50, hobbyIds: ['baking'] };
-const question = { prompt: 'Bakt {name} liever taart of brood?', rationale: 'x', option_a: { label: 'Taart', emoji: '🎂', info: 'Zoet' }, option_b: { label: 'Brood', emoji: '🍞', info: 'Hartig' } };
+const question = { topic: 'taart of brood', prompt: 'Bakt {name} liever taart of brood?', rationale: 'x', option_a: { label: 'Taart', emoji: '🎂', info: 'Zoet' }, option_b: { label: 'Brood', emoji: '🍞', info: 'Hartig' } };
 
 afterEach(() => setClientForTests(null));
 
@@ -44,7 +44,7 @@ describe('model path (fake API)', () => {
           first_question: question,
         };
       },
-      () => ({ weight_updates: [{ gift_id: ids[5], delta: 99, reason: 'koos taart' }], top_explanations: [], next_question: { ...question, option_a: { ...question.option_a, label: 'Koekjes' } } }),
+      () => ({ gekozen_optie: 'Taart', weight_updates: [{ gift_id: ids[5], delta: 99, reason: 'koos taart' }], top_explanations: [{ gift_id: ids[5], explanation: 'De ontvanger kiest taart.' }], next_question: { ...question, topic: 'zoet of hartig', option_a: { ...question.option_a, label: 'Koekjes' } } }),
     ], seen));
 
     const start = await handleApi('session/start', 'POST', { about: { ...about, name: 'Lea' }, mode: 'live' }, env);
@@ -63,7 +63,40 @@ describe('model path (fake API)', () => {
     const moved = step.ranking.find((r) => r.giftId === ids[5])!;
     expect(moved.weight).toBe(75 + 20); // 80-5 plus the clamped delta
     expect(moved.reasons[0]).toMatchObject({ optionLabel: 'Taart', contribution: 20 });
-    expect((seen[1].messages as { content: string }[])[0].content).toContain('gekozen: "Taart"');
+    const stepPrompt = (seen[1].messages as { content: string }[])[0].content;
+    expect(stepPrompt).toContain('GEKOZEN: "Taart"');
+    expect(stepPrompt).toContain('NIET GEKOZEN: "Brood"');
+    expect(stepPrompt).toContain('ONDERWERPEN AL GEVRAAGD: taart of brood');
+    expect(moved.explanation).toBe('{name} kiest taart.');
+    expect(step.log.attempts).toBe(1);
+  });
+
+  it('asks again when the model misreads the chosen option, and never applies the wrong one', async () => {
+    const seen: Record<string, unknown>[] = [];
+    let ids: string[] = [];
+    const start = (req: Record<string, unknown>) => {
+      ids = [...String((req.messages as { content: string }[])[0].content).matchAll(/^(shopify_\d+) \|/gm)].map((m) => m[1]);
+      return { profile_summary: '', candidates: ids.slice(0, 25).map((id) => ({ gift_id: id, weight: 50, reason: '' })), top_explanations: [], first_question: question };
+    };
+    const wrong = () => ({ gekozen_optie: 'Brood', weight_updates: [{ gift_id: ids[0], delta: 20, reason: 'koos brood' }], top_explanations: [], next_question: { ...question, topic: 'x' } });
+    const right = () => ({ gekozen_optie: 'Taart', weight_updates: [{ gift_id: ids[1], delta: 10, reason: 'koos taart' }], top_explanations: [], next_question: { ...question, topic: 'y' } });
+
+    // Wrong once, then right: the second answer is applied.
+    setClientForTests(fakeClient([start, wrong, right], seen));
+    let s = (await handleApi('session/start', 'POST', { about, mode: 'live' }, env)).body as SessionResponse;
+    let step = (await handleApi('session/step', 'POST', { token: s.token, choice: 0 }, env)).body as SessionResponse;
+    expect(step.log).toMatchObject({ fallback: false, attempts: 2 });
+    expect(step.log.rejected).toHaveLength(1);
+    expect(step.ranking.find((r) => r.giftId === ids[0])!.weight).toBe(50);
+    expect(step.ranking.find((r) => r.giftId === ids[1])!.weight).toBe(60);
+
+    // Wrong twice: fallback, nothing from the model applied, reserve question next.
+    setClientForTests(fakeClient([start, wrong, wrong], seen));
+    s = (await handleApi('session/start', 'POST', { about, mode: 'live' }, env)).body as SessionResponse;
+    step = (await handleApi('session/step', 'POST', { token: s.token, choice: 0 }, env)).body as SessionResponse;
+    expect(step.log).toMatchObject({ fallback: true, attempts: 2 });
+    expect(step.ranking.every((r) => r.weight === 50)).toBe(true);
+    expect(step.question?.id).toBe('q-free-time');
   });
 
   it('falls back to a reserve question when the answer is cut off', async () => {

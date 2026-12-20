@@ -13,6 +13,8 @@ export interface StoredQuestion {
   prompt: string;
   options: [StoredOption, StoredOption];
   source: 'claude' | 'reserve';
+  /** Short subject of the question, so the model doesn't ask the same thing twice. */
+  topic?: string;
 }
 
 export interface HistoryItem {
@@ -22,6 +24,7 @@ export interface HistoryItem {
   b: string;
   chosen: 0 | 1;
   source: StoredQuestion['source'];
+  topic?: string;
 }
 
 export interface SessionState {

@@ -43,7 +43,8 @@ De browser praat alleen met onze eigen API (`/api/session/start` en `/api/sessio
 1. Na het formulier (leeftijd, hobby's, budget) filtert gewone code de catalogus tot max. 250 cadeaus (`server/prefilter.ts`).
    Claude kiest daaruit 25 kandidaten met een startgewicht, schrijft uitleg bij de top 3 en bedenkt de eerste vraag.
 2. Na elk antwoord stelt Claude gewichtsaanpassingen voor, schrijft uitleg en bedenkt de volgende vraag (10 vragen in totaal).
-3. **Onze code** past de regels toe en bepaalt de top 3: aanpassing tussen −20 en +20, gewicht tussen 0 en 100, onbekende id's genegeerd, herhaalde vragen geweigerd (`server/session.ts`).
+3. **Onze code** past de regels toe en bepaalt de top 3: aanpassing tussen −20 en +20, gewicht tussen 0 en 100, onbekende id's genegeerd, herhaalde vragen of onderwerpen geweigerd (`server/session.ts`).
+   Claude moet bij elke stap eerst de gekozen optie letterlijk overnemen. Klopt die niet met wat de deelnemer koos, dan vraagt de code het één keer opnieuw. Klopt ze dan nog niet, dan wordt niets van die stap toegepast.
 4. Mislukt een call (fout, time-out, onvolledig antwoord), dan loopt de sessie door met een reservevraag uit `src/data/questions.ts`. De log markeert die stap als `fallback`.
 
 `/live` en `/static` doen exact dezelfde API-calls; enkel het live paneel verschilt.

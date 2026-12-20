@@ -46,6 +46,10 @@ export interface AiCallLog {
   prompt?: string;
   /** Raw structured output of the model. */
   output?: unknown;
+  /** Number of model calls for this step (2 = first answer was rejected and asked again). */
+  attempts?: number;
+  /** Outputs our code rejected (e.g. the model misread which option was chosen). */
+  rejected?: unknown[];
   /** What our code actually applied. */
   applied?: unknown;
 }

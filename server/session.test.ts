@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readSettings } from './config';
 import { handleApi } from './http';
-import { applyStart, applyStep, parseStartRequest, validateQuestion } from './session';
+import { applyStart, applyStep, echoMatches, parseStartRequest, validateQuestion, withNamePlaceholder } from './session';
 import type { SessionState } from './state';
 import type { SessionResponse } from '../shared/apiTypes';
 
@@ -34,6 +34,7 @@ describe('code-side rules', () => {
     const state = { weights: { a: 90, b: 5 }, reasons: {}, explanations: {} } as unknown as SessionState;
     const item = { questionId: 'q1', prompt: '', a: 'Buiten', b: 'Binnen', chosen: 0 as const, source: 'claude' as const };
     applyStep(state, item, {
+      gekozen_optie: 'Buiten',
       weight_updates: [{ gift_id: 'a', delta: 50, reason: '' }, { gift_id: 'b', delta: -30, reason: '' }, { gift_id: 'a', delta: -20, reason: '' }, { gift_id: 'x', delta: 5, reason: '' }],
       top_explanations: [],
     });
@@ -42,13 +43,23 @@ describe('code-side rules', () => {
   });
 
   it('rejects identical or repeated options and fixes the name placeholder', () => {
-    const q = (a: string, b: string, prompt = 'Wat kiest {naam}?') => ({ prompt, rationale: '', option_a: { label: a, emoji: '🌳', info: '' }, option_b: { label: b, emoji: 'x', info: '' } });
+    const q = (a: string, b: string, prompt = 'Wat kiest {naam}?', topic = '') => ({ topic, prompt, rationale: '', option_a: { label: a, emoji: '🌳', info: '' }, option_b: { label: b, emoji: 'x', info: '' } });
     expect(validateQuestion(q('Buiten', 'buiten!'), [], 1)).toBeNull();
     const history = [{ questionId: 'q', prompt: '', a: 'Thee', b: 'Koffie', chosen: 0 as const, source: 'claude' as const }];
     expect(validateQuestion(q('Koffie', 'Thee'), history, 2)).toBeNull();
     const ok = validateQuestion(q('Buiten', 'Binnen'), history, 2)!;
     expect(ok.prompt).toBe('Wat kiest {name}?');
     expect(ok.options[1].emoji).toBe('✨');
+    const withTopic = [{ ...history[0], topic: 'Soort training' }];
+    expect(validateQuestion(q('Rennen', 'Fietsen', 'Wat doet {name}?', 'soort training!'), withTopic, 2)).toBeNull();
+    expect(validateQuestion(q('Rennen', 'Fietsen', 'Wat doet {name}?', 'alleen of samen'), withTopic, 2)?.topic).toBe('alleen of samen');
+  });
+
+  it('turns "de ontvanger" into {name} and checks the copied choice', () => {
+    expect(withNamePlaceholder('De ontvanger houdt van darts, dus past dit bij de ontvanger.')).toBe('{name} houdt van darts, dus past dit bij {name}.');
+    expect(echoMatches('Uithoudingsvermogen en snelheid', 'Uithoudingsvermogen en snelheid', 'Precisie bij spelletjes')).toBe(true);
+    expect(echoMatches('GEKOZEN: "uithoudingsvermogen en snelheid"', 'Uithoudingsvermogen en snelheid', 'Precisie bij spelletjes')).toBe(true);
+    expect(echoMatches('Precisie bij spelletjes', 'Uithoudingsvermogen en snelheid', 'Precisie bij spelletjes')).toBe(false);
   });
 });
 
