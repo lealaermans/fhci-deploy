@@ -545,10 +545,35 @@ body { background: var(--page); }
 .live-panel.is-updating .gift-rows,
 .this-or-that.is-busy .this-or-that__cards { opacity: 0.55; transition: opacity 0.2s; pointer-events: none; }
 .claude-status { display: grid; gap: 1rem; justify-items: center; }
-.claude-spinner {
-  width: 2rem; height: 2rem; border-radius: 50%;
-  border: 3px solid var(--line); border-top-color: var(--text);
-  animation: claude-spin 0.9s linear infinite;
+
+/* Loading gift: a coloring page that gets colored in (features/claude/GiftLoader.tsx) */
+.gift-loader { flex: 1; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 3rem 1.5rem; text-align: center; }
+.gift-loader__art { width: min(232px, 62vw); height: auto; overflow: visible; }
+.gift-loader__ground { stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; }
+.gift-loader__lines { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linejoin: round; }
+.gift-loader__pencil { transition: opacity 200ms ease; }
+.gift-loader__pencil-lines { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linejoin: round; }
+.gift-loader__sparks path { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 12; stroke-dashoffset: 12; }
+.gift-loader__gift { transform-box: fill-box; transform-origin: 50% 100%; }
+.gift-loader__message { max-width: 28ch; font-weight: 600; font-size: 1.05rem; color: var(--text); animation: gift-loader-text 300ms ease both; }
+
+.gift-loader.is-done .gift-loader__pencil { opacity: 0; }
+.gift-loader.is-done .gift-loader__gift { animation: gift-loader-plop 420ms 280ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.gift-loader.is-done .gift-loader__sparks path { animation: gift-loader-spark 260ms 340ms ease-out forwards; }
+.gift-loader.is-done .gift-loader__sparks path:nth-child(2) { animation-delay: 390ms; }
+.gift-loader.is-done .gift-loader__sparks path:nth-child(3) { animation-delay: 440ms; }
+
+@keyframes gift-loader-plop {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.06, 0.92); }
+  70% { transform: scale(0.97, 1.05); }
+  100% { transform: scale(1, 1); }
 }
-@keyframes claude-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .claude-spinner { animation: none; } }
+@keyframes gift-loader-spark { to { stroke-dashoffset: 0; } }
+@keyframes gift-loader-text { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-loader__message { animation: none; }
+  .gift-loader.is-done .gift-loader__gift { animation: none; }
+  .gift-loader.is-done .gift-loader__sparks path { animation: none; stroke-dashoffset: 0; }
+}

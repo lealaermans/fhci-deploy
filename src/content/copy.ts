@@ -104,6 +104,16 @@ export const copy = {
 
   claude: {
     starting: 'Even nadenken over passende cadeaus…',
+    loading: {
+      label: 'Cadeaus zoeken',
+      messages: [
+        'We zoeken cadeaus die bij {name} passen.',
+        'We kiezen de beste ideeën uit de hele lijst.',
+        'We leggen per cadeau uit waarom het past.',
+        'We bedenken je eerste vraag.',
+      ],
+      late: 'Het duurt wat langer dan gewoonlijk. Nog even geduld.',
+    },
     thinking: 'Even denken…',
     error: 'Er ging iets mis bij het ophalen van de aanbevelingen.',
     retry: 'Opnieuw proberen',

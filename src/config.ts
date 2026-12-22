@@ -11,6 +11,10 @@ export const config = {
   hobbyWeight: 4,
   /** Delay before moving to the next question after clicking an option (ms), so the choice is visible. */
   advanceDelayMs: 250,
+  /** Claude version: usual duration of the first call (ms). The loading gift is colored in at this pace. */
+  loaderExpectedMs: 18000,
+  /** Claude version: how long the finished gift stays on screen before the first question (ms). */
+  loaderFinishMs: 650,
   /** Add ?research to the URL to show research tools (e.g. download session log). */
   researchQueryParam: 'research',
 } as const;

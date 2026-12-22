@@ -15,6 +15,7 @@ import { ThisOrThat } from '../quiz/ThisOrThat';
 import { LivePanel } from '../recommendations/LivePanel';
 import { chartShares } from '../recommendations/useRecommendations';
 import { ResultsScreen } from '../results/ResultsScreen';
+import { GiftLoader } from './GiftLoader';
 import { StepPrefetcher } from './stepPrefetcher';
 
 type Step = 'intro' | 'about' | 'quiz';
@@ -40,6 +41,8 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
   const [previous, setPrevious] = useState<SessionResponse | null>(null);
   const [busy, setBusy] = useState<null | { optionId?: string }>(null);
   const [error, setError] = useState<null | { retry: () => void }>(null);
+  /** First call to Claude: the loading gift is shown, and briefly finished ("done") before question 1. */
+  const [loader, setLoader] = useState<null | 'running' | 'done'>(null);
   const [showResultsOf, setShowResultsOf] = useState<SessionResponse | null>(null);
   const mounted = useRef(true);
   useEffect(() => {
@@ -74,12 +77,16 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
   }, [current, prefetcher]);
 
   const start = async (aboutInput: AboutRecipient) => {
-    setBusy({});
+    setLoader('running');
     setError(null);
     try {
       const res = await claudeApi.start({ about: aboutInput, mode });
       if (!mounted.current) return;
       logResponse(res);
+      // Let the gift finish coloring in and do its little plop before question 1 appears.
+      setLoader('done');
+      await new Promise((r) => setTimeout(r, config.loaderFinishMs));
+      if (!mounted.current) return;
       setGifts(new Map((res.gifts ?? []).map((g) => [g.id, g])));
       setCurrent(res);
       setPrevious(null);
@@ -88,7 +95,7 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
       studyLog.log(mode, 'ai_error', { step: 'start', message: e instanceof Error ? e.message : String(e) });
       setError({ retry: () => void start(aboutInput) });
     } finally {
-      if (mounted.current) setBusy(null);
+      if (mounted.current) setLoader(null);
     }
   };
 
@@ -189,7 +196,8 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
   }
 
   if (step === 'about') {
-    if (busy || error) return <StatusScreen error={error} />;
+    if (error) return <StatusScreen error={error} />;
+    if (loader) return <LoadingScreen done={loader === 'done'} recipientName={recipientName} />;
     return (
       <AboutScreen
         recipientName={recipientName}
@@ -202,7 +210,7 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
     );
   }
 
-  if (!current || !view || !about) return <StatusScreen error={error} />;
+  if (!current || !view || !about) return error ? <StatusScreen error={error} /> : <LoadingScreen done={false} recipientName={recipientName} />;
 
   if (!current.question) {
     return (
@@ -264,22 +272,27 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
   );
 }
 
-function StatusScreen({ error }: { error: null | { retry: () => void } }) {
+function StatusScreen({ error }: { error: { retry: () => void } }) {
   return (
     <Screen>
-      <div className="status claude-status" aria-live="polite">
-        {error ? (
-          <>
-            <p className="status--error">{copy.claude.error}</p>
-            <button type="button" className="btn btn--primary" onClick={error.retry}>{copy.claude.retry}</button>
-          </>
-        ) : (
-          <>
-            <span className="claude-spinner" aria-hidden />
-            <p>{copy.claude.starting}</p>
-          </>
-        )}
+      <div className="status claude-status" role="alert">
+        <p className="status--error">{copy.claude.error}</p>
+        <button type="button" className="btn btn--primary" onClick={error.retry}>{copy.claude.retry}</button>
       </div>
+    </Screen>
+  );
+}
+
+function LoadingScreen({ done, recipientName }: { done: boolean; recipientName: string }) {
+  const text = copy.claude.loading;
+  return (
+    <Screen className="screen--loading">
+      <GiftLoader
+        done={done}
+        label={text.label}
+        messages={text.messages.map((m) => fillName(m, recipientName))}
+        lateMessage={text.late}
+      />
     </Screen>
   );
 }
