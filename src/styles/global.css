@@ -582,10 +582,10 @@ body { background: var(--page); }
 .gift-loader__message { max-width: 28ch; font-weight: 600; font-size: 1.05rem; color: var(--text); animation: gift-loader-text 300ms ease both; }
 
 .gift-loader.is-done .gift-loader__pencil { opacity: 0; }
-.gift-loader.is-done .gift-loader__gift { animation: gift-loader-plop 420ms 280ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-.gift-loader.is-done .gift-loader__sparks path { animation: gift-loader-spark 260ms 340ms ease-out forwards; }
-.gift-loader.is-done .gift-loader__sparks path:nth-child(2) { animation-delay: 390ms; }
-.gift-loader.is-done .gift-loader__sparks path:nth-child(3) { animation-delay: 440ms; }
+.gift-loader.is-done .gift-loader__gift { animation: gift-loader-plop 420ms 380ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.gift-loader.is-done .gift-loader__sparks path { animation: gift-loader-spark 260ms 440ms ease-out forwards; }
+.gift-loader.is-done .gift-loader__sparks path:nth-child(2) { animation-delay: 490ms; }
+.gift-loader.is-done .gift-loader__sparks path:nth-child(3) { animation-delay: 540ms; }
 
 @keyframes gift-loader-plop {
   0% { transform: scale(1, 1); }

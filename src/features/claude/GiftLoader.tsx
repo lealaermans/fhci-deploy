@@ -14,16 +14,20 @@ interface Props {
 /*
  * A coloring page: the gift starts as a black line drawing on white paper and a small
  * pencil colors it in from the bottom up. There is no real progress to measure (it is one
- * call to Claude), so the color follows the expected waiting time, slows down, never
- * passes 92% by itself, and only fills up completely when the answer is in.
+ * call to Claude), so the color follows the expected waiting time at a calm pace: about
+ * half full at the usual waiting time, then slower and slower, never past 85% by itself.
+ * The lid and the bow are left for the end: once the answer is in, the rest fills up fast.
  */
 
 const VIEW_TOP = -6;
 const FILL_FROM = 112; // just below the box: nothing colored
 const FILL_TO = 4; // just above the bow: everything colored
-const MAX_BEFORE_DONE = 0.92;
-const FINISH_FILL_MS = 300;
-const MESSAGE_MS = 4000;
+const MAX_BEFORE_DONE = 0.85;
+/** How full the gift is at the usual waiting time (config.loaderExpectedMs). */
+const AT_EXPECTED = 0.5;
+const FINISH_FILL_MS = 400;
+const MIN_MESSAGE_MS = 3500;
+const PACE = -Math.log(1 - AT_EXPECTED / MAX_BEFORE_DONE);
 
 const ease = (x: number) => 1 - (1 - x) ** 3;
 
@@ -72,7 +76,7 @@ export function GiftLoader({ done, messages, lateMessage, label }: Props) {
 
   const elapsed = now - startedAt.current;
   const expected = config.loaderExpectedMs;
-  const waiting = MAX_BEFORE_DONE * (1 - Math.exp((-2.2 * elapsed) / expected));
+  const waiting = MAX_BEFORE_DONE * (1 - Math.exp((-PACE * elapsed) / expected));
   if (done && !doneAt.current) doneAt.current = { at: now, from: waiting };
   const progress = doneAt.current
     ? doneAt.current.from + (1 - doneAt.current.from) * ease(Math.min(1, (now - doneAt.current.at) / FINISH_FILL_MS))
@@ -84,7 +88,8 @@ export function GiftLoader({ done, messages, lateMessage, label }: Props) {
 
   // The text stops changing once the answer is in.
   const textAt = doneAt.current ? doneAt.current.at - startedAt.current : elapsed;
-  const message = textAt > expected * 1.3 ? lateMessage : messages[Math.min(Math.floor(textAt / MESSAGE_MS), messages.length - 1)];
+  const messageMs = Math.max(MIN_MESSAGE_MS, expected / messages.length);
+  const message = textAt > expected * 1.3 ? lateMessage : messages[Math.min(Math.floor(textAt / messageMs), messages.length - 1)];
 
   return (
     <div

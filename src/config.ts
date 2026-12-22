@@ -13,8 +13,8 @@ export const config = {
   advanceDelayMs: 250,
   /** Claude version: usual duration of the first call (ms). The loading gift is colored in at this pace. */
   loaderExpectedMs: 18000,
-  /** Claude version: how long the finished gift stays on screen before the first question (ms). */
-  loaderFinishMs: 650,
+  /** Claude version: time for the last fast fill + the little "ready" plop before question 1 (ms). */
+  loaderFinishMs: 800,
   /** Add ?research to the URL to show research tools (e.g. download session log). */
   researchQueryParam: 'research',
 } as const;
