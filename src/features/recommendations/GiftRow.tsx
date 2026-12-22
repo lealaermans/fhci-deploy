@@ -53,7 +53,7 @@ export function GiftRow({ item }: { item: RankedGift }) {
         }
         back={
           <div className="gift-row__back">
-            <ReasonList reasons={item.reasons} compact />
+            {item.explanation ? <p className="gift-row__explanation" title={item.explanation}>{item.explanation}</p> : <ReasonList reasons={item.reasons} compact />}
             <InfoButton label={copy.quiz.flipBack} onClick={() => setOpen(false)} active />
           </div>
         }
