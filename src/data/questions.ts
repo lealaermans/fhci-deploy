@@ -1,5 +1,5 @@
 import type { Question } from '../types';
-import { productPreferences as labels } from './productPreferences';
+import { productPreferences as labels } from './productPreferences.js';
 
 /**
  * The 10 "this or that" questions. Each option pushes the recipient profile

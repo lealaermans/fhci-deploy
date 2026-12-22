@@ -1,4 +1,4 @@
-import { isCategoryId } from '../../data/categories';
+import { isCategoryId } from '../../data/categories.js';
 import type { CategoryWeights, Gift } from '../../types';
 
 export interface GiftValidationResult {

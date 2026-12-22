@@ -559,3 +559,20 @@ body { background: var(--page); }
   .donut--wide .legend li { font-size: 0.85rem; gap: 0.5rem; }
   .donut--wide .legend__label { white-space: normal; }
 }
+
+/* ---------- Claude integration ---------- */
+.gift-row__explanation {
+  flex: 1; min-width: 0; margin: 0; font-size: 0.72rem; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.gift-result__explanation, .gift-details__text .gift-details__explanation { color: var(--text) !important; }
+.live-panel.is-updating .gift-rows,
+.this-or-that.is-busy .this-or-that__cards { opacity: 0.55; transition: opacity 0.2s; pointer-events: none; }
+.claude-status { display: grid; gap: 1rem; justify-items: center; }
+.claude-spinner {
+  width: 2rem; height: 2rem; border-radius: 50%;
+  border: 3px solid var(--line); border-top-color: var(--text);
+  animation: claude-spin 0.9s linear infinite;
+}
+@keyframes claude-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .claude-spinner { animation: none; } }

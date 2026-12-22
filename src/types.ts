@@ -81,6 +81,8 @@ export interface ScoredGift {
   matchPercent: number;
   /** The answers that contributed most, strongest first. */
   reasons: Reason[];
+  /** Explanation written by the language model (name already filled in). */
+  explanation?: string;
 }
 
 export type Movement = 'new' | 'up' | 'down' | 'same';

@@ -9,6 +9,7 @@ import { useGifts } from '../../hooks/useGifts';
 import { studyLog } from '../../services/studyLog';
 import type { Gift, QuizMode } from '../../types';
 import { AboutScreen } from '../about/AboutScreen';
+import { ClaudeQuizFlow } from '../claude/ClaudeQuizFlow';
 import { IntroScreen } from '../intro/IntroScreen';
 import { LivePanel } from '../recommendations/LivePanel';
 import { useRecommendations } from '../recommendations/useRecommendations';
@@ -22,6 +23,11 @@ import { useQuiz } from './useQuiz';
  * (donut + top 3) above the questions, so the two study conditions stay comparable.
  */
 export function QuizFlow({ mode }: { mode: QuizMode }) {
+  // Default: Claude Haiku via our backend. VITE_RECOMMENDER=local brings back the rule-based engine.
+  return import.meta.env.VITE_RECOMMENDER === 'local' ? <LocalQuizFlow mode={mode} /> : <ClaudeQuizFlow mode={mode} />;
+}
+
+function LocalQuizFlow({ mode }: { mode: QuizMode }) {
   const giftsState = useGifts();
 
   if (giftsState.status === 'loading') return <Screen><p className="status">{copy.status.loading}</p></Screen>;

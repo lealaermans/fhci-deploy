@@ -1,5 +1,5 @@
 import type { Category, CategoryId } from '../types';
-import { interestColors } from './interestColors';
+import { interestColors } from './interestColors.js';
 
 /** Order here = order in legends, bars and the donut chart. */
 export const categories: Category[] = [

@@ -45,9 +45,10 @@ export function GiftResult({ item }: { item: RankedGift }) {
         <MatchBadge percent={item.matchPercent} />
         {gift.primaryGiftCategory && <p><strong>Categorie</strong> {gift.primaryGiftCategory}</p>}
         <p>{gift.description}</p>
+        {item.explanation && <p className="gift-result__explanation">{item.explanation}</p>}
         <ReasonList reasons={item.reasons} />
       </div>
-      <GiftDetails gift={gift} reasons={item.reasons} dialogRef={dialogRef} />
+      <GiftDetails gift={gift} reasons={item.reasons} explanation={item.explanation} dialogRef={dialogRef} />
     </article>
   );
 }

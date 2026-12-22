@@ -7,11 +7,13 @@ import { ReasonList } from './ReasonList';
 interface Props {
   gift: Gift;
   reasons: Reason[];
+  /** Explanation written by the language model (Claude version only). */
+  explanation?: string;
   dialogRef: RefObject<HTMLDialogElement>;
 }
 
-/** Window with what the gift is about (bar + percentages) first, then photo, name, description and why it is recommended. */
-export function GiftDetails({ gift, reasons, dialogRef }: Props) {
+/** Window with what the gift is about (bar + percentages) first, then photo, name, description, the model's explanation (if any) and why it is recommended. */
+export function GiftDetails({ gift, reasons, explanation, dialogRef }: Props) {
   const titleId = useId();
   const weights = gift.productLabelWeights ?? gift.categories;
 
@@ -37,6 +39,7 @@ export function GiftDetails({ gift, reasons, dialogRef }: Props) {
         <div className="gift-details__text">
           <h2 id={titleId}>{gift.name}</h2>
           <p>{gift.description}</p>
+          {explanation && <p className="gift-details__explanation">{explanation}</p>}
           <ReasonList reasons={reasons} />
         </div>
       </div>

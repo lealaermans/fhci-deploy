@@ -43,7 +43,7 @@ export function GiftRow({ item }: { item: RankedGift }) {
         </div>
         <MatchBadge percent={item.matchPercent} delta={item.matchDelta} />
       </div>
-      <GiftDetails gift={gift} reasons={item.reasons} dialogRef={dialogRef} />
+      <GiftDetails gift={gift} reasons={item.reasons} explanation={item.explanation} dialogRef={dialogRef} />
     </li>
   );
 }
