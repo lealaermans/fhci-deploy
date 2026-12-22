@@ -25,6 +25,8 @@ export interface ServerSettings {
   model: string;
   /** Use the deterministic fallback for every call (no API cost), for front-end work and tests. */
   mock: boolean;
+  /** Mock mode only: wait this long per call, to try out the waiting times without API cost. */
+  mockDelayMs: number;
   catalog: 'shopify-all' | 'shopify' | 'sample';
   stateSecret: string | undefined;
   timeoutMs: number;
@@ -41,6 +43,7 @@ export function readSettings(env: Record<string, string | undefined> = process.e
     // Fixed model id. Do not change during data collection (see the plan document).
     model: env.CLAUDE_MODEL?.trim() || 'claude-haiku-5-5',
     mock: env.CLAUDE_MOCK === '1' || env.CLAUDE_MOCK === 'true',
+    mockDelayMs: Math.min(Number(env.CLAUDE_MOCK_DELAY_MS) || 0, 30_000),
     catalog,
     stateSecret: env.SESSION_SECRET?.trim() || undefined,
     timeoutMs: Number(env.CLAUDE_TIMEOUT_MS) > 0 ? Number(env.CLAUDE_TIMEOUT_MS) : 30_000,

@@ -15,6 +15,7 @@ import { ThisOrThat } from '../quiz/ThisOrThat';
 import { LivePanel } from '../recommendations/LivePanel';
 import { chartShares } from '../recommendations/useRecommendations';
 import { ResultsScreen } from '../results/ResultsScreen';
+import { StepPrefetcher } from './stepPrefetcher';
 
 type Step = 'intro' | 'about' | 'quiz';
 
@@ -22,6 +23,10 @@ type Step = 'intro' | 'about' | 'quiz';
  * Same screens as the rule-based QuizFlow, but the questions, weights and
  * explanations come from Claude Haiku via our backend. /live and /static make
  * exactly the same API calls; only the LivePanel differs.
+ *
+ * While a question is on screen, both possible next steps are computed in advance
+ * (StepPrefetcher), so the participant rarely waits after answering. Both versions
+ * do this, so waiting times stay comparable between conditions.
  *
  * The recipient's name stays in this component (React state) and is never sent.
  */
@@ -45,8 +50,28 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
   const recipientName = name || copy.intro.fallbackName;
 
   const logResponse = (res: SessionResponse) => {
-    studyLog.log(mode, 'ai', { ...res.log });
+    studyLog.log(mode, 'ai', { ...res.log, callId: 'start' });
   };
+
+  // One prefetcher per session screen. Every finished call is logged once, used or not.
+  const prefetcherRef = useRef<StepPrefetcher | null>(null);
+  prefetcherRef.current ??= new StepPrefetcher({
+    fetchStep: (token, choice) => claudeApi.step({ token, choice }),
+    onSettled: ({ callId, choice, prefetch, startedAt, settledAt, response, error }) => {
+      const call = { callId, branch: choice, prefetch, clientMs: settledAt - startedAt };
+      if (response) studyLog.log(mode, 'ai', { ...response.log, ...call });
+      else studyLog.log(mode, 'ai_error', { ...call, message: error instanceof Error ? error.message : String(error) });
+    },
+  });
+  const prefetcher = prefetcherRef.current;
+
+  // As soon as a question is on screen: start computing both answers.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    if (!current?.question) return;
+    shownAt.current = Date.now();
+    prefetcher.prefetch(current.token);
+  }, [current, prefetcher]);
 
   const start = async (aboutInput: AboutRecipient) => {
     setBusy({});
@@ -67,23 +92,37 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
     }
   };
 
-  const answer = async (from: SessionResponse, choice: 0 | 1) => {
+  const answer = async (from: SessionResponse, choice: 0 | 1, isRetry = false) => {
     const question = from.question!;
+    const clickedAt = Date.now();
     setBusy({ optionId: question.options[choice].id });
     setError(null);
-    studyLog.log(mode, 'answer', { questionId: question.id, prompt: question.prompt, optionLabel: question.options[choice].label, index: from.answered });
+    // The prefetched call for this answer (finished or still running), or a new call.
+    const taken = prefetcher.take(from.token, choice);
+    studyLog.log(mode, 'answer', {
+      questionId: question.id,
+      prompt: question.prompt,
+      optionLabel: question.options[choice].label,
+      index: from.answered,
+      thinkMs: clickedAt - shownAt.current,
+      readyAtClick: taken.ready,
+      callId: taken.callId,
+      otherCallId: taken.otherCallId,
+      ...(isRetry ? { retry: true } : {}),
+    });
     // Let the choice be visible for a moment, as in the rule-based version.
     const minDelay = new Promise((r) => setTimeout(r, config.advanceDelayMs));
     try {
-      const [res] = await Promise.all([claudeApi.step({ token: from.token, choice }), minDelay]);
+      const [res] = await Promise.all([taken.promise, minDelay]);
       if (!mounted.current) return;
-      logResponse(res);
+      // What the participant actually waited, from click to the next screen.
+      studyLog.log(mode, 'shown', { afterIndex: from.answered, next: res.question ? 'question' : 'results', waitMs: Date.now() - clickedAt, callId: taken.callId });
       setPrevious(from);
       setCurrent(res);
       if (!res.question) setShowResultsOf(res);
-    } catch (e) {
-      studyLog.log(mode, 'ai_error', { step: `step${from.answered + 1}`, message: e instanceof Error ? e.message : String(e) });
-      setError({ retry: () => void answer(from, choice) });
+    } catch {
+      // Already logged as ai_error by the prefetcher.
+      setError({ retry: () => void answer(from, choice, true) });
     } finally {
       if (mounted.current) setBusy(null);
     }
@@ -99,6 +138,7 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
 
   const restart = () => {
     studyLog.log(mode, 'restart');
+    prefetcher.clear();
     setStep('intro');
     setName('');
     setAbout(null);
