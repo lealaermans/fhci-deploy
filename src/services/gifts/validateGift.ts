@@ -75,7 +75,8 @@ export function parseGifts(raw: unknown): GiftValidationResult {
       : Array.isArray(g.giftCategories)
         ? g.giftCategories.filter((category): category is string => typeof category === 'string' && category.length > 0)
         : undefined;
-    const primaryGiftCategory = typeof g.primaryGiftCategory === 'string' && giftCategories?.includes(g.primaryGiftCategory)
+    // The shop category is separate from the interests in productLabelWeights.
+    const primaryGiftCategory = typeof g.primaryGiftCategory === 'string' && g.primaryGiftCategory.trim()
       ? g.primaryGiftCategory
       : giftCategories?.[0];
 

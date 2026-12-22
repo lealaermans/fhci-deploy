@@ -9,9 +9,18 @@ from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
 
+from handmatige_controle import ADULTS_ONLY
+
 DATA = Path(__file__).resolve().parent
 ROOT = DATA.parent.parent
 XLSX_NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+
+# Checked by hand: the shop photo does not show the gift clearly.
+UNUSABLE_PHOTOS = {
+    'shopify_00097', 'shopify_00106', 'shopify_00117', 'shopify_00145', 'shopify_00176',
+    'shopify_00251', 'shopify_00288', 'shopify_00800', 'shopify_00812', 'shopify_02111', 'shopify_02506',
+    'shopify_02574', 'shopify_02622', 'shopify_02661',
+}
 
 def read_csv(path):
     with path.open(encoding='utf-8-sig', newline='') as source:
@@ -20,6 +29,21 @@ def read_csv(path):
     if len(indexed) != len(rows):
         raise ValueError(f'Duplicate product IDs in {path.name}')
     return indexed
+
+
+def read_interests():
+    """Interests per gift, e.g. `Koken 80 | Bakken 20`. These are the percentages people see."""
+    known = set(json.loads((ROOT / 'src' / 'data' / 'interests.json').read_text(encoding='utf-8')))
+    interests = {}
+    for product_id, row in read_csv(DATA / 'interesses.csv').items():
+        parts = [part.strip().rsplit(' ', 1) for part in row['interesses'].split('|')]
+        weights = {name: int(percent) for name, percent in parts}
+        if not known.issuperset(weights):
+            raise ValueError(f'Unknown interest for {product_id}: {set(weights) - known}')
+        if len(weights) != len(parts) or len(weights) > 3 or sum(weights.values()) != 100 or min(weights.values()) <= 0:
+            raise ValueError(f'Invalid interests for {product_id}')
+        interests[product_id] = weights
+    return interests
 
 
 def workbook_prices():
@@ -61,6 +85,7 @@ def build_catalog(image_directory, *, include_estimates=False):
         raise ValueError('Product IDs and category IDs do not match')
 
     gifts = []
+    interests = read_interests()
     skipped = Counter()
     seen = set()
     allowed_statuses = {'gevonden', 'schatting'} if include_estimates else {'gevonden'}
@@ -93,12 +118,17 @@ def build_catalog(image_directory, *, include_estimates=False):
         if not math.isfinite(price) or price <= 0 or (status == 'gevonden' and not row['winkel_url']):
             skipped['onbruikbare prijs'] += 1
             continue
+        if product_id in UNUSABLE_PHOTOS:
+            skipped['geen bruikbare foto'] += 1
+            continue
         weights = json.loads(tag['categoriegewichten_pct'])
         if not 1 <= len(weights) <= 5 or sum(weights.values()) != 100 or min(weights.values()) <= 0:
             raise ValueError(f'Invalid category weights for {product_id}')
         primary_category = tag['hoofdcategorie']
         if primary_category not in weights:
             raise ValueError(f'Primary category missing from category weights for {product_id}')
+        if product_id not in interests:
+            raise ValueError(f'No interests for {product_id}; add it to interesses.csv')
         name = names.get(product_id) or ' '.join(product['titel'].split())
         description = descriptions.get(product_id)
         if not description:
@@ -110,7 +140,7 @@ def build_catalog(image_directory, *, include_estimates=False):
             'name': name,
             'price': price,
             'description': description,
-            'productLabelWeights': weights,
+            'productLabelWeights': interests[product_id],
             'primaryGiftCategory': primary_category,
         }
         for column, attribute in (('leeftijd_min', 'ageMin'), ('leeftijd_max', 'ageMax')):
@@ -118,8 +148,10 @@ def build_catalog(image_directory, *, include_estimates=False):
                 gift[attribute] = int(tag[column])
         # Finest Call lime juice is a mixer indexed under alcoholic beverages.
         alcoholic = is_alcoholic(source_category) and product_id != 'shopify_01777'
-        if alcoholic or primary_category == 'Keukenmessen & slijpen':
+        if alcoholic or primary_category == 'Keukenmessen & slijpen' or product_id in ADULTS_ONLY:
             gift['ageMin'] = max(18, gift.get('ageMin', 0))
+        elif primary_category == 'Doe-het-zelf & gereedschap':
+            gift['ageMin'] = max(13, gift.get('ageMin', 0))
         filename = Path(product['afbeelding']).name
         target = ROOT / 'public' / 'shopify' / filename
         if image_directory and target.suffix.lower() == '.jpg':

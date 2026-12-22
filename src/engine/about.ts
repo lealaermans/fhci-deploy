@@ -8,9 +8,7 @@ export const HOBBY_QUESTION_ID = 'about-hobbies';
 
 /** Age-specific labels that act as starting preferences for younger recipients. */
 const preferenceAudienceMax: Readonly<Record<string, number | undefined>> = {
-  Kinderboeken: 17,
   'Baby & peuter': 5,
-  'Muzikaal speelgoed': 17,
 };
 
 export function productPreferenceFitsAge(label: string, ageGroupId: string): boolean {

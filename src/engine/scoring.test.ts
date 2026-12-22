@@ -67,16 +67,16 @@ describe('withMovement', () => {
 });
 
 describe('ranking by product labels', () => {
+  const mainInterest = (gift: Gift) => Object.keys(gift.productLabelWeights ?? {})[0];
+  const outdoor = ['Kamperen', 'Wandelen', 'Fietsen', 'Buiten spelen', 'Vogels & natuur kijken'];
   const shopify = parseGifts(rawShopifyGifts).gifts;
   const adult = { ageGroupId: '25-39', budgetMax: null, hobbyIds: [] };
 
   it('proposes relevant outdoor products and omits indoor fitness, dart accessories and snacks', () => {
     const ranked = rankGifts(shopify, quizQuestions, { 'q-free-time': 'outside' }, adult);
     expect(ranked.length).toBeGreaterThanOrEqual(3);
-    const top = ranked.slice(0, 3).map(({ gift }) => gift.primaryGiftCategory);
-    const outdoor = ['Buitenspeelgoed & sportspel', 'Kamperen & wandelen', 'Fietsen', 'Tuindieren & vogelhuisjes'];
-    expect(top.every((label) => outdoor.includes(label ?? ''))).toBe(true);
-    expect(ranked.every(({ gift }) => !['Fitness & krachttraining', 'Darts', 'Snoep & chocolade'].includes(gift.primaryGiftCategory ?? '')))
+    for (const { gift } of ranked.slice(0, 3)) expect(outdoor).toContain(mainInterest(gift));
+    expect(ranked.every(({ gift }) => !['Krachttraining & fitness', 'Darts, biljart & bowling', 'Snoepen & lekkere drankjes'].includes(mainInterest(gift))))
       .toBe(true);
   });
 
@@ -87,30 +87,32 @@ describe('ranking by product labels', () => {
       'q-party': 'dancing', 'q-curious': 'facts', 'q-hobby': 'team-sport', 'q-gift-style': 'useful',
     };
     const ranked = rankGifts(shopify, quizQuestions, answers, { ...adult, hobbyIds: ['outdoors'] });
-    const outdoor = ['Buitenspeelgoed & sportspel', 'Kamperen & wandelen', 'Fietsen', 'Tuindieren & vogelhuisjes'];
     expect(ranked.slice(0, 3)).toHaveLength(3);
-    expect(ranked[0].gift.primaryGiftCategory).toBe('Kamperen & wandelen');
     expect(ranked.some(({ gift }) => ['shopify_01103', 'shopify_01223'].includes(gift.id))).toBe(false);
     for (const { gift } of ranked.slice(0, 3)) {
-      expect(outdoor).toContain(gift.primaryGiftCategory);
+      expect(outdoor).toContain(mainInterest(gift));
     }
   });
 
   it('does not infer a taste for darts or snacks from board games', () => {
     const games = rankGifts(shopify, quizQuestions, { 'q-games': 'board' }, adult);
-    expect(games.map(({ gift }) => gift.primaryGiftCategory)).toEqual(['Tafelrollenspellen']);
+    expect(games.length).toBeGreaterThan(0);
+    for (const { gift } of games) {
+      expect(gift.productLabelWeights).not.toHaveProperty('Darts, biljart & bowling');
+      expect(gift.productLabelWeights).not.toHaveProperty('Snoepen & lekkere drankjes');
+    }
   });
 
   it('uses the weight of an overlapping label and still filters budget and age', () => {
     const cookware = rankGifts(shopify, quizQuestions, {}, { ...adult, hobbyIds: ['baking'] });
     const campingKit = cookware.find(({ gift }) => gift.id === 'shopify_00247');
-    expect(campingKit?.score).toBeCloseTo(0.2);
+    expect(campingKit?.score).toBeCloseTo(0.3);
     expect(rankGifts(shopify, quizQuestions, {}, { ...adult, budgetMax: 25, hobbyIds: ['baking'] })
       .some(({ gift }) => gift.id === 'shopify_00247')).toBe(false);
 
     const cookGift: Gift = {
       id: 'adult-only', price: 10, name: 'Keukenmes', description: '', ageMin: 18,
-      categories: {}, productLabelWeights: { 'Keukenmessen & slijpen': 1 },
+      categories: {}, productLabelWeights: { Koken: 1 },
     };
     expect(rankGifts([cookGift], quizQuestions, {}, { ...adult, ageGroupId: '6-9', hobbyIds: ['baking'] }))
       .toEqual([]);

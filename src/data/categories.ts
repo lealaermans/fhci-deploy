@@ -1,4 +1,5 @@
 import type { Category, CategoryId } from '../types';
+import { interestColors } from './interestColors.js';
 
 /** Order here = order in legends, bars and the donut chart. */
 export const categories: Category[] = [
@@ -23,6 +24,8 @@ export function isCategoryId(value: string): value is CategoryId {
 export function categoryDisplay(id: string): { id: string; label: string; color: string } {
   if (isCategoryId(id)) return categoryById[id];
   if (id === 'Overige interesses') return { id, label: id, color: '#827a72' };
+  const fixed = interestColors[id];
+  if (fixed) return { id, label: id, color: fixed };
   const hue = [...id].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) % 360, 0);
   return { id, label: id, color: `hsl(${hue} 58% 43%)` };
 }

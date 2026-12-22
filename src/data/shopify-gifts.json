@@ -1,110 +1,114 @@
 [
   {
     "id": "shopify_00003",
-    "name": "Conn 62HI bastrombone",
+    "name": "Bastrombone Conn 62HI",
     "price": 7072.25,
-    "description": "Deze Conn-bastrombone heeft twee onafhankelijke ventielen.",
+    "description": "Professionele bastrombone van het Amerikaanse merk Conn, met twee losse ventielen. Voor gevorderde spelers in orkest of bigband.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00003.jpg"
   },
   {
     "id": "shopify_00009",
-    "name": "Roland VAD516 elektronisch drumstel met V51-module",
+    "name": "Elektronisch drumstel Roland VAD516 met V51-module",
     "price": 5090.0,
-    "description": "Dit elektronische drumstel van Roland heeft digitale pads en een uitbreidbare V51-klankmodule.",
+    "description": "Elektronisch drumstel van topniveau, met echte houten ketels en heel natuurlijk geluid. Met een koptelefoon op speel je bijna stil.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00009.jpg"
   },
   {
     "id": "shopify_00010",
-    "name": "Gedy Kent draaibare handdoekhouder",
+    "name": "Draaibare handdoekhouder Gedy Kent",
     "price": 59.29,
-    "description": "Deze draaibare handdoekhouder is gemaakt van verchroomd messing en is 37 centimeter lang.",
+    "description": "Twee verchroomde armen van 37 centimeter voor aan de muur, die je opzij draait. Zo drogen je handdoeken snel.",
     "productLabelWeights": {
-      "Bad & lichaamsverzorging": 100
+      "Wonen & kunst": 100
     },
     "primaryGiftCategory": "Bad & lichaamsverzorging",
     "imageUrl": "/shopify/shopify_00010.jpg"
   },
   {
     "id": "shopify_00013",
-    "name": "Arturia MicroFreak-synthesizer",
+    "name": "Synthesizer Arturia MicroFreak",
     "price": 289.0,
-    "description": "De Arturia MicroFreak is een synthesizer met digitale oscillatoren en 160 voorgeprogrammeerde klanken.",
+    "description": "Compacte synthesizer met 256 geheugenplaatsen en 160 kant-en-klare klanken. Geschikt om mee te spelen en zelf geluiden te ontwerpen.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 80,
+      "Gadgets & techniek": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00013.jpg"
   },
   {
     "id": "shopify_00019",
-    "name": "Meinl P-HCS14H oefenhi-hat van 14 inch",
+    "name": "Oefenhihat van Meinl, 14 inch",
     "price": 149.0,
-    "description": "Dit paar oefenhi-hatbekkens van Meinl heeft een diameter van 14 inch.",
+    "description": "Twee hihatbekkens van 14 inch met kleine gaatjes, die veel zachter klinken dan gewone. Zo oefen je thuis zonder de buren te storen.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00019.jpg"
   },
   {
     "id": "shopify_00021",
-    "name": "Zachte snoepslierten, 100 g",
+    "name": "Zachte gekleurde snoepjes, 100 g",
     "price": 1.79,
-    "description": "Dit zakje bevat 100 gram zachte snoepslierten in verschillende smaken.",
+    "description": "Zakje van 100 gram met zachte, gekleurde snoepjes. Bevat rundergelatine en tarwe, dus niet geschikt voor vegetariërs.",
     "productLabelWeights": {
-      "Snoep & chocolade": 100
+      "Snoepen & lekkere drankjes": 100
     },
     "primaryGiftCategory": "Snoep & chocolade",
     "imageUrl": "/shopify/shopify_00021.jpg"
   },
   {
     "id": "shopify_00032",
-    "name": "Jovi boetseerklei oranje, 15 stuks",
+    "name": "Boetseerklei van Jovi, oranje, 15 stuks",
     "price": 18.5,
-    "description": "De set bestaat uit vijftien stukken oranje boetseerklei van Jovi.",
+    "description": "Vijftien stuks zachte oranje boetseerklei waarmee kinderen figuren kneden en vormen.",
     "productLabelWeights": {
-      "Keramiek & boetseren": 100
+      "Klei & boetseren": 60,
+      "Knutselen & papier": 40
     },
     "primaryGiftCategory": "Keramiek & boetseren",
     "imageUrl": "/shopify/shopify_00032.jpg"
   },
   {
     "id": "shopify_00041",
-    "name": "Creativ Company katoenen kaarsenlont",
+    "name": "Platte kaarsenlont Creativ Company, 100 g",
     "price": 3.94,
-    "description": "Deze platte katoenen lont knip je op maat voor zelfgemaakte dompelkaarsen of gietkaarsen.",
+    "description": "Platte katoenen lont om zelf kaarsen te maken. Je knipt hem op maat voor gegoten of gedompelde kaarsen.",
     "productLabelWeights": {
-      "Kaarsen & geur maken": 100
+      "Kaarsen maken": 100
     },
     "primaryGiftCategory": "Kaarsen & geur maken",
     "imageUrl": "/shopify/shopify_00041.jpg"
   },
   {
     "id": "shopify_00050",
-    "name": "Selmer Suprême tenorsaxofoon",
+    "name": "Tenorsaxofoon Selmer Suprême",
     "price": 10900.0,
-    "description": "De Selmer Suprême is een tenorsaxofoon met een goudkleurige laklaag.",
+    "description": "Professionele tenorsaxofoon van het Franse merk Selmer, met een goudkleurige laklaag. Voor gevorderde en professionele spelers.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00050.jpg"
   },
   {
     "id": "shopify_00059",
-    "name": "Maison Alhambra Luxe Nightlife eau de parfum, 100 ml",
+    "name": "Eau de parfum Maison Alhambra Luxe Nightlife, 100 ml",
     "price": 33.99,
-    "description": "Luxe Nightlife is een eau de parfum van Maison Alhambra in een flacon van 100 milliliter.",
+    "description": "Flacon van 100 ml Luxe Nightlife, een eau de parfum van Maison Alhambra voor vrouwen en mannen.",
     "productLabelWeights": {
-      "Parfum": 100
+      "Geuren & parfum": 100
     },
     "primaryGiftCategory": "Parfum",
     "imageUrl": "/shopify/shopify_00059.jpg"
@@ -113,20 +117,21 @@
     "id": "shopify_00066",
     "name": "Unicorn-dartmat met verhoogde werplijn",
     "price": 188.95,
-    "description": "Deze dartmat bestaat uit vier delen en heeft een verhoogde werplijn. Je kunt de lengte aanpassen.",
+    "description": "Dartmat uit vier delen met een verhoogde werplijn, zodat je altijd op de juiste afstand staat. De lengte is aan te passen.",
     "productLabelWeights": {
-      "Darts": 100
+      "Darts, biljart & bowling": 100
     },
     "primaryGiftCategory": "Darts",
     "imageUrl": "/shopify/shopify_00066.jpg"
   },
   {
     "id": "shopify_00082",
-    "name": "Intel RealSense D435i-dieptecamera",
+    "name": "Dieptecamera Intel RealSense D435i",
     "price": 434.99,
-    "description": "De Intel RealSense D435i is een dieptecamera die naast beeld ook de afstand tot voorwerpen kan meten.",
+    "description": "Camera die afstand en beweging meet, voor wie zelf met robots, 3D-scans of programmeren bezig is.",
     "productLabelWeights": {
-      "Fotografie": 100
+      "Gadgets & techniek": 70,
+      "Fotograferen & filmen": 30
     },
     "primaryGiftCategory": "Fotografie",
     "imageUrl": "/shopify/shopify_00082.jpg"
@@ -135,64 +140,67 @@
     "id": "shopify_00085",
     "name": "Oranje donabe-ovenpot, 400 ml",
     "price": 44.9,
-    "description": "Deze oranje Japanse donabe is een ovenbestendige aardewerken pot van 400 milliliter met handgrepen.",
+    "description": "Japanse schaal met handvatten en een warme oranje glazuurlaag, 15 centimeter breed. Geschikt voor in de oven.",
     "productLabelWeights": {
-      "Koken & keukengerei": 100
+      "Koken": 100
     },
     "primaryGiftCategory": "Koken & keukengerei",
     "imageUrl": "/shopify/shopify_00085.jpg"
   },
   {
     "id": "shopify_00105",
-    "name": "Tama Vintage Hammered Steel-snaredrum",
+    "name": "Snaredrum Tama Vintage Hammered Steel",
     "price": 379.0,
-    "description": "Deze snaredrum van Tama heeft een ketel van gehamerd staal en meet 14 bij 5,5 inch.",
+    "description": "Snaredrum van gehamerd staal, 14 bij 5,5 inch, met een volle en droge klank. Voor drummers die een warm, klassiek geluid zoeken.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00105.jpg"
   },
   {
     "id": "shopify_00116",
-    "name": "Citadel Liquid Green Stuff-vulpasta voor miniaturen",
+    "name": "Vulpasta Citadel Liquid Green Stuff voor miniaturen",
     "price": 5.1,
-    "description": "Met deze vloeibare vulpasta vul je kleine naden en gaatjes in miniaturen. Na droging kun je de pasta gladvijlen.",
+    "description": "Met deze vloeibare pasta vul je kleine naden en gaatjes in miniaturen. Na het drogen maak je het oppervlak glad.",
     "productLabelWeights": {
-      "Bouwspeelgoed & modelbouw": 100
+      "Bouwen & modelbouw": 60,
+      "Rollenspel & fantasywerelden": 40
     },
     "primaryGiftCategory": "Bouwspeelgoed & modelbouw",
     "imageUrl": "/shopify/shopify_00116.jpg"
   },
   {
     "id": "shopify_00132",
-    "name": "Roland BAG-FR-1 accordeontas",
+    "name": "Accordeontas Roland BAG-FR-1",
     "price": 129.0,
-    "description": "Deze rode draagtas is gemaakt voor het Roland FR-1X-accordeon, zowel de toetsen- als de knoppenversie.",
+    "description": "Rode draagtas op maat voor een Roland FR-1X-accordeon, met toetsen of knoppen. Het accordeon koop je apart.",
     "productLabelWeights": {
-      "Muziekaccessoires": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekaccessoires",
     "imageUrl": "/shopify/shopify_00132.jpg"
   },
   {
     "id": "shopify_00140",
-    "name": "Tunturi Performance C55-F-crosstrainer",
+    "name": "Crosstrainer Tunturi Performance C55-F",
     "price": 899.0,
-    "description": "De Tunturi C55-F is een crosstrainer met trainingsprogramma’s voor thuis.",
+    "description": "Crosstrainer om thuis je conditie te trainen, met verschillende programma's en informatie over je training op het scherm.",
     "productLabelWeights": {
-      "Cardio": 100
+      "Hardlopen & cardio": 100
     },
     "primaryGiftCategory": "Cardio",
     "imageUrl": "/shopify/shopify_00140.jpg"
   },
   {
     "id": "shopify_00143",
-    "name": "SES Creative sensorische rijgkralen",
+    "name": "Sensorische rijgkralen SES Creative",
     "price": 51.21,
-    "description": "Deze set bevat kleurrijke kralen die kinderen kunnen voelen, sorteren en aan een koord rijgen.",
+    "description": "Kleurrijke kralen met verschillende vormen, die jonge kinderen voelen, sorteren en aan een koord rijgen.",
     "productLabelWeights": {
-      "Sieraden maken": 100
+      "Sieraden maken": 60,
+      "Knutselen & papier": 40
     },
     "primaryGiftCategory": "Sieraden maken",
     "imageUrl": "/shopify/shopify_00143.jpg"
@@ -201,9 +209,9 @@
     "id": "shopify_00151",
     "name": "Zwarte nylon rits met twee schuivers",
     "price": 10.02,
-    "description": "Deze zwarte nylon rits met twee schuivers is ongeveer een meter lang en geschikt voor zelfgemaakte tassen.",
+    "description": "Zwarte rits van ongeveer een meter met twee schuivers, zodat hij van twee kanten opengaat. Geschikt voor zelfgemaakte tassen.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00151.jpg"
@@ -212,31 +220,34 @@
     "id": "shopify_00161",
     "name": "Roestvrijstalen kookpot, 15 l",
     "price": 155.97,
-    "description": "Deze roestvrijstalen kookpot heeft een inhoud van 15 liter en een diameter van 28 centimeter.",
+    "description": "Grote roestvrijstalen pan van 15 liter en 28 centimeter breed, voor soep, bouillon of pasta voor een hele groep.",
     "productLabelWeights": {
-      "Koken & keukengerei": 100
+      "Koken": 70,
+      "Gasten ontvangen": 30
     },
     "primaryGiftCategory": "Koken & keukengerei",
     "imageUrl": "/shopify/shopify_00161.jpg"
   },
   {
     "id": "shopify_00166",
-    "name": "Ronde placemats met dierenmotieven, set van 12",
+    "name": "Placemats met dierenmotieven, rond, set van 12",
     "price": 24.95,
-    "description": "Deze set bevat twaalf ronde placemats met dierenmotieven. Ze hebben een diameter van 38 centimeter.",
+    "description": "Twaalf ronde placemats met dierenmotieven, met een doorsnede van 38 centimeter.",
     "productLabelWeights": {
-      "Tafelen & serveren": 100
+      "Gasten ontvangen": 60,
+      "Wonen & kunst": 40
     },
     "primaryGiftCategory": "Tafelen & serveren",
     "imageUrl": "/shopify/shopify_00166.jpg"
   },
   {
     "id": "shopify_00175",
-    "name": "Meinl SUBCAJ1AWA subcajón van essenhout",
+    "name": "Subcajón van essenhout",
     "price": 185.0,
-    "description": "Deze subcajón van Amerikaans essenhout geeft diepe bastonen en heeft een klankopening aan de voorkant.",
+    "description": "Houten trommel waar je op gaat zitten en met je handen op slaat. Deze geeft extra diepe bastonen, die naar voren klinken.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00175.jpg"
@@ -245,18 +256,19 @@
     "id": "shopify_00190",
     "name": "Opvouwbare Demon Slayer-waaier",
     "price": 10.63,
-    "description": "Deze opvouwbare waaier met een afbeelding uit Demon Slayer is gemaakt van bamboe en polyester.",
+    "description": "Opvouwbare waaier van bamboe en stof met een afbeelding uit de animeserie Demon Slayer. Leuk voor fans en cosplay.",
     "productLabelWeights": {
-      "Hoeden & andere modeaccessoires": 100
+      "Films, series & anime": 80,
+      "Mode & accessoires": 20
     },
     "primaryGiftCategory": "Hoeden & andere modeaccessoires",
     "imageUrl": "/shopify/shopify_00190.jpg"
   },
   {
     "id": "shopify_00196",
-    "name": "BeautyBake-bakgerei, 14-delige set",
+    "name": "Spuitmondjes van BeautyBake voor gebak, 14-delig",
     "price": 27.95,
-    "description": "Deze veertiendelige set bevat hulpmiddelen om thuis gebak, zoals muffins of taart, te maken en te versieren.",
+    "description": "Veertiendelige set met hulpmiddelen om thuis taarten en cupcakes mee te versieren.",
     "productLabelWeights": {
       "Bakken": 100
     },
@@ -265,33 +277,35 @@
   },
   {
     "id": "shopify_00197",
-    "name": "Clarke Sweetone zwarte tinfluit in C",
+    "name": "Zwarte tinfluit Clarke Sweetone in C",
     "price": 9.9,
-    "description": "De Clarke Sweetone is een zwarte tinfluit in de toonsoort C.",
+    "description": "Zwarte tinfluit met een zachte, lieve klank. Fijn voor beginners en voor spelers die een tweede fluit zoeken.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00197.jpg"
   },
   {
     "id": "shopify_00206",
-    "name": "Pepote Pepillo kindercajón met blauwe slagplaat",
+    "name": "Kindercajón Pepote Pepillo met blauwe slagplaat",
     "price": 79.0,
-    "description": "Dit kleine flamenco-slaginstrument heeft een blauwe slagplaat en is ontworpen voor kinderen van twee tot vijf jaar.",
+    "description": "Kleine cajón voor kinderen van 2 tot 5 jaar. Ze gaan erop zitten en trommelen met hun handen op de blauwe voorkant.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00206.jpg"
   },
   {
     "id": "shopify_00217",
-    "name": "Lexibook-karaokemicrofoon van Gabby’s Poppenhuis",
+    "name": "Karaokemicrofoon van Lexibook, Gabby's Poppenhuis",
     "price": 17.99,
-    "description": "Met deze Lexibook-karaokemicrofoon in het thema van Gabby’s Poppenhuis kunnen kinderen meezingen.",
+    "description": "Microfoon waarmee kinderen meezingen met hun favoriete liedjes, versierd met Gabby's Poppenhuis.",
     "productLabelWeights": {
-      "Muzikaal speelgoed": 100
+      "Instrument spelen": 50,
+      "Films, series & anime": 50
     },
     "primaryGiftCategory": "Muzikaal speelgoed",
     "ageMax": 17,
@@ -299,142 +313,146 @@
   },
   {
     "id": "shopify_00229",
-    "name": "Prym glad radeerwieltje voor fijne stoffen",
+    "name": "Glad radeerwieltje van Prym voor fijne stoffen",
     "price": 5.95,
-    "description": "Dit gladde radeerwieltje helpt je om een naaipatroon over te brengen op fijne stoffen.",
+    "description": "Wieltje zonder tandjes waarmee je een naaipatroon overtrekt op dunne stof, zonder die te beschadigen.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00229.jpg"
   },
   {
     "id": "shopify_00236",
-    "name": "Yamaha YPC-62-piccolo",
+    "name": "Piccolo Yamaha YPC-62",
     "price": 1698.0,
-    "description": "De Yamaha YPC-62 is een professionele piccolo die geschikt is voor orkestspel.",
+    "description": "Professionele piccolo van grenadillehout met een metalen kopstuk en een warme, volle klank. Veel gebruikt in orkesten.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00236.jpg"
   },
   {
     "id": "shopify_00247",
-    "name": "Crusader Dragon MK 2-campingkookset",
+    "name": "Campingkookset Crusader Dragon MK 2",
     "price": 40.98,
-    "description": "De Crusader Dragon MK 2 is een compacte kookset met beker voor gebruik tijdens het kamperen.",
+    "description": "Licht en sterk aluminium kookstel voor kamperen of trektochten, met een kookbeker van 1 liter.",
     "productLabelWeights": {
-      "Kamperen & wandelen": 80,
-      "Koken & keukengerei": 20
+      "Kamperen": 70,
+      "Koken": 30
     },
     "primaryGiftCategory": "Kamperen & wandelen",
     "imageUrl": "/shopify/shopify_00247.jpg"
   },
   {
     "id": "shopify_00257",
-    "name": "Playmobil 71363 regenboogprinses met pegasus",
+    "name": "Playmobil Princess Magic 71363: wolkenuitje met pegasussen",
     "price": 14.99,
-    "description": "Deze Playmobil-set bevat een regenboogprinses en een pegasus voor fantasieverhalen in de wolken.",
+    "description": "Regenboogprinses met een gevleugeld paard, waarmee kinderen eigen avonturen in de wolken verzinnen.",
     "productLabelWeights": {
-      "Poppen & rollenspel": 100
+      "Fantasiespel & poppen": 70,
+      "Rollenspel & fantasywerelden": 30
     },
     "primaryGiftCategory": "Poppen & rollenspel",
     "imageUrl": "/shopify/shopify_00257.jpg"
   },
   {
     "id": "shopify_00270",
-    "name": "Draagbaar campingtoilet met reservoirs van 24 en 17 l",
+    "name": "Draagbaar campingtoilet, 24 liter",
     "price": 398.99,
-    "description": "Dit draagbare campingtoilet is compact en heeft twee reservoirs van 24 en 17 liter.",
+    "description": "Compact toilet om mee te nemen op de camping of in de camper. Het heeft twee tanks, van 24 en 17 liter.",
     "productLabelWeights": {
-      "Kamperen & wandelen": 100
+      "Kamperen": 70,
+      "Reizen": 30
     },
     "primaryGiftCategory": "Kamperen & wandelen",
     "imageUrl": "/shopify/shopify_00270.jpg"
   },
   {
     "id": "shopify_00285",
-    "name": "Meinl MWM1MC ovale houten maracas",
+    "name": "Ovale houten maracas Meinl MWM1MC",
     "price": 31.0,
-    "description": "De ovale houten maracas van Meinl geven een warme klank als je ze schudt.",
+    "description": "Twee ovale houten sambaballen in vrolijke kleuren, met een warme en volle klank.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00285.jpg"
   },
   {
     "id": "shopify_00297",
-    "name": "Treatments Ceylon-cadeauset met huisgeuren",
+    "name": "Cadeauset met huisgeuren Treatments Ceylon",
     "price": 45.0,
-    "description": "De Ceylon-cadeauset van Treatments bevat geurproducten om thuis een warme sfeer te creëren.",
+    "description": "Luxe geschenkdoos met twee producten in de warme, licht kruidige geur Ceylon, waaronder geurstokjes in een keramische houder.",
     "productLabelWeights": {
-      "Huisgeur & geurkaarsen": 100
+      "Geuren & parfum": 70,
+      "Ontspannen": 30
     },
     "primaryGiftCategory": "Huisgeur & geurkaarsen",
     "imageUrl": "/shopify/shopify_00297.jpg"
   },
   {
     "id": "shopify_00321",
-    "name": "Melitta Gastronomy-cacaomix, 1 kg",
+    "name": "Cacaomix Melitta Gastronomy, 1 kg",
     "price": 7.99,
-    "description": "Deze verpakking bevat een kilo cacaomix voor het bereiden van chocolademelk.",
+    "description": "Een kilo cacaomix om snel een kop warme chocolademelk mee te maken.",
     "productLabelWeights": {
-      "Koffie, thee & cacao": 100
+      "Koffie & thee": 60,
+      "Snoepen & lekkere drankjes": 40
     },
     "primaryGiftCategory": "Koffie, thee & cacao",
     "imageUrl": "/shopify/shopify_00321.jpg"
   },
   {
     "id": "shopify_00325",
-    "name": "BERNINA 435-naaimachine",
+    "name": "Naaimachine BERNINA 435",
     "price": 1029.0,
-    "description": "De BERNINA 435 is een elektronische naaimachine voor het maken en afwerken van textielprojecten.",
+    "description": "Elektronische naaimachine van het Zwitserse merk BERNINA, om kleding en andere stoffen projecten mee te maken.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00325.jpg"
   },
   {
     "id": "shopify_00329",
-    "name": "Een schilderij",
+    "name": "Klein aambeeld voor zilversmeden",
     "price": 119.62,
-    "description": "Dit kleine stalen aambeeld heeft een ronde en een vierkante hoorn voor het vormen van metaal.",
+    "description": "Klein stalen aambeeld met een ronde en een vierkante punt, om zilver en andere metalen tot sieraden te vormen.",
     "productLabelWeights": {
-      "Doe-het-zelf & gereedschap": 100
+      "Sieraden maken": 100
     },
-    "primaryGiftCategory": "Doe-het-zelf & gereedschap",
+    "primaryGiftCategory": "Sieraden maken",
     "imageUrl": "/shopify/shopify_00329.jpg"
   },
   {
     "id": "shopify_00330",
     "name": "Groene waterdichte koepeltent voor acht personen",
     "price": 151.99,
-    "description": "Deze groene, waterdichte koepeltent biedt plaats aan maximaal acht personen.",
+    "description": "Ruime groene tent voor acht personen, waterdicht en bestand tegen wind. Voor een kampeervakantie met het hele gezin.",
     "productLabelWeights": {
-      "Kamperen & wandelen": 100
+      "Kamperen": 100
     },
     "primaryGiftCategory": "Kamperen & wandelen",
     "imageUrl": "/shopify/shopify_00330.jpg"
   },
   {
     "id": "shopify_00358",
-    "name": "Lendrum Oprecht draadhak",
+    "name": "Inrijghaak van Lendrum voor spinnewiel",
     "price": 12.0,
-    "description": "Met deze inrijghaak haal je het garen door de opening van een rechtopstaand Lendrum-spinnewiel.",
+    "description": "Haakje waarmee je garen door de opening van een spinnewiel van Lendrum haalt. Een handig onderdeel voor wie zelf spint.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Breien, haken & weven": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00358.jpg"
   },
   {
     "id": "shopify_00361",
-    "name": "Sennelier-pastelkrijt in meekrapkarmijn",
+    "name": "Pastelkrijt van Sennelier, meekrapkarmijn",
     "price": 3.2,
-    "description": "Dit zachte pastelkrijt van Sennelier heeft de kleur meekrapkarmijn en is geschikt voor tekenen en arceren.",
+    "description": "Zacht pastelkrijt in een diep karmijnrood, van het Franse merk Sennelier. Los verkrijgbaar, om een verzameling mee aan te vullen.",
     "productLabelWeights": {
       "Tekenen & schilderen": 100
     },
@@ -443,22 +461,23 @@
   },
   {
     "id": "shopify_00374",
-    "name": "Peak Design Outdoor Sling-schoudertas, 2 l",
+    "name": "Schoudertas Peak Design Outdoor Sling, 2 l",
     "price": 59.99,
-    "description": "Deze zwarte schoudertas van Peak Design biedt twee liter opbergruimte en heeft meerdere vakken aan de binnenkant.",
+    "description": "Compacte zwarte schoudertas van 2 liter met handige vakken, voor je telefoon, sleutels en portemonnee.",
     "productLabelWeights": {
-      "Tassen & portemonnees": 100
+      "Mode & accessoires": 50,
+      "Fotograferen & filmen": 50
     },
     "primaryGiftCategory": "Tassen & portemonnees",
     "imageUrl": "/shopify/shopify_00374.jpg"
   },
   {
     "id": "shopify_00377",
-    "name": "Buffet Crampon 1553 Prestige Eb Contro Alto Clarinet",
+    "name": "Contra-altklarinet Buffet Crampon Prestige",
     "price": 27195.07,
-    "description": "De Buffet Crampon Prestige 1553 is een contra-altklarinet in Es met een rijke, lage klank.",
+    "description": "Professionele contra-altklarinet van grenadillehout met een diepe, rijke klank. Voor ervaren spelers in een orkest of ensemble.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00377.jpg"
@@ -467,20 +486,21 @@
     "id": "shopify_00391",
     "name": "Kokersjaal van Roeg in gebroken wit en zwart",
     "price": 21.95,
-    "description": "Deze kokersjaal van Roeg in gebroken wit en zwart kun je om je hals dragen.",
+    "description": "Ronde sjaal zonder uiteinden in gebroken wit en zwart. Je trekt hem over je hoofd en hij blijft zitten.",
     "productLabelWeights": {
-      "Hoeden & andere modeaccessoires": 100
+      "Mode & accessoires": 100
     },
     "primaryGiftCategory": "Hoeden & andere modeaccessoires",
     "imageUrl": "/shopify/shopify_00391.jpg"
   },
   {
     "id": "shopify_00402",
-    "name": "DJECO Maxi Bird-vlieger",
+    "name": "Grote vogelvlieger van Djeco",
     "price": 14.9,
-    "description": "De Maxi Bird van DJECO is een grote vlieger in de vorm van een vogel.",
+    "description": "Reusachtige vogel van 122 bij 88 centimeter met een lange staart. Je zet de vlieger snel in elkaar en dan kan hij de lucht in.",
     "productLabelWeights": {
-      "Buitenspeelgoed & sportspel": 100
+      "Buiten spelen": 70,
+      "Strand & water": 30
     },
     "primaryGiftCategory": "Buitenspeelgoed & sportspel",
     "ageMin": 5,
@@ -488,31 +508,33 @@
   },
   {
     "id": "shopify_00427",
-    "name": "Turquoise gevlochten nylonkoord, 20 m",
+    "name": "Gevlochten nylonkoord, turquoise, 20 m",
     "price": 9.88,
-    "description": "Deze rol bevat twintig meter turquoise gevlochten nylonkoord van 1,5 millimeter voor sieraden en knutselwerk.",
+    "description": "Twintig meter turquoise gevlochten koord van 1,5 millimeter, voor armbandjes, sieraden en knutselwerk.",
     "productLabelWeights": {
-      "Sieraden maken": 100
+      "Sieraden maken": 60,
+      "Knutselen & papier": 40
     },
     "primaryGiftCategory": "Sieraden maken",
     "imageUrl": "/shopify/shopify_00427.jpg"
   },
   {
     "id": "shopify_00437",
-    "name": "BOSU NexGen Pro-balanstrainer",
+    "name": "Balanstrainer BOSU NexGen Pro",
     "price": 299.0,
-    "description": "De BOSU NexGen Pro is een balansplatform met een reliëf in vier zones om je handen en voeten gericht te plaatsen.",
+    "description": "Halve bal op een plateau waarop je kracht, balans en conditie traint. Het oppervlak geeft extra grip aan handen en voeten.",
     "productLabelWeights": {
-      "Fitness & krachttraining": 100
+      "Krachttraining & fitness": 60,
+      "Yoga & stretchen": 40
     },
     "primaryGiftCategory": "Fitness & krachttraining",
     "imageUrl": "/shopify/shopify_00437.jpg"
   },
   {
     "id": "shopify_00454",
-    "name": "Emporio Armani Renato-chronograaf met groene wijzerplaat",
+    "name": "Horloge Emporio Armani Renato met groene wijzerplaat",
     "price": 249.0,
-    "description": "Dit Emporio Armani-horloge combineert een groene wijzerplaat met een zilverkleurige stalen band en een chronograaf.",
+    "description": "Herenhorloge met een groene wijzerplaat, een stalen band en een stopwatch. Chic en toch geschikt voor elke dag.",
     "productLabelWeights": {
       "Sieraden & horloges": 100
     },
@@ -521,143 +543,147 @@
   },
   {
     "id": "shopify_00458",
-    "name": "Prym – De volgende punten zijn van toepassing",
+    "name": "Kunststof drukknopen van Prym, 10 mm",
     "price": 3.9,
-    "description": "Deze verpakking bevat achttien kunststof drukknopen van 10 millimeter om op stof te naaien.",
+    "description": "Achttien kunststof drukknopen van 1 centimeter die je op stof naait, bijvoorbeeld op babykleding of een kussenhoes.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00458.jpg"
   },
   {
     "id": "shopify_00466",
-    "name": "Flow Fitness 5 kHz borstband / hartslagband",
+    "name": "Hartslagband Flow Fitness voor om de borst",
     "price": 34.95,
-    "description": "Deze Flow Fitness-borstband meet je hartslag tijdens het trainen en zendt het signaal uit op 5 kilohertz.",
+    "description": "Band voor om je borst die je hartslag meet tijdens het sporten. Werkt met apparaten die signalen van 5 kilohertz ontvangen.",
     "productLabelWeights": {
-      "Cardio": 100
+      "Hardlopen & cardio": 80,
+      "Gadgets & techniek": 20
     },
     "primaryGiftCategory": "Cardio",
     "imageUrl": "/shopify/shopify_00466.jpg"
   },
   {
     "id": "shopify_00468",
-    "name": "Jetstream Edge driekleurenbalpen",
+    "name": "Balpen Jetstream Edge 3 met 3 kleuren",
     "price": 39.8,
-    "description": "Deze Jetstream Edge-balpen heeft drie inktkleuren en een fijne schrijfpunt van 0,28 millimeter.",
+    "description": "Balpen met drie kleuren inkt en een extra dunne punt van 0,28 millimeter. Voor wie graag klein en netjes schrijft.",
     "productLabelWeights": {
-      "Schrijven & papierwaren": 100
+      "Schrijven & mooie pennen": 100
     },
     "primaryGiftCategory": "Schrijven & papierwaren",
     "imageUrl": "/shopify/shopify_00468.jpg"
   },
   {
     "id": "shopify_00493",
-    "name": "Roxanne Basting Needle 10ct",
+    "name": "Rijgnaalden van Roxanne, 10 stuks",
     "price": 12.0,
-    "description": "Deze verpakking bevat tien lange, dunne rijgnaalden voor quiltwerk en applicaties.",
+    "description": "Tien lange, dunne naalden waarmee je lagen stof tijdelijk aan elkaar rijgt. Vooral handig bij quilten.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00493.jpg"
   },
   {
     "id": "shopify_00508",
-    "name": "Puckator tafelklokje met engelen",
+    "name": "Tafelklokje van Puckator met engelen",
     "price": 18.95,
-    "description": "Dit decoratieve tafelklokje van Puckator heeft een engelenmotief en werkt op één AA-batterij.",
+    "description": "Klein tafelklokje met engelen, voor op een nachtkastje of plank. Werkt op één AA-batterij.",
     "productLabelWeights": {
-      "Klokken": 100
+      "Wonen & kunst": 100
     },
     "primaryGiftCategory": "Klokken",
     "imageUrl": "/shopify/shopify_00508.jpg"
   },
   {
     "id": "shopify_00510",
-    "name": "Fender Fullerton Strat-ukelele",
+    "name": "Ukelele Fender Fullerton Strat",
     "price": 169.0,
-    "description": "Deze Fender-ukelele heeft de herkenbare vormgeving van een Stratocaster.",
+    "description": "Ukelele in de vorm van de beroemde Stratocaster-gitaar van Fender. Speelt als een ukelele en ziet er stoer uit.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00510.jpg"
   },
   {
     "id": "shopify_00523",
-    "name": "Deering Goodtime \"BlackGrass\" 5-streng Banjo",
+    "name": "Banjo Deering Goodtime BlackGrass, 5-snarig",
     "price": 1139.0,
-    "description": "De Deering Goodtime BlackGrass is een vijfsnarige banjo.",
+    "description": "Vijfsnarige banjo in een stoere zwarte uitvoering, gemaakt door het Amerikaanse merk Deering.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00523.jpg"
   },
   {
     "id": "shopify_00525",
-    "name": "King Cole Chunky breipatroon - Ladies sweaters & scarf (5895",
+    "name": "Breipatroon van King Cole, dikke damestrui en sjaal",
     "price": 4.15,
-    "description": "Dit King Cole-breipatroon beschrijft hoe je twee verschillende damestruien en een sjaal kunt breien.",
+    "description": "Patroon om zelf twee dikke damestruien en een sjaal te breien. Garen en naalden koop je apart.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Breien, haken & weven": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00525.jpg"
   },
   {
     "id": "shopify_00533",
-    "name": "TUDOR – Het is een van de meest belangrijke onderdelen van de Europese Unie (M91350-0004)",
+    "name": "Horloge Tudor 1926",
     "price": 2780.0,
-    "description": "De Tudor 1926 is een polshorloge uit de gelijknamige collectie, met referentienummer M91350-0004.",
+    "description": "Klassiek Zwitsers horloge met een mechanisch uurwerk en een bol glas. Genoemd naar het jaar waarin het merk werd opgericht.",
     "productLabelWeights": {
-      "Sieraden & horloges": 100
+      "Sieraden & horloges": 80,
+      "Verzamelen & vintage": 20
     },
     "primaryGiftCategory": "Sieraden & horloges",
     "imageUrl": "/shopify/shopify_00533.jpg"
   },
   {
     "id": "shopify_00541",
-    "name": "Q SNAP Frames 11 X 11",
+    "name": "Borduurframe van Q-Snap, 28 x 28 cm",
     "price": 15.94,
-    "description": "Dit vierkante Q-Snap-raam houdt borduurstof strak met vier kunststof klemmen.",
+    "description": "Vierkant frame van 28 centimeter dat je borduurstof strak houdt. De vier klemmen klik je los en vast.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00541.jpg"
   },
   {
     "id": "shopify_00566",
-    "name": "Behringer CP3A-M-mengmodule",
+    "name": "Mixermodule Behringer CP3A-M voor synthesizer",
     "price": 29.0,
-    "description": "Deze Behringer-module is een mengpaneel voor het combineren van signalen in een modulaire synthesizer.",
+    "description": "Module voor in een modulaire synthesizer, waarmee je verschillende klanken mengt. Voor wie zelf een systeem opbouwt.",
     "productLabelWeights": {
-      "Muziekproductie & synthesizermodules": 100
+      "Instrument spelen": 70,
+      "Gadgets & techniek": 30
     },
     "primaryGiftCategory": "Muziekproductie & synthesizermodules",
     "imageUrl": "/shopify/shopify_00566.jpg"
   },
   {
     "id": "shopify_00575",
-    "name": "Smeg hoge crèmekleurige kookpot",
+    "name": "Hoge crèmekleurige kookpot van Smeg",
     "price": 151.2,
-    "description": "Deze hoge, crèmekleurige kookpot van Smeg heeft een diameter van 24 centimeter.",
+    "description": "Hoge crèmekleurige pan van Smeg met een doorsnede van 24 centimeter, ideaal voor soep en pasta.",
     "productLabelWeights": {
-      "Koken & keukengerei": 100
+      "Koken": 80,
+      "Wonen & kunst": 20
     },
     "primaryGiftCategory": "Koken & keukengerei",
     "imageUrl": "/shopify/shopify_00575.jpg"
   },
   {
     "id": "shopify_00582",
-    "name": "Viola Tijdstickers: 6 lakens",
+    "name": "Stickers Viola Time, 6 vellen",
     "price": 6.4,
-    "description": "Deze set bevat zes vellen met stickers in altvioolthema, bijvoorbeeld om tijdens muzieklessen te gebruiken.",
+    "description": "Zes vellen stickers met altviolen, leuk om in een muziekboek te plakken of als beloning na de les.",
     "productLabelWeights": {
-      "Muziekaccessoires": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekaccessoires",
     "imageUrl": "/shopify/shopify_00582.jpg"
@@ -666,161 +692,167 @@
     "id": "shopify_00605",
     "name": "Natuurlijke konjacspons voor de gevoelige huid",
     "price": 4.9,
-    "description": "Deze natuurlijke konjacspons bestaat uit plantaardige vezels en is bedoeld voor het reinigen van de gevoelige huid.",
+    "description": "Zachte spons van plantaardige vezels om je gezicht mild mee te reinigen. Geschikt voor de gevoelige huid.",
     "productLabelWeights": {
-      "Huidverzorgingshulpmiddelen": 100
+      "Huid & lichaam": 100
     },
     "primaryGiftCategory": "Huidverzorgingshulpmiddelen",
     "imageUrl": "/shopify/shopify_00605.jpg"
   },
   {
     "id": "shopify_00634",
-    "name": "Stagg blauw kinderdrumstel met drie drums",
+    "name": "Blauw kinderdrumstel van Stagg met drie drums",
     "price": 193.0,
-    "description": "Dit blauwe kinderdrumstel van Stagg bevat een basdrum, snaredrum, tom en het bijbehorende montagemateriaal.",
+    "description": "Echt drumstel op kindermaat in het blauw, met een basdrum, een snaredrum en een tom.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00634.jpg"
   },
   {
     "id": "shopify_00636",
-    "name": "Zeven in een magneet Set van twee",
+    "name": "Inaaibare magneetsluitingen, 2 sets",
     "price": 14.25,
-    "description": "Deze set bevat twee magneetsluitingen die je onzichtbaar in een handtas of portemonnee kunt naaien.",
+    "description": "Twee magneetsluitingen die je onzichtbaar in een zelfgemaakte tas of portemonnee naait.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00636.jpg"
   },
   {
     "id": "shopify_00666",
-    "name": "Kangol 507 grijze wollen pet",
+    "name": "Grijze wollen pet Kangol 507",
     "price": 74.0,
-    "description": "Deze grijze Kangol-pet is naadloos gemaakt van 70 procent wol en 30 procent acryl.",
+    "description": "Grijze, naadloze pet van het merk Kangol, voor het grootste deel van wol. Warm en stijlvol.",
     "productLabelWeights": {
-      "Hoeden & andere modeaccessoires": 100
+      "Mode & accessoires": 100
     },
     "primaryGiftCategory": "Hoeden & andere modeaccessoires",
     "imageUrl": "/shopify/shopify_00666.jpg"
   },
   {
     "id": "shopify_00692",
-    "name": "24 Artistic Studies voor tuba – Frank Woodruff",
+    "name": "Bladmuziek: 24 Artistic Studies voor tuba",
     "price": 21.99,
-    "description": "Dit boek van Frank Woodruff bevat 24 muzikale studies om op tuba te oefenen.",
+    "description": "Boek met 24 oefenstukken voor tuba van Frank Woodruff. Je werkt er aan je techniek en speelt mooie muziek.",
     "productLabelWeights": {
-      "Muziekboeken & bladmuziek": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekboeken & bladmuziek",
     "imageUrl": "/shopify/shopify_00692.jpg"
   },
   {
     "id": "shopify_00700",
-    "name": "Kit AntHouse Sandwich-Acri/Middeld",
+    "name": "Mierennest van AntHouse, medium",
     "price": 89.98,
-    "description": "Deze mierenboerderij bestaat uit een acryl nest en een aparte ruimte waar de mieren voedsel kunnen zoeken.",
+    "description": "Doorzichtig nest waarin je een eigen mierenkolonie ziet graven en leven, met een aparte ruimte waar ze eten zoeken.",
     "productLabelWeights": {
-      "Educatief speelgoed": 100
+      "Wetenschap & ontdekken": 60,
+      "Vogels & natuur kijken": 40
     },
     "primaryGiftCategory": "Educatief speelgoed",
     "imageUrl": "/shopify/shopify_00700.jpg"
   },
   {
     "id": "shopify_00711",
-    "name": "VAN OVERLIGEN - Oprecht water tank / Vlak",
+    "name": "Watertank Front Runner, 40 liter",
     "price": 265.0,
-    "description": "Deze platte, rechtopstaande watertank heeft een inhoud van 40 liter en is bedoeld voor gebruik onderweg.",
+    "description": "Platte tank voor 40 liter water die weinig ruimte inneemt in een camper of terreinwagen.",
     "productLabelWeights": {
-      "Kamperen & wandelen": 100
+      "Kamperen": 60,
+      "Reizen": 40
     },
     "primaryGiftCategory": "Kamperen & wandelen",
     "imageUrl": "/shopify/shopify_00711.jpg"
   },
   {
     "id": "shopify_00716",
-    "name": "Remo RT-0008-SN 8\" oefenpad Silentstroke Head, zwart",
+    "name": "Stil oefenvel van Remo voor drums, 8 inch, zwart",
     "price": 41.03,
-    "description": "Dit oefenpad van Remo heeft een diameter van 8 inch en een gaasvel om stiller te kunnen drummen.",
+    "description": "Oefenvel van gaas met een doorsnede van 20 centimeter, waarop je thuis stil kunt drummen. Je klemt het op een standaard.",
     "productLabelWeights": {
-      "Muziekaccessoires": 100
+      "Drummen & ritme": 100
     },
     "primaryGiftCategory": "Muziekaccessoires",
     "imageUrl": "/shopify/shopify_00716.jpg"
   },
   {
     "id": "shopify_00733",
-    "name": "Hunter x Hunter Noodle Stopper PVC Statue Leorio 17 cm",
+    "name": "Figuur Leorio uit Hunter x Hunter, 17 cm",
     "price": 29.95,
-    "description": "Dit Leorio-figuurtje uit Hunter x Hunter is 17 centimeter hoog en kan op de rand van een beker zitten om het deksel op zijn plek te houden.",
+    "description": "Figuurtje van 17 centimeter van Leorio uit de animeserie Hunter x Hunter. Hij houdt het deksel van je noedelbeker dicht.",
     "productLabelWeights": {
-      "Woondecoratie": 100
+      "Films, series & anime": 80,
+      "Verzamelen & vintage": 20
     },
     "primaryGiftCategory": "Woondecoratie",
     "imageUrl": "/shopify/shopify_00733.jpg"
   },
   {
     "id": "shopify_00739",
-    "name": "FITNESS - Waff Mini Elite",
+    "name": "Balanskussen Waff Mini Elite",
     "price": 60.0,
-    "description": "De Waff Mini Elite is een trainingskussen dat je kunt gebruiken bij oefeningen voor balans en spiercontrole.",
+    "description": "Opblaasbaar kussen waarop je staat of zit om je balans, houding en spieren te trainen. Voor alle leeftijden.",
     "productLabelWeights": {
-      "Fitness & krachttraining": 100
+      "Yoga & stretchen": 60,
+      "Krachttraining & fitness": 40
     },
     "primaryGiftCategory": "Fitness & krachttraining",
     "imageUrl": "/shopify/shopify_00739.jpg"
   },
   {
     "id": "shopify_00744",
-    "name": "Ns Design NXT4a gefreetde cello, Sunburst",
+    "name": "Elektrische cello NS Design NXT4a met fretten",
     "price": 3100.0,
-    "description": "Deze elektrische cello van NS Design heeft frets en een afwerking met een kleurverloop.",
+    "description": "Elektrische cello met fretten, zodat je de juiste toon makkelijker vindt. Met een mooie kleurverloop in de afwerking.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 80,
+      "Gadgets & techniek": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00744.jpg"
   },
   {
     "id": "shopify_00766",
-    "name": "Yamaha YTR-8330EM Bb Custom, goud",
+    "name": "Trompet Yamaha YTR-8330EM, goudkleurig",
     "price": 3519.66,
-    "description": "De goudkleurige Yamaha YTR-8330EM is een professionele trompet in Bes, ontwikkeld met trompettist Eric Miyashiro.",
+    "description": "Professionele trompet met een krachtige, heldere klank, ontwikkeld met trompettist Eric Miyashiro. Voor ervaren spelers.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00766.jpg"
   },
   {
     "id": "shopify_00778",
-    "name": "Meinl PROFDDG1BK Didgeridoo, zwart",
+    "name": "Didgeridoo Meinl Pro",
     "price": 149.0,
-    "description": "Deze zwarte didgeridoo van Meinl is gemaakt van glasvezel.",
+    "description": "Zwarte didgeridoo van licht en sterk glasvezel, met een diepe, trillende klank.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00778.jpg"
   },
   {
     "id": "shopify_00782",
-    "name": "Alchemy-dartvleugels met koperkleurig Samain Skull-motief",
+    "name": "Dartflights van Alchemy met schedelmotief, koperkleurig",
     "price": 0.8,
-    "description": "Dit pakje bevat drie koperkleurige dartvleugels met een schedelmotief.",
+    "description": "Drie koperkleurige flights met een schedelmotief, voor achter op je dartpijlen.",
     "productLabelWeights": {
-      "Darts": 100
+      "Darts, biljart & bowling": 100
     },
     "primaryGiftCategory": "Darts",
     "imageUrl": "/shopify/shopify_00782.jpg"
   },
   {
     "id": "shopify_00799",
-    "name": "Vee Enterprises – stoffen speelvis voor katten",
+    "name": "Kattenkruidspeeltje Yeowww!, Pollock-vis",
     "price": 13.95,
-    "description": "Deze stoffen speelvis voor katten is gevuld met biologisch geteeld kattenkruid.",
+    "description": "Stoffen vis vol sterk biologisch kattenkruid, waar de meeste katten dol op zijn.",
     "productLabelWeights": {
       "Katten": 100
     },
@@ -828,143 +860,137 @@
     "imageUrl": "/shopify/shopify_00799.jpg"
   },
   {
-    "id": "shopify_00812",
-    "name": "Pennington-paal voor een vogelvoederstation",
-    "price": 29.95,
-    "description": "Aan deze paal kun je een voederhuisje of voersilo voor tuinvogels bevestigen.",
-    "productLabelWeights": {
-      "Tuindieren & vogelhuisjes": 80,
-      "Tuin & buitendecoratie": 20
-    },
-    "primaryGiftCategory": "Tuindieren & vogelhuisjes",
-    "imageUrl": "/shopify/shopify_00812.jpg"
-  },
-  {
     "id": "shopify_00835",
-    "name": "Zildjian I RIDE 20\" ILH20R",
+    "name": "Ridebekken Zildjian I Ride, 20 inch",
     "price": 115.0,
-    "description": "Dit Zildjian I Ride-bekken van 20 inch heeft een middelhoge tot hoge klank en een heldere aanslag.",
+    "description": "Ridebekken van 20 inch met een heldere, vrij hoge klank. Geschikt voor veel muziekstijlen.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00835.jpg"
   },
   {
     "id": "shopify_00840",
-    "name": "COSRX AHA 7 exfoliërende gezichtsverzorging, 100 ml",
+    "name": "Exfoliërende gezichtsverzorging COSRX AHA 7, 100 ml",
     "price": 18.9,
-    "description": "Deze exfoliërende gezichtsverzorging van COSRX bevat 7 procent AHA en is bedoeld voor een huid met verstopte poriën.",
+    "description": "Verzorgende vloeistof met 7% glycolzuur die dode huidcellen losmaakt, voor een gladdere huid. Gebruik overdag zonnebrand.",
     "productLabelWeights": {
-      "Huidverzorging": 100
+      "Huid & lichaam": 100
     },
     "primaryGiftCategory": "Huidverzorging",
     "imageUrl": "/shopify/shopify_00840.jpg"
   },
   {
     "id": "shopify_00850",
-    "name": "Yamaha YRGB-61 houten grootbasblokfluit",
+    "name": "Houten grootbasblokfluit Yamaha YRGB-61",
     "price": 2289.0,
-    "description": "De Yamaha YRGB-61 is een grootbasblokfluit in C, gemaakt van esdoornhout en met barokvingerzetting.",
+    "description": "Grote esdoornhouten blokfluit met een diepe, warme toon die een ensemble een stevige basis geeft. Voor ervaren spelers.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00850.jpg"
   },
   {
     "id": "shopify_00854",
-    "name": "Le Toy Van houten speelgoedchocoladetaart",
+    "name": "Houten speelgoedchocoladetaart Le Toy Van",
     "price": 24.95,
-    "description": "Deze houten speelgoedtaart kun je met de meegeleverde taartschep in zes stukken verdelen.",
+    "description": "Houten chocoladetaart voor in de speelgoedkeuken. Kinderen verdelen hem in zes stukken en delen uit met de taartschep.",
     "productLabelWeights": {
-      "Poppen & rollenspel": 100
+      "Fantasiespel & poppen": 70,
+      "Koken": 30
     },
     "primaryGiftCategory": "Poppen & rollenspel",
     "imageUrl": "/shopify/shopify_00854.jpg"
   },
   {
     "id": "shopify_00868",
-    "name": "Garlando 2c4-127 blauwe waterdichte tafeltennishoes",
+    "name": "Waterdichte hoes van Garlando voor tafeltennistafel, blauw",
     "price": 34.9,
-    "description": "Deze blauwe, waterdichte hoes met rits beschermt een tafeltennistafel tegen regen en vuil.",
+    "description": "Blauwe, waterdichte hoes met rits die een tafeltennistafel buiten droog en schoon houdt.",
     "productLabelWeights": {
-      "Tafeltennis": 100
+      "Tafelvoetbal, tafeltennis & airhockey": 100
     },
     "primaryGiftCategory": "Tafeltennis",
     "imageUrl": "/shopify/shopify_00868.jpg"
   },
   {
     "id": "shopify_00874",
-    "name": "Chaco Liner Pen Stijl Roze",
+    "name": "Krijtpen van Chaco voor stof, roze",
     "price": 8.95,
-    "description": "Met deze roze textielmarkeerpen breng je rechte lijnen en gebogen vormen aan op stof.",
+    "description": "Pen met roze krijtpoeder waarmee je dunne lijnen op stof tekent. Handig om een naaipatroon af te tekenen.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00874.jpg"
   },
   {
     "id": "shopify_00878",
-    "name": "Valjeolijn - Game Colour - Fluorescent Red 18ml",
+    "name": "Verf Vallejo Game Colour, fluorescerend rood, 18 ml",
     "price": 2.75,
-    "description": "Dit flesje bevat 18 milliliter fluorescerend rode modelbouwverf voor figuren en miniaturen.",
+    "description": "Flesje van 18 ml felrode, fluorescerende verf voor miniaturen en modelbouw. Geeft vuur en magie een gloeiend effect.",
     "productLabelWeights": {
-      "Tekenen & schilderen": 100
+      "Tekenen & schilderen": 60,
+      "Rollenspel & fantasywerelden": 40
     },
     "primaryGiftCategory": "Tekenen & schilderen",
     "imageUrl": "/shopify/shopify_00878.jpg"
   },
   {
     "id": "shopify_00890",
-    "name": "Yamaha YRB-302BII Bass Recorder Baroque, sleutel van F",
+    "name": "Basblokfluit Yamaha YRB-302BII in F",
     "price": 214.3,
-    "description": "De Yamaha YRB-302BII is een basblokfluit in F van kunststof, met barokvingerzetting.",
+    "description": "Basblokfluit van sterk kunststof met een zuivere, volle klank. Een betaalbaar alternatief voor een houten exemplaar.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00890.jpg"
   },
   {
     "id": "shopify_00903",
-    "name": "Roland Juno D8-synthesizer",
+    "name": "Synthesizer Roland Juno D8",
     "price": 1177.0,
-    "description": "De Roland Juno D8 is een digitaal keyboard met synthesizerklanken voor thuis en op het podium.",
+    "description": "Lichte synthesizer met veel verschillende klanken en een duidelijke indeling. Voor optredens met een band en om zelf nummers te maken.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 80,
+      "Gadgets & techniek": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00903.jpg"
   },
   {
     "id": "shopify_00905",
-    "name": "BOSPHORUS – Bosporus 26 Antieke rit",
+    "name": "Ridebekken Bosphorus Antique, 26 inch",
     "price": 471.0,
-    "description": "De Bosphorus Antique Ride is een ridebekken van 26 inch met twee verschillende oppervlakteafwerkingen.",
+    "description": "Groot ridebekken van 26 inch dat een droge en een heldere klank combineert. Voor ervaren drummers, bijvoorbeeld in jazz.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00905.jpg"
   },
   {
     "id": "shopify_00907",
-    "name": "Quinto-slaginstrument van 11 inch",
+    "name": "Quinto-conga LP Eddie Montalvo, 11 inch",
     "price": 615.8,
-    "description": "Dit quinto-slaginstrument van 11 inch maakt deel uit van de Eddie Montalvo-serie.",
+    "description": "Slanke, hoge congatrommel van 11 inch, de kleinste en helderste van een set. Uit de serie van percussionist Eddie Montalvo.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00907.jpg"
   },
   {
     "id": "shopify_00915",
-    "name": "Mungyo Soft Pastels, ART060 MPS12",
+    "name": "Softpastels van Mungyo",
     "price": 2.45,
-    "description": "Deze Mungyo-set bevat twaalf zachte pastelkrijtjes om kleuren te mengen en kleurverlopen te maken.",
+    "description": "Twaalf zachte pastelkrijtjes waarmee je kleuren makkelijk mengt en mooie overgangen maakt.",
     "productLabelWeights": {
       "Tekenen & schilderen": 100
     },
@@ -973,88 +999,91 @@
   },
   {
     "id": "shopify_00918",
-    "name": "Bull's Darts DRAGON Flights",
+    "name": "Dartflights Bull's Dragon",
     "price": 4.95,
-    "description": "De Bull’s Dragon Flights zijn lichte, voorgevormde dartvleugels met vinnen die haaks op elkaar staan.",
+    "description": "Stevige dartflights met een draak, gemaakt uit één stuk. Ze buigen niet snel om en houden je pijl stabiel.",
     "productLabelWeights": {
-      "Darts": 100
+      "Darts, biljart & bowling": 100
     },
     "primaryGiftCategory": "Darts",
     "imageUrl": "/shopify/shopify_00918.jpg"
   },
   {
     "id": "shopify_00919",
-    "name": "CANDELEN - 100 platte metalen basis voor lampstoestellen - 15 mm diameter",
+    "name": "Metalen lonthouders voor kaarsen, 15 mm, 100 stuks",
     "price": 5.0,
-    "description": "Deze set bevat honderd metalen voetjes van 15 millimeter om lonten in zelfgemaakte kaarsen vast te zetten.",
+    "description": "Honderd metalen voetjes van 15 millimeter die de lont onder in een zelfgemaakte kaars op zijn plek houden.",
     "productLabelWeights": {
-      "Kaarsen & geur maken": 100
+      "Kaarsen maken": 100
     },
     "primaryGiftCategory": "Kaarsen & geur maken",
     "imageUrl": "/shopify/shopify_00919.jpg"
   },
   {
     "id": "shopify_00926",
-    "name": "Rösle roestvrijstalen kipbraadrek voor de barbecue",
+    "name": "Kippenbrader van Rösle voor de barbecue",
     "price": 29.95,
-    "description": "Dit roestvrijstalen braadrek houdt een hele kip rechtop tijdens het garen op een barbecue met deksel.",
+    "description": "Rek dat een hele kip rechtop houdt op de barbecue, zodat het vel rondom knapperig wordt. Voor een barbecue met deksel.",
     "productLabelWeights": {
-      "Barbecue & grillen": 100
+      "Barbecueën": 100
     },
     "primaryGiftCategory": "Barbecue & grillen",
     "imageUrl": "/shopify/shopify_00926.jpg"
   },
   {
     "id": "shopify_00927",
-    "name": "Gepersonaliseerde gepersonaliseerde naam in graffiti",
+    "name": "Bewaarkistje met gegraveerde naam",
     "price": 48.95,
-    "description": "Dit herinneringskistje kun je laten personaliseren met een gegraveerde naam.",
+    "description": "Houten kistje met een gegraveerde naam, om kleine herinneringen zoals foto's en kaartjes in te bewaren.",
     "productLabelWeights": {
-      "Woondecoratie": 100
+      "Verzamelen & vintage": 60,
+      "Wonen & kunst": 40
     },
     "primaryGiftCategory": "Woondecoratie",
     "imageUrl": "/shopify/shopify_00927.jpg"
   },
   {
     "id": "shopify_00933",
-    "name": "Bamboespijst, met bladeren, 15 cm, 250 cm",
+    "name": "Bamboeprikkers met blad, 15 cm, 250 stuks",
     "price": 5.95,
-    "description": "Deze verpakking bevat 250 bamboespiesjes van 15 centimeter met een breed uiteinde om ze makkelijker vast te houden.",
+    "description": "Pak van 250 bamboeprikkers van 15 centimeter met een breed uiteinde, zodat je ze makkelijk vastpakt. Ideaal voor saté.",
     "productLabelWeights": {
-      "Koken & keukengerei": 100
+      "Gasten ontvangen": 70,
+      "Koken": 30
     },
     "primaryGiftCategory": "Koken & keukengerei",
     "imageUrl": "/shopify/shopify_00933.jpg"
   },
   {
     "id": "shopify_00955",
-    "name": "Lichaamsvast gereedschap BSTSMB6 Zwakke geneeskunde/muurbal 6 pond",
+    "name": "Zachte medicijnbal van Body-Solid, 2,7 kg",
     "price": 69.0,
-    "description": "Deze zachte medicijnbal weegt ongeveer 2,7 kilogram en is bedoeld voor gooi- en vangoefeningen.",
+    "description": "Zachte bal van 2,7 kilo om naar elkaar te gooien en te vangen. Traint je armen, buik en rug.",
     "productLabelWeights": {
-      "Fitness & krachttraining": 100
+      "Krachttraining & fitness": 100
     },
     "primaryGiftCategory": "Fitness & krachttraining",
     "imageUrl": "/shopify/shopify_00955.jpg"
   },
   {
     "id": "shopify_00959",
-    "name": "Liefde vlucht (Mickey & Minnie Mouse Hartballon Figuur",
+    "name": "Disney-beeldje: Mickey en Minnie in luchtballon",
     "price": 114.99,
-    "description": "Dit decoratieve beeldje toont Mickey en Minnie Mouse in een hartvormige luchtballon.",
+    "description": "Beeldje van Mickey en Minnie in een hartvormige luchtballon. Een romantisch cadeau voor Disneyfans.",
     "productLabelWeights": {
-      "Woondecoratie": 100
+      "Films, series & anime": 70,
+      "Verzamelen & vintage": 30
     },
     "primaryGiftCategory": "Woondecoratie",
     "imageUrl": "/shopify/shopify_00959.jpg"
   },
   {
     "id": "shopify_00960",
-    "name": "Gutermann textiel kleai 10g",
+    "name": "Textiellijmstift van Gütermann",
     "price": 4.25,
-    "description": "Deze tube bevat 10 gram Gütermann-textiellijm voor kleine naai- en knutselprojecten.",
+    "description": "Lijmstift van 10 gram die stof tijdelijk op zijn plek houdt, handig in plaats van spelden.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_00960.jpg"
@@ -1063,64 +1092,67 @@
     "id": "shopify_00973",
     "name": "Orkestratel van Meinl",
     "price": 49.9,
-    "description": "Deze orkestratel van Meinl is een slaginstrument van staal en hout dat een ratelend geluid maakt.",
+    "description": "Ratel van staal en hout die een luid, knarsend geluid maakt. Voor orkest, schoolmuziek of theater.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 70,
+      "Instrument spelen": 30
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00973.jpg"
   },
   {
     "id": "shopify_00984",
-    "name": "Ludwig Vistalite ZEP - shell pack, 14/16/18/14/26 - met tarola",
+    "name": "Drumstel Ludwig Vistalite Zep",
     "price": 5499.0,
-    "description": "Deze Ludwig Vistalite-set bevat vijf drumketels van transparant acryl, waaronder een snaredrum.",
+    "description": "Drumstel met ketels van doorzichtig acryl, geïnspireerd op de drummer van Led Zeppelin. Opvallend om te zien en luid van klank.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_00984.jpg"
   },
   {
     "id": "shopify_00998",
-    "name": "Pathfinder 2e editie Combat Pad",
+    "name": "Hulpbord voor rollenspellen, Pathfinder Combat Pad",
     "price": 21.24,
-    "description": "Op dit bord houd je tijdens een rollenspel zoals Pathfinder bij wie wanneer aan de beurt is.",
+    "description": "Magnetisch bord waarop je bij Pathfinder of Dungeons & Dragons bijhoudt wie er aan de beurt is.",
     "productLabelWeights": {
-      "Tafelrollenspellen": 100
+      "Rollenspel & fantasywerelden": 100
     },
     "primaryGiftCategory": "Tafelrollenspellen",
     "imageUrl": "/shopify/shopify_00998.jpg"
   },
   {
     "id": "shopify_01001",
-    "name": "5-11 Brand Beeline Unisex Tactical Beanie Ranger Green 89167-186",
+    "name": "Tactische muts 5.11 Beeline, groen",
     "price": 16.9,
-    "description": "Deze groene, windwerende muts van polyester helpt je warm te blijven tijdens koude dagen.",
+    "description": "Warme groene muts die de wind tegenhoudt. Voor wandelen, kamperen en werken in de kou.",
     "productLabelWeights": {
-      "Hoeden & andere modeaccessoires": 100
+      "Mode & accessoires": 50,
+      "Wandelen": 50
     },
     "primaryGiftCategory": "Hoeden & andere modeaccessoires",
     "imageUrl": "/shopify/shopify_01001.jpg"
   },
   {
     "id": "shopify_01002",
-    "name": "Clover steekmarkeerders",
+    "name": "Steekmarkeerders van Clover voor breien",
     "price": 9.0,
-    "description": "Met deze ringen in twee maten markeer je op je breinaalden waar een patroon begint of eindigt.",
+    "description": "Ringetjes in twee maten en kleuren die je op je breinaald schuift. Zo zie je waar een patroon begint en eindigt.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Breien, haken & weven": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_01002.jpg"
   },
   {
     "id": "shopify_01035",
-    "name": "Playmobil papagei - vogel - 0194",
+    "name": "Papegaai van Playmobil",
     "price": 1.79,
-    "description": "Deze Playmobil-papegaai is een losse, tweedehands speelfiguur.",
+    "description": "Losse tweedehands papegaai van Playmobil, als aanvulling op een piratenschip of jungleset.",
     "productLabelWeights": {
-      "Poppen & rollenspel": 100
+      "Fantasiespel & poppen": 100
     },
     "primaryGiftCategory": "Poppen & rollenspel",
     "ageMax": 17,
@@ -1128,44 +1160,47 @@
   },
   {
     "id": "shopify_01054",
-    "name": "My Village – Mijn dorp Scatter Stone Bruin 440g",
+    "name": "Siersteentjes My Village voor miniatuurdorp, 440 g",
     "price": 1.85,
-    "description": "Dit zakje bevat 440 gram bruine decoratiesteentjes voor paden en andere details in een miniatuurdorp.",
+    "description": "Zak met 440 gram kleine bruine steentjes, waarmee je straten en paadjes maakt in een miniatuur- of kerstdorp.",
     "productLabelWeights": {
-      "Woondecoratie": 100
+      "Knutselen & papier": 60,
+      "Verzamelen & vintage": 40
     },
     "primaryGiftCategory": "Woondecoratie",
     "imageUrl": "/shopify/shopify_01054.jpg"
   },
   {
     "id": "shopify_01064",
-    "name": "Total Shoulder 300 Diamonds Cod (PL300-TOTALSHOULDER)",
+    "name": "Schoudertrainer voor thuis",
     "price": 2600.0,
-    "description": "De Total Shoulder 300 is een fitnesstoestel voor gerichte schoudertraining.",
+    "description": "Krachtapparaat dat speciaal je schouders traint, met verschillende oefeningen op één toestel.",
     "productLabelWeights": {
-      "Fitness & krachttraining": 100
+      "Krachttraining & fitness": 100
     },
     "primaryGiftCategory": "Fitness & krachttraining",
     "imageUrl": "/shopify/shopify_01064.jpg"
   },
   {
     "id": "shopify_01085",
-    "name": "Alesis Nitro Pro Kit elektronisch drumstel",
+    "name": "Elektronisch drumstel Alesis Nitro Pro Kit",
     "price": 698.0,
-    "description": "De Alesis Nitro Pro Kit is een elektronisch drumstel met aanpasbare klanken.",
+    "description": "Compleet elektronisch drumstel met gevoelige pads, ook goed voor beginners. Met een koptelefoon stoor je niemand.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_01085.jpg"
   },
   {
     "id": "shopify_01088",
-    "name": "Abrick ziekenhuis speelset",
+    "name": "Ziekenhuisspeelset van Abrick",
     "price": 14.95,
-    "description": "Deze ziekenhuisspeelset van Abrick bevat drie voertuigen en drie figuurtjes.",
+    "description": "Bouw een ziekenhuis van grote blokken, met drie voertuigen en drie poppetjes. Voor peuters vanaf 18 maanden.",
     "productLabelWeights": {
-      "Poppen & rollenspel": 100
+      "Fantasiespel & poppen": 60,
+      "Bouwen & modelbouw": 40
     },
     "primaryGiftCategory": "Poppen & rollenspel",
     "ageMin": 1,
@@ -1174,11 +1209,11 @@
   },
   {
     "id": "shopify_01091",
-    "name": "Sebra Forged Santokumes 18 cm",
+    "name": "Santokumes van Sebra, 18 cm",
     "price": 67.5,
-    "description": "Dit gesmede santokumes met een lemmet van 18 centimeter is geschikt om groenten, vis en vlees te snijden.",
+    "description": "Breed Japans mes van 18 centimeter voor groente, vis en vlees. Gesmeed van Japans staal en verpakt in een houten kistje.",
     "productLabelWeights": {
-      "Keukenmessen & slijpen": 100
+      "Koken": 100
     },
     "primaryGiftCategory": "Keukenmessen & slijpen",
     "ageMin": 18,
@@ -1186,33 +1221,35 @@
   },
   {
     "id": "shopify_01093",
-    "name": "Snaredrum uit de Tama SLP-serie (LGH1465E-GNE)",
+    "name": "Snaredrum van Tama, hickory, 14 inch",
     "price": 369.0,
-    "description": "Deze snaredrum uit de Tama SLP-serie heeft een ketel van hickoryhout en een glanzende houtafwerking.",
+    "description": "Snaredrum van Tama uit de SLP-serie met een ketel van hickoryhout. Heeft een volle, krachtige klank.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_01093.jpg"
   },
   {
     "id": "shopify_01096",
-    "name": "Pearl – Perl Crystal Beat Tangerine Glass 8×7\" Rack Tom Tom Drum Acrylic CRB0807T/C731 Authorized Dealer",
+    "name": "Tom Pearl Crystal Beat, mandarijnoranje",
     "price": 242.0,
-    "description": "Deze Pearl Crystal Beat-tom van 8 bij 7 inch heeft een oranje, transparante acrylketel.",
+    "description": "Kleine tom van doorzichtig oranje acryl, 8 inch breed. Een opvallende uitbreiding voor een drumstel.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_01096.jpg"
   },
   {
     "id": "shopify_01097",
-    "name": "Geel springtouw met houten handvatten",
+    "name": "Springtouw met houten handvatten, geel",
     "price": 9.95,
-    "description": "Dit gele springtouw is twee meter lang en heeft houten handvatten.",
+    "description": "Geel springtouw van 2 meter met houten handvatten, voor kinderen die graag buiten spelen.",
     "productLabelWeights": {
-      "Buitenspeelgoed & sportspel": 100
+      "Buiten spelen": 100
     },
     "primaryGiftCategory": "Buitenspeelgoed & sportspel",
     "ageMin": 3,
@@ -1220,22 +1257,24 @@
   },
   {
     "id": "shopify_01099",
-    "name": "De volgende opties zijn",
+    "name": "Bouwset van Nanoblock, telescoop",
     "price": 12.9,
-    "description": "Met dit Nanoblock-bouwpakket maak je een miniatuurmodel van een astronomische telescoop.",
+    "description": "Bouw een kleine sterrenkijker van piepkleine blokjes. Een precies werkje voor liefhebbers van ruimtevaart.",
     "productLabelWeights": {
-      "Bouwspeelgoed & modelbouw": 100
+      "Bouwen & modelbouw": 60,
+      "Wetenschap & ontdekken": 40
     },
     "primaryGiftCategory": "Bouwspeelgoed & modelbouw",
     "imageUrl": "/shopify/shopify_01099.jpg"
   },
   {
     "id": "shopify_01103",
-    "name": "Intex blauw kinderbootje voor het zwembad",
+    "name": "Blauw kinderbootje van Intex voor het zwembad",
     "price": 5.95,
-    "description": "Dit blauwe opblaasbootje van vinyl heeft de vorm van een speedboot en is bedoeld om mee te spelen in het zwembad.",
+    "description": "Blauwe opblaasboot in de vorm van een speedboot, waarmee kinderen in het zwembad spelen.",
     "productLabelWeights": {
-      "Buitenspeelgoed & sportspel": 100
+      "Strand & water": 60,
+      "Buiten spelen": 40
     },
     "primaryGiftCategory": "Buitenspeelgoed & sportspel",
     "ageMax": 17,
@@ -1243,66 +1282,69 @@
   },
   {
     "id": "shopify_01121",
-    "name": "Air Hardening Modellering Clay wit 500G Mont Marte Groothandel Handwerkskunstlevering",
+    "name": "Luchtdrogende klei Mont Marte, wit, 500 g",
     "price": 4.3,
-    "description": "Deze witte boetseerklei van Mont Marte droogt aan de lucht. De verpakking bevat 500 gram.",
+    "description": "Witte klei van 500 gram die vanzelf hard wordt aan de lucht, dus je hebt geen oven nodig. Daarna kun je hem beschilderen.",
     "productLabelWeights": {
-      "Keramiek & boetseren": 100
+      "Klei & boetseren": 70,
+      "Tekenen & schilderen": 30
     },
     "primaryGiftCategory": "Keramiek & boetseren",
     "imageUrl": "/shopify/shopify_01121.jpg"
   },
   {
     "id": "shopify_01123",
-    "name": "Meinl ES-SET 4pc Eggsshaker Set",
+    "name": "Shaker-eitjes van Meinl, 4 stuks",
     "price": 9.5,
-    "description": "Deze set bevat vier eivormige shakers van Meinl om ritmes mee te spelen.",
+    "description": "Vier shakers in de vorm van een ei, waarmee je makkelijk een ritme meespeelt. Leuk voor jong en oud.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_01123.jpg"
   },
   {
     "id": "shopify_01140",
-    "name": "SiNOZ Glow Tonic met 5% glycolzuur",
+    "name": "Gezichtstoner SiNOZ Glow Tonic met 5% glycolzuur",
     "price": 23.0,
-    "description": "Deze gezichtstoner van SiNOZ bevat 5 procent glycolzuur en is bedoeld om de huid mild te exfoliëren.",
+    "description": "Gezichtstoner met 5% glycolzuur die dode huidcellen zacht verwijdert. Gebruik overdag ook zonnebrandcrème.",
     "productLabelWeights": {
-      "Huidverzorging": 100
+      "Huid & lichaam": 100
     },
     "primaryGiftCategory": "Huidverzorging",
     "imageUrl": "/shopify/shopify_01140.jpg"
   },
   {
     "id": "shopify_01166",
-    "name": "Groen",
+    "name": "Notenkraker, groen",
     "price": 5.99,
-    "description": "Deze groene notenkraker van gegoten aluminium kan ook schroefdoppen en champagnekurken helpen openen.",
+    "description": "Stevige groene notenkraker van aluminium die ook schroefdoppen en champagnekurken helpt openen.",
     "productLabelWeights": {
-      "Koken & keukengerei": 100
+      "Koken": 70,
+      "Gasten ontvangen": 30
     },
     "primaryGiftCategory": "Koken & keukengerei",
     "imageUrl": "/shopify/shopify_01166.jpg"
   },
   {
     "id": "shopify_01174",
-    "name": "HOKEMA - Kalimba B7 - 432 Hz speciale stemmen",
+    "name": "Duimpiano Hokema Kalimba B7, 432 Hz",
     "price": 55.0,
-    "description": "Deze compacte Hokema-kalimba heeft zeven metalen tongen die je met je duimen bespeelt.",
+    "description": "Kleine Duitse duimpiano met zeven tonen en een zachte, rustgevende klank. Makkelijk te bespelen zonder muziekervaring.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 70,
+      "Ontspannen": 30
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_01174.jpg"
   },
   {
     "id": "shopify_01183",
-    "name": "Teller van de teelrooi",
+    "name": "Blauwgroene toerenteller voor breien",
     "price": 4.76,
-    "description": "Met deze blauwgroene toerenteller houd je bij hoeveel rijen je al hebt gebreid.",
+    "description": "Klein tellertje waarmee je bijhoudt hoeveel rijen je hebt gebreid. Nooit meer de tel kwijt.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Breien, haken & weven": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_01183.jpg"
@@ -1311,40 +1353,41 @@
     "id": "shopify_01185",
     "name": "Gebroken witte blinde rits",
     "price": 3.95,
-    "description": "Deze gebroken witte blinde rits is 40 centimeter lang en bijna onzichtbaar als hij gesloten is.",
+    "description": "Gebroken witte rits van 40 centimeter die bijna onzichtbaar is als hij dicht zit. Voor een jurk of rok.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_01185.jpg"
   },
   {
     "id": "shopify_01197",
-    "name": "Meinl – De volgende punten zijn van toepassing (A-CS3)",
+    "name": "Bekkenset Meinl A-CS3 van Benny Greb",
     "price": 1999.0,
-    "description": "Dit is een set drumbekkens van Meinl, samengesteld door drummer Benny Greb.",
+    "description": "Set bekkens van Meinl, samengesteld door drummer Benny Greb. Met een warme en veelzijdige klank.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Drummen & ritme": 80,
+      "Instrument spelen": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_01197.jpg"
   },
   {
     "id": "shopify_01199",
-    "name": "Jupiter Bass Fluet JBF1000",
+    "name": "Basfluit Jupiter JBF1000",
     "price": 3898.0,
-    "description": "De Jupiter JBF1000 is een verzilverde basdwarsfluit in C.",
+    "description": "Grote, lage dwarsfluit met een gebogen kop en een warme klank. Voor ervaren fluitisten in een ensemble.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_01199.jpg"
   },
   {
     "id": "shopify_01210",
-    "name": "Little Dutch Fairy Garden zachte activiteitenblokken",
+    "name": "Zachte activiteitenblokken Little Dutch Fairy Garden",
     "price": 18.65,
-    "description": "Deze zachte activiteitenblokken van Little Dutch hebben verschillende kleuren, texturen en geluidjes om te ontdekken.",
+    "description": "Zachte blokken met verschillende kleuren, stoffen en geluidjes, die je baby voelt, schudt en stapelt.",
     "productLabelWeights": {
       "Baby & peuter": 100
     },
@@ -1354,44 +1397,47 @@
   },
   {
     "id": "shopify_01211",
-    "name": "After Later Audio – Na een later geluidsmonokel - halfblind",
+    "name": "Synthesizermodule After Later Audio Monocle",
     "price": 148.0,
-    "description": "De Monocle van After Later Audio is een module om signalen in een modulaire synthesizer te mengen en te regelen.",
+    "description": "Compacte module voor een modulaire synthesizer, waarmee je het volume van signalen regelt. Voor wie zelf een systeem bouwt.",
     "productLabelWeights": {
-      "Muziekproductie & synthesizermodules": 100
+      "Instrument spelen": 70,
+      "Gadgets & techniek": 30
     },
     "primaryGiftCategory": "Muziekproductie & synthesizermodules",
     "imageUrl": "/shopify/shopify_01211.jpg"
   },
   {
     "id": "shopify_01214",
-    "name": "Denner-grootbasblokfluit in C",
+    "name": "Grootbasblokfluit Denner in C",
     "price": 3890.0,
-    "description": "De Denner-grootbasblokfluit in C is gemaakt van perenhout.",
+    "description": "Zeer grote blokfluit van perenhout met een krachtige, diepe klank. Professioneel instrument voor ensembles.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 100
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_01214.jpg"
   },
   {
     "id": "shopify_01218",
-    "name": "Korg OpSix MKII Altered FM Synthesizer",
+    "name": "Synthesizer Korg opsix MKII",
     "price": 529.0,
-    "description": "De Korg Opsix MKII is een digitale FM-synthesizer waarop je meerdere noten tegelijk kunt spelen.",
+    "description": "Digitale synthesizer waarmee je bijzondere, moderne klanken ontwerpt. Voor in de studio en op het podium.",
     "productLabelWeights": {
-      "Muziekinstrumenten": 100
+      "Instrument spelen": 80,
+      "Gadgets & techniek": 20
     },
     "primaryGiftCategory": "Muziekinstrumenten",
     "imageUrl": "/shopify/shopify_01218.jpg"
   },
   {
     "id": "shopify_01223",
-    "name": "Mondo Spidey-opblaasbootje, 112 cm",
+    "name": "Opblaasbootje Mondo Spidey, 112 cm",
     "price": 16.9,
-    "description": "Dit opblaasbootje van 112 centimeter is geel en oranje, met afbeeldingen van Spidey, Ghost-Spider en Miles Morales.",
+    "description": "Geel met oranje opblaasboot van 112 centimeter met Spidey en zijn vrienden, voor in het zwembad.",
     "productLabelWeights": {
-      "Buitenspeelgoed & sportspel": 100
+      "Strand & water": 70,
+      "Films, series & anime": 30
     },
     "primaryGiftCategory": "Buitenspeelgoed & sportspel",
     "ageMax": 17,
@@ -1401,42 +1447,43 @@
     "id": "shopify_01226",
     "name": "Biljartset van Aramith",
     "price": 310.97,
-    "description": "Deze biljartset van Aramith bevat poolballen en accessoires voor het gebruik en onderhoud ervan.",
+    "description": "Biljartballen van het Belgische merk Aramith, bekend om hun kwaliteit, met spullen om ze te onderhouden.",
     "productLabelWeights": {
-      "Biljart": 100
+      "Darts, biljart & bowling": 100
     },
     "primaryGiftCategory": "Biljart",
     "imageUrl": "/shopify/shopify_01226.jpg"
   },
   {
     "id": "shopify_01230",
-    "name": "T1.3 GOLD POOL TABLE TL",
+    "name": "Design-pooltafel Teckell T1.3, goud",
     "price": 53550.0,
-    "description": "De Teckell T1.3 Gold is een pooltafel die verkrijgbaar is in uitvoeringen van acht en negen voet.",
+    "description": "Exclusieve pooltafel met glazen poten en randen met 24-karaats goud. Een kunstwerk waar je echt op speelt.",
     "productLabelWeights": {
-      "Biljart": 100
+      "Darts, biljart & bowling": 100
     },
     "primaryGiftCategory": "Biljart",
     "imageUrl": "/shopify/shopify_01230.jpg"
   },
   {
     "id": "shopify_01233",
-    "name": "Blokkers voor brei: De Mindful Collection in Turquoise",
+    "name": "Spanblokken voor breiwerk, turquoise",
     "price": 29.5,
-    "description": "Met deze turquoise blokkeerkammen zet je brei- of haakwerk vast terwijl het in de juiste vorm droogt.",
+    "description": "Turquoise kammetjes met pinnen die je brei- of haakwerk strak houden terwijl het in vorm droogt.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Breien, haken & weven": 100
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_01233.jpg"
   },
   {
     "id": "shopify_01237",
-    "name": "De kanard Napoleon",
+    "name": "Badeend Napoleon",
     "price": 19.9,
-    "description": "Dit badeendje is verkleed als Napoleon en draagt de Franse driekleur.",
+    "description": "Badeendje verkleed als Napoleon, met steek en de Franse kleuren. Een grappig cadeautje voor geschiedenisliefhebbers.",
     "productLabelWeights": {
-      "Badspeelgoed": 100
+      "Humor": 70,
+      "Verzamelen & vintage": 30
     },
     "primaryGiftCategory": "Badspeelgoed",
     "imageUrl": "/shopify/shopify_01237.jpg"
@@ -1445,42 +1492,45 @@
     "id": "shopify_01289",
     "name": "Zachte Jellycat-drakenknuffel",
     "price": 31.9,
-    "description": "Deze zachte Jellycat-drakenknuffel is licht saliegroen en heeft hoorntjes en een lange staart.",
+    "description": "Superzachte groene draak van Jellycat met hoorntjes, vleugels en een lange staart. Een knuffel voor jong en oud.",
     "productLabelWeights": {
-      "Knuffels": 100
+      "Fantasiespel & poppen": 60,
+      "Baby & peuter": 40
     },
     "primaryGiftCategory": "Knuffels",
     "imageUrl": "/shopify/shopify_01289.jpg"
   },
   {
     "id": "shopify_01298",
-    "name": "Donic Classic tafeltennis vleermuiscase",
+    "name": "Hoes van Donic voor tafeltennisbat",
     "price": 6.99,
-    "description": "Dit Donic-hoesje van nylon is bedoeld om een tafeltennisbatje te beschermen.",
+    "description": "Nylon hoes die je tafeltennisbatje beschermt tegen stof en stoten.",
     "productLabelWeights": {
-      "Tafeltennis": 100
+      "Tafelvoetbal, tafeltennis & airhockey": 100
     },
     "primaryGiftCategory": "Tafeltennis",
     "imageUrl": "/shopify/shopify_01298.jpg"
   },
   {
     "id": "shopify_01351",
-    "name": "ElevateTM 6-stukken Utensielen Carousel Set met Tongs B79-KS276",
+    "name": "Keukengereiset Joseph Joseph Elevate, 6-delig",
     "price": 115.99,
-    "description": "Deze grijze Joseph Joseph-set bevat zes stukken keukengerei, waaronder een tang, op een draaibare houder.",
+    "description": "Zes stuks keukengerei op een draaiende houder. De lepels raken het aanrecht niet, dus het blijft schoon.",
     "productLabelWeights": {
-      "Koken & keukengerei": 100
+      "Koken": 70,
+      "Opgeruimd & georganiseerd": 30
     },
     "primaryGiftCategory": "Koken & keukengerei",
     "imageUrl": "/shopify/shopify_01351.jpg"
   },
   {
     "id": "shopify_01378",
-    "name": "SpinAgain",
+    "name": "Stapelspeelgoed Fat Brain Toys SpinAgain",
     "price": 35.95,
-    "description": "Bij dit stapelspeelgoed draaien gekleurde schijven naar beneden langs een spiraalvormige paal.",
+    "description": "Laat de gekleurde schijven los en ze draaien langs de paal naar beneden. Peuters blijven ernaar kijken en stapelen.",
     "productLabelWeights": {
-      "Baby & peuter": 100
+      "Baby & peuter": 70,
+      "Fantasiespel & poppen": 30
     },
     "primaryGiftCategory": "Baby & peuter",
     "ageMin": 1,
@@ -1489,20 +1539,20 @@
   },
   {
     "id": "shopify_01438",
-    "name": "Unicorn Checkout Pocket Card 50",
+    "name": "Zakkaart van Unicorn met dartuitgooien",
     "price": 12.9,
-    "description": "Op deze dubbelzijdige zakkaart staan tips en scorecombinaties om een dartleg uit te gooien.",
+    "description": "Kaartje met tips en scorecombinaties om een dartspel uit te gooien. Handig naast het bord.",
     "productLabelWeights": {
-      "Darts": 100
+      "Darts, biljart & bowling": 100
     },
     "primaryGiftCategory": "Darts",
     "imageUrl": "/shopify/shopify_01438.jpg"
   },
   {
     "id": "shopify_01469",
-    "name": "Credo-nagelvijl van ongeveer 13 centimeter",
+    "name": "Saffiervijl van Credo voor nagels, 13 cm",
     "price": 6.95,
-    "description": "Deze Credo-nagelvijl van ongeveer 13 centimeter heeft een saffierlaag waarmee je nagels in vorm vijlt.",
+    "description": "Nagelvijl van 13 centimeter met een laagje saffierkorrel, die je nagels netjes in vorm brengt.",
     "productLabelWeights": {
       "Make-up & nagels": 100
     },
@@ -1511,22 +1561,23 @@
   },
   {
     "id": "shopify_01515",
-    "name": "Spaldera Simple Gymnasium",
+    "name": "Wandrek voor gymnastiek",
     "price": 289.0,
-    "description": "Dit wandrek van beukenhout is bedoeld voor rek-, kracht- en turnoefeningen.",
+    "description": "Houten wandrek van beukenhout, zoals in een gymzaal. Voor rekken, klimmen en krachtoefeningen thuis.",
     "productLabelWeights": {
-      "Fitness & krachttraining": 100
+      "Krachttraining & fitness": 100
     },
     "primaryGiftCategory": "Fitness & krachttraining",
     "imageUrl": "/shopify/shopify_01515.jpg"
   },
   {
     "id": "shopify_01626",
-    "name": "Houten stapelring van Hermit Crab",
+    "name": "Houten stapeltoren: heremietkreeft",
     "price": 16.99,
-    "description": "Met de gekleurde houten ringen van dit stapelspeelgoed bouw je een huisje voor een heremietkreeft.",
+    "description": "Stapel de gekleurde houten ringen tot een huisje voor de heremietkreeft. Oefent spelend het stapelen en herkennen van kleuren.",
     "productLabelWeights": {
-      "Baby & peuter": 100
+      "Baby & peuter": 70,
+      "Fantasiespel & poppen": 30
     },
     "primaryGiftCategory": "Baby & peuter",
     "ageMax": 5,
@@ -1534,33 +1585,34 @@
   },
   {
     "id": "shopify_01633",
-    "name": "L'Erbolario Argan Oil Lip Balm, voor altijd zachte en beschermde lippen",
+    "name": "Lippenbalsem van L'Erbolario met arganolie",
     "price": 6.21,
-    "description": "Deze lippenbalsem van L’Erbolario bevat arganolie en helpt droge lippen zacht te houden.",
+    "description": "Italiaanse lippenbalsem met arganolie, die droge lippen zacht houdt. Past in elke jaszak.",
     "productLabelWeights": {
-      "Huidverzorging": 100
+      "Huid & lichaam": 100
     },
     "primaryGiftCategory": "Huidverzorging",
     "imageUrl": "/shopify/shopify_01633.jpg"
   },
   {
     "id": "shopify_01686",
-    "name": "Oase Waterfall Kit 30",
+    "name": "Watervalset van Oase, 30 cm",
     "price": 349.95,
-    "description": "Met deze roestvrijstalen set maak je een decoratieve waterval van 30 centimeter breed.",
+    "description": "Set van roestvrij staal waarmee je in de tuin een waterval van 30 centimeter breed maakt, bijvoorbeeld bij een vijver.",
     "productLabelWeights": {
-      "Tuin & buitendecoratie": 100
+      "Tuinieren": 100
     },
     "primaryGiftCategory": "Tuin & buitendecoratie",
     "imageUrl": "/shopify/shopify_01686.jpg"
   },
   {
     "id": "shopify_01746",
-    "name": "CreArt: Verf door nummer Wild Tiger",
+    "name": "Schilderen op nummer van CreArt, tijger",
     "price": 19.99,
-    "description": "Met deze schilderen-op-nummer-set van CreArt maak je stap voor stap een afbeelding van een tijger.",
+    "description": "Vul de genummerde vakjes met de juiste kleur en er verschijnt een indrukwekkende tijger. Ook leuk zonder ervaring.",
     "productLabelWeights": {
-      "Tekenen & schilderen": 100
+      "Tekenen & schilderen": 70,
+      "Ontspannen": 30
     },
     "primaryGiftCategory": "Tekenen & schilderen",
     "ageMin": 7,
@@ -1568,31 +1620,33 @@
   },
   {
     "id": "shopify_01753",
-    "name": "Hiker Pro transparante",
+    "name": "Waterfilter Katadyn Hiker Pro",
     "price": 99.95,
-    "description": "Dit compacte, transparante Hiker Pro-waterfilter is bedoeld om water te filteren tijdens wandel- en kampeertochten.",
+    "description": "Klein filter waarmee je onderweg water uit een beek of meer drinkbaar maakt. Voor wandelaars en kampeerders.",
     "productLabelWeights": {
-      "Kamperen & wandelen": 100
+      "Wandelen": 60,
+      "Kamperen": 40
     },
     "primaryGiftCategory": "Kamperen & wandelen",
     "imageUrl": "/shopify/shopify_01753.jpg"
   },
   {
     "id": "shopify_01777",
-    "name": "Beste aanroep Lime Saft Single Press Plastic 1L",
+    "name": "Limoensap Finest Call, 1 liter",
     "price": 9.95,
-    "description": "Deze fles bevat één liter geperst Perzisch limoensap om te mengen in cocktails en andere dranken.",
+    "description": "Fles van 1 liter limoensap voor cocktails, limonade en gerechten. Handig als je geen verse limoenen hebt.",
     "productLabelWeights": {
-      "Bar & cocktails": 100
+      "Cocktails, wijn & bier": 50,
+      "Koken": 50
     },
     "primaryGiftCategory": "Bar & cocktails",
     "imageUrl": "/shopify/shopify_01777.jpg"
   },
   {
     "id": "shopify_01793",
-    "name": "JW Treat Tower met een diameter van 11 cm",
+    "name": "Snackspeeltje JW Treat Tower, 11 cm",
     "price": 21.56,
-    "description": "In deze puzzeltoren van 11 centimeter kun je hondensnoepjes verstoppen die je hond er al spelend uit haalt.",
+    "description": "Toren van 11 centimeter waarin je hondensnoepjes verstopt. Je hond moet even puzzelen om ze eruit te krijgen.",
     "productLabelWeights": {
       "Honden": 100
     },
@@ -1601,11 +1655,12 @@
   },
   {
     "id": "shopify_01824",
-    "name": "Speks – Magnetische stenen putty in tin",
+    "name": "Magnetische steentjes Speks Crags in blik",
     "price": 27.95,
-    "description": "Dit blikje van Speks bevat kleine magnetische steentjes die je aan elkaar kunt laten kleven en opnieuw kunt rangschikken.",
+    "description": "Blikje met kleine magnetische steentjes die aan elkaar kleven. Leuk om tijdens het nadenken vormen mee te bouwen.",
     "productLabelWeights": {
-      "Creatief speelgoed": 100
+      "Bouwen & modelbouw": 60,
+      "Ontspannen": 40
     },
     "primaryGiftCategory": "Creatief speelgoed",
     "ageMin": 12,
@@ -1613,31 +1668,32 @@
   },
   {
     "id": "shopify_01827",
-    "name": "Rødvinseddike, Aceto di vino rosso",
+    "name": "Rodewijnazijn",
     "price": 18.95,
-    "description": "Deze rodewijnazijn wordt in Emilia-Romagna gemaakt van Italiaanse biologische druiven.",
+    "description": "Biologische azijn van rode wijn uit het Italiaanse Emilia-Romagna, voor een goede dressing of marinade.",
     "productLabelWeights": {
-      "Olie, azijn & smaakmakers": 100
+      "Koken": 100
     },
     "primaryGiftCategory": "Olie, azijn & smaakmakers",
     "imageUrl": "/shopify/shopify_01827.jpg"
   },
   {
     "id": "shopify_01836",
-    "name": "Chris Rubin Jade haarspeld",
+    "name": "Haarspeld Chris Rubin Jade",
     "price": 26.99,
-    "description": "Deze Jade-haarspeld van Chris Rubin heeft een eenvoudig ontwerp met een vintage uitstraling.",
+    "description": "Eenvoudige, elegante haarspeld in vintage stijl van ontwerper Chris Rubin.",
     "productLabelWeights": {
-      "Haaraccessoires": 100
+      "Mode & accessoires": 70,
+      "Verzamelen & vintage": 30
     },
     "primaryGiftCategory": "Haaraccessoires",
     "imageUrl": "/shopify/shopify_01836.jpg"
   },
   {
     "id": "shopify_01853",
-    "name": "PITT pastelpenst 24",
+    "name": "Pastelpotloden Faber-Castell Pitt, 24 kleuren",
     "price": 44.95,
-    "description": "Dit metalen blik bevat 24 PITT-pastelpotloden voor fijne lijnen, schetsen en illustraties.",
+    "description": "Blik met 24 pastelpotloden, voor zachte kleuren en toch fijne lijnen. Ideaal voor portretten en illustraties.",
     "productLabelWeights": {
       "Tekenen & schilderen": 100
     },
@@ -1646,75 +1702,76 @@
   },
   {
     "id": "shopify_01976",
-    "name": "Tunnel gezinstent 8 personen Blauw waterdicht",
+    "name": "Waterdichte tunneltent voor 8 personen, blauw",
     "price": 183.99,
-    "description": "Deze blauwe, waterdichte familietent heeft een tunnelvorm en biedt plaats aan maximaal acht personen.",
+    "description": "Ruime blauwe tunneltent voor maximaal acht personen. Waterdicht en geschikt voor een gezinsvakantie.",
     "productLabelWeights": {
-      "Kamperen & wandelen": 100
+      "Kamperen": 100
     },
     "primaryGiftCategory": "Kamperen & wandelen",
     "imageUrl": "/shopify/shopify_01976.jpg"
   },
   {
     "id": "shopify_01987",
-    "name": "Huiscirkelketen met een grootte van 150 cm",
+    "name": "Decoratieve ketting met cirkels, 150 cm",
     "price": 18.99,
-    "description": "Deze decoratieve cirkelketting van Räder Design is 150 centimeter lang.",
+    "description": "Hangdecoratie van 150 centimeter met papieren cirkels die zachtjes bewegen bij elk zuchtje wind.",
     "productLabelWeights": {
-      "Woondecoratie": 100
+      "Wonen & kunst": 100
     },
     "primaryGiftCategory": "Woondecoratie",
     "imageUrl": "/shopify/shopify_01987.jpg"
   },
   {
     "id": "shopify_02005",
-    "name": "Mission ABS-1 blauw dartetui",
+    "name": "Dartetui Mission ABS-1, blauw",
     "price": 14.95,
-    "description": "In dit blauwe Mission-opbergetui kun je dartpijlen meenemen en beschermen.",
+    "description": "Blauw etui dat je dartpijlen onderweg beschermt en alles netjes bij elkaar houdt.",
     "productLabelWeights": {
-      "Darts": 100
+      "Darts, biljart & bowling": 100
     },
     "primaryGiftCategory": "Darts",
     "imageUrl": "/shopify/shopify_02005.jpg"
   },
   {
     "id": "shopify_02031",
-    "name": "Steelpan van HENDI",
+    "name": "Steelpan van HENDI zonder deksel, 3 liter",
     "price": 26.93,
-    "description": "Deze steelpan van HENDI heeft een inhoud van drie liter en een lange roestvrijstalen greep. De pan komt zonder deksel.",
+    "description": "Professionele steelpan van roestvrij staal voor 3 liter, 20 centimeter breed. Het deksel koop je apart.",
     "productLabelWeights": {
-      "Koken & keukengerei": 100
+      "Koken": 100
     },
     "primaryGiftCategory": "Koken & keukengerei",
     "imageUrl": "/shopify/shopify_02031.jpg"
   },
   {
     "id": "shopify_02056",
-    "name": "WMF Profi Plus vleeshamer 34cm",
+    "name": "Vleeshamer WMF Profi Plus, 34 cm",
     "price": 35.29,
-    "description": "Met deze vleeshamer van WMF kun je vlees platter en malser maken.",
+    "description": "Stevige hamer van 34 centimeter waarmee je vlees plat en mals slaat. Ook handig om kruiden in het vlees te werken.",
     "productLabelWeights": {
-      "Koken & keukengerei": 100
+      "Koken": 100
     },
     "primaryGiftCategory": "Koken & keukengerei",
     "imageUrl": "/shopify/shopify_02056.jpg"
   },
   {
     "id": "shopify_02064",
-    "name": "Copic – Kopieer Hallo RV06",
+    "name": "Marker Copic Ciao, RV06",
     "price": 3.91,
-    "description": "De Copic Ciao RV06 is een felroze tekenmarker voor schetsen en illustraties.",
+    "description": "Alcoholmarker in zachtroze met een penseelpunt en een brede punt, geliefd bij illustratoren en mangatekenaars.",
     "productLabelWeights": {
-      "Tekenen & schilderen": 100
+      "Tekenen & schilderen": 70,
+      "Films, series & anime": 30
     },
     "primaryGiftCategory": "Tekenen & schilderen",
     "imageUrl": "/shopify/shopify_02064.jpg"
   },
   {
     "id": "shopify_02079",
-    "name": "KODI Cutikulaas noņemšanas środlis ar auglu skābēm 30ML",
+    "name": "Nagelriemverwijderaar van Kodi met fruitzuren, 30 ml",
     "price": 4.5,
-    "description": "Dit flesje bevat 30 milliliter vloeistof met fruitzuren om nagelriemen los te maken voor een manicure.",
+    "description": "Flesje van 30 ml met fruitzuren die nagelriemen zacht maken, zodat je ze makkelijk verwijdert bij een manicure.",
     "productLabelWeights": {
       "Make-up & nagels": 100
     },
@@ -1723,33 +1780,35 @@
   },
   {
     "id": "shopify_02153",
-    "name": "Standing Skyline Voorburg zwart",
+    "name": "Houten skyline van Voorburg, zwart",
     "price": 39.95,
-    "description": "Dit zwarte, vrijstaande decoratiestuk toont het silhouet van Voorburg.",
+    "description": "Zwarte houten skyline van Voorburg, voor op een kast of vensterbank. Leuk voor wie daar woont of vandaan komt.",
     "productLabelWeights": {
-      "Woondecoratie": 100
+      "Wonen & kunst": 60,
+      "Reizen": 40
     },
     "primaryGiftCategory": "Woondecoratie",
     "imageUrl": "/shopify/shopify_02153.jpg"
   },
   {
     "id": "shopify_02202",
-    "name": "Bamboesrol van natuur 100×160 cm",
+    "name": "Bamboe rolgordijn, 100 x 160 cm",
     "price": 22.85,
-    "description": "Dit natuurlijke bamboerolscherm van 100 bij 160 centimeter beperkt inkijk en laat nog wat licht door.",
+    "description": "Rolgordijn van natuurlijk bamboe dat inkijk tegenhoudt en nog wat zacht licht doorlaat.",
     "productLabelWeights": {
-      "Raamdecoratie & woontextiel": 100
+      "Wonen & kunst": 100
     },
     "primaryGiftCategory": "Raamdecoratie & woontextiel",
     "imageUrl": "/shopify/shopify_02202.jpg"
   },
   {
     "id": "shopify_02265",
-    "name": "Eberhard Faber - Eberhard Faber ef-518912 kleurpotlood 3in1 12 stuks extra dikke kern 10mm",
+    "name": "Kleurpotloden Eberhard Faber 3-in-1, extra dik, 12 stuks",
     "price": 13.13,
-    "description": "Deze set bevat twaalf dikke MiniMaxi-kleurpotloden voor jonge kinderen, met een kern van 10 millimeter.",
+    "description": "Twaalf extra dikke potloden die kleuren als potlood, waskrijt en waterverf. Fijn voor kleine handen.",
     "productLabelWeights": {
-      "Tekenen & schilderen": 100
+      "Tekenen & schilderen": 70,
+      "Knutselen & papier": 30
     },
     "primaryGiftCategory": "Tekenen & schilderen",
     "ageMin": 3,
@@ -1758,31 +1817,33 @@
   },
   {
     "id": "shopify_02331",
-    "name": "Quantore viltstift edding 4500 textiel rond zwart 2-3mm",
+    "name": "Textielstift Edding 4500, zwart",
     "price": 2.44,
-    "description": "Deze zwarte textielstift heeft een ronde punt van 2 tot 3 millimeter. Na het fixeren is de inkt wasvast tot 60 graden.",
+    "description": "Zwarte stift met een ronde punt om op stof te tekenen en schrijven. Na het strijken wasbaar tot 60 graden.",
     "productLabelWeights": {
-      "Naaien & handwerken": 100
+      "Naaien & borduren": 50,
+      "Tekenen & schilderen": 50
     },
     "primaryGiftCategory": "Naaien & handwerken",
     "imageUrl": "/shopify/shopify_02331.jpg"
   },
   {
     "id": "shopify_02388",
-    "name": "De alfabet van Lilliputiens is K",
+    "name": "Letter K van Lilliputiens voor de kinderkamer",
     "price": 3.96,
-    "description": "Met deze decoratieve letter K van Lilliputiens kun je een naam of boodschap in een kinderkamer samenstellen.",
+    "description": "Vrolijke letter K van 11 centimeter. Samen met andere letters maak je een naam voor in de kinderkamer.",
     "productLabelWeights": {
-      "Woondecoratie": 100
+      "Baby & peuter": 60,
+      "Wonen & kunst": 40
     },
     "primaryGiftCategory": "Woondecoratie",
     "imageUrl": "/shopify/shopify_02388.jpg"
   },
   {
     "id": "shopify_02445",
-    "name": "CND Koala Buffer 240/1200 Grit",
+    "name": "Nagelvijl CND Koala, korrel 240/1200",
     "price": 2.99,
-    "description": "Deze zachte polijstvijl van CND heeft twee groftes om nagelranden te verfijnen en het oppervlak glad te maken.",
+    "description": "Zachte vijl met een fijne en een heel fijne kant, waarmee je nagels glad maakt en laat glanzen.",
     "productLabelWeights": {
       "Make-up & nagels": 100
     },
@@ -1791,9 +1852,9 @@
   },
   {
     "id": "shopify_02446",
-    "name": "OORLIGEN Asins stopmiddel 10 ml",
+    "name": "Bloedstelpend middel van Alustat voor manicure, 10 ml",
     "price": 11.5,
-    "description": "Dit flesje bevat 10 milliliter Alustat, een vloeistof om kleine bloedingen bij verzorgingsbehandelingen te stelpen.",
+    "description": "Flesje van 10 ml dat kleine bloedinkjes stopt, bijvoorbeeld na een sneetje bij de manicure.",
     "productLabelWeights": {
       "Make-up & nagels": 100
     },
@@ -1802,11 +1863,12 @@
   },
   {
     "id": "shopify_02463",
-    "name": "Jinro Grapefruit Soju (360 ml) Een zoet, verfrissend twist op Korea 's favoriete geest",
+    "name": "Soju van Jinro met grapefruit, 360 ml",
     "price": 4.25,
-    "description": "Deze fles van 360 milliliter bevat Koreaanse soju met grapefruitsmaak.",
+    "description": "Koreaanse sterkedrank met een frisse grapefruitsmaak. Drink hem ijskoud met vrienden. Alleen voor volwassenen.",
     "productLabelWeights": {
-      "Bar & cocktails": 100
+      "Cocktails, wijn & bier": 70,
+      "Gasten ontvangen": 30
     },
     "primaryGiftCategory": "Bar & cocktails",
     "ageMin": 18,
@@ -1814,33 +1876,35 @@
   },
   {
     "id": "shopify_02610",
-    "name": "Oakley Sylas-zonnebril met Prizm Ruby-lenzen",
+    "name": "Zonnebril Oakley Sylas met Prizm Ruby-lenzen",
     "price": 110.0,
-    "description": "De Oakley Sylas is een zonnebril met een mat donker montuur en robijnkleurige Prizm-lenzen.",
+    "description": "Sportieve zonnebril van Oakley met rode lenzen, die kleuren en contrast duidelijker laten zien.",
     "productLabelWeights": {
-      "Hoeden & andere modeaccessoires": 100
+      "Mode & accessoires": 60,
+      "Hardlopen & cardio": 40
     },
     "primaryGiftCategory": "Hoeden & andere modeaccessoires",
     "imageUrl": "/shopify/shopify_02610.jpg"
   },
   {
     "id": "shopify_02636",
-    "name": "Hama Matera 110 Colt zwarte cameratas",
+    "name": "Zwarte cameratas Hama Matera 110 Colt",
     "price": 42.9,
-    "description": "Deze zwarte Hama-cameratas heeft een schouderriem en riemlus. Het binnenvak meet 16 bij 10 bij 16 centimeter.",
+    "description": "Zwarte cameratas met schouderriem en riemlus. Binnenin meet hij 16 bij 10 bij 16 centimeter.",
     "productLabelWeights": {
-      "Fotografie": 100
+      "Fotograferen & filmen": 100
     },
     "primaryGiftCategory": "Fotografie",
     "imageUrl": "/shopify/shopify_02636.jpg"
   },
   {
     "id": "shopify_02639",
-    "name": "Busy Royal Family – Engelstalig schuifboekje",
+    "name": "Kartonboekje met schuifjes: Busy Royal Family",
     "price": 12.95,
-    "description": "Dit Engelstalige kartonboekje over de koninklijke familie heeft schuif- en trekelementen voor jonge lezers.",
+    "description": "Engelstalig kartonboekje over de Britse koninklijke familie. Kleine handjes schuiven en draaien de plaatjes.",
     "productLabelWeights": {
-      "Kinderboeken": 100
+      "Lezen": 60,
+      "Baby & peuter": 40
     },
     "primaryGiftCategory": "Kinderboeken",
     "ageMax": 5,
@@ -1848,11 +1912,12 @@
   },
   {
     "id": "shopify_02688",
-    "name": "Vilac-loopwagentje",
+    "name": "Loopwagentje van Vilac",
     "price": 79.9,
-    "description": "Dit Vilac-loopwagentje heeft een kleurrijke vormenstoof waarmee kinderen ook zittend kunnen spelen.",
+    "description": "Houten wagentje om te duwen en op te rijden, met een toeter en een vormenstoof. Vanaf 1 jaar, samen in elkaar te zetten.",
     "productLabelWeights": {
-      "Baby & peuter": 100
+      "Baby & peuter": 70,
+      "Auto's, motoren & vliegtuigen": 30
     },
     "primaryGiftCategory": "Baby & peuter",
     "ageMax": 5,
@@ -1860,33 +1925,36 @@
   },
   {
     "id": "shopify_02805",
-    "name": "KONG Better Buzz Cigar Catnip Toy Brown 1ea/One Size",
+    "name": "Kattenspeeltje van KONG, sigaar met kattenkruid",
     "price": 6.69,
-    "description": "Dit kattenspeeltje van KONG heeft de vorm van een sigaar en bevat kattenkruid.",
+    "description": "Grappige sigaar vol kattenkruid om op te kauwen en mee te trappelen.",
     "productLabelWeights": {
-      "Katten": 100
+      "Katten": 80,
+      "Humor": 20
     },
     "primaryGiftCategory": "Katten",
     "imageUrl": "/shopify/shopify_02805.jpg"
   },
   {
     "id": "shopify_02822",
-    "name": "Gembird USB-stereoheadset met draaibare microfoon",
+    "name": "Stereoheadset Gembird met draaibare microfoon, usb",
     "price": 10.52,
-    "description": "Deze zwarte USB-stereoheadset van Gembird heeft een verstelbare hoofdband, een draaibare microfoon en een kabel van twee meter.",
+    "description": "Zwarte headset met een draaibare microfoon en een snoer van 2 meter. Geschikt voor videobellen en games op de computer.",
     "productLabelWeights": {
-      "Hoofdtelefoons & speakers": 100
+      "Muziek luisteren": 60,
+      "Gadgets & techniek": 40
     },
     "primaryGiftCategory": "Hoofdtelefoons & speakers",
     "imageUrl": "/shopify/shopify_02822.jpg"
   },
   {
     "id": "shopify_02851",
-    "name": "Beige Trixie-dekentje voor huisdieren",
+    "name": "Huisdierendekentje van Trixie, beige, 150 x 100 cm",
     "price": 39.99,
-    "description": "Dit beige Trixie-dekentje voor huisdieren is gemaakt van polyester en meet 150 bij 100 centimeter.",
+    "description": "Zachte beige deken van 150 bij 100 centimeter, om je hond warm te houden en je bank schoon.",
     "productLabelWeights": {
-      "Huisdieraccessoires": 100
+      "Katten": 50,
+      "Honden": 50
     },
     "primaryGiftCategory": "Huisdieraccessoires",
     "imageUrl": "/shopify/shopify_02851.jpg"

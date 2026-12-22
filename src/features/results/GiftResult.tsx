@@ -1,9 +1,8 @@
-import { useRef, useState } from 'react';
-import { FlipCard } from '../../components/FlipCard';
+import { useRef } from 'react';
 import { InfoButton } from '../../components/InfoButton';
 import { copy } from '../../content/copy';
 import type { RankedGift } from '../../types';
-import { CategoryBar, CategoryBreakdown } from '../recommendations/CategoryBar';
+import { CategoryBar } from '../recommendations/CategoryBar';
 import { GiftDetails } from '../recommendations/GiftDetails';
 import { GiftImage } from '../recommendations/GiftImage';
 import { MatchBadge } from '../recommendations/MatchBadge';
@@ -16,7 +15,6 @@ import { ReasonList } from '../recommendations/ReasonList';
  *               [ description box   ]
  */
 export function GiftResult({ item }: { item: RankedGift }) {
-  const [flipped, setFlipped] = useState(false);
   const { gift } = item;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const showGift = () => dialogRef.current?.showModal();
@@ -26,17 +24,10 @@ export function GiftResult({ item }: { item: RankedGift }) {
       <span className="rank-circle rank-circle--lg gift-result__rank">{item.rank}</span>
 
       <div className="gift-result__image-wrap">
-        <FlipCard
-          flipped={flipped}
-          className="gift-result__image"
-          front={
-            <button type="button" className="gift-details-trigger" aria-label={copy.gift.openDetails(gift.name)} aria-haspopup="dialog" onClick={showGift}>
-              <GiftImage gift={gift} />
-            </button>
-          }
-          back={<div className="gift-result__breakdown"><CategoryBreakdown weights={gift.productLabelWeights ?? gift.categories} /></div>}
-        />
-        <InfoButton className="gift-result__info" label={copy.results.giftInfo(gift.name)} onClick={() => setFlipped(!flipped)} active={flipped} />
+        <button type="button" className="gift-details-trigger gift-result__image" aria-label={copy.gift.openDetails(gift.name)} aria-haspopup="dialog" onClick={showGift}>
+          <GiftImage gift={gift} />
+        </button>
+        <InfoButton className="gift-result__info" label={copy.gift.info(gift.name)} onClick={showGift} opensDialog />
       </div>
 
       <CategoryBar weights={gift.productLabelWeights ?? gift.categories} />
@@ -57,7 +48,7 @@ export function GiftResult({ item }: { item: RankedGift }) {
         {item.explanation && <p className="gift-result__explanation">{item.explanation}</p>}
         <ReasonList reasons={item.reasons} />
       </div>
-      <GiftDetails gift={gift} dialogRef={dialogRef} />
+      <GiftDetails gift={gift} reasons={item.reasons} explanation={item.explanation} dialogRef={dialogRef} />
     </article>
   );
 }
