@@ -49,6 +49,16 @@ De browser praat alleen met onze eigen API (`/api/session/start` en `/api/sessio
 
 `/live` en `/static` doen exact dezelfde API-calls; enkel het live paneel verschilt.
 
+**Vooraf rekenen (kortere wachttijd)**
+
+Zodra een vraag op het scherm staat, berekent de browser al beide mogelijke volgende stappen, één per optie (`src/features/claude/stepPrefetcher.ts`). Klikt de deelnemer, dan staat het antwoord meestal al klaar; anders wacht de app alleen nog de resterende tijd. Het antwoord voor de andere optie wordt niet gebruikt.
+
+- Dit kost ongeveer twee keer zoveel tokens per vraag. Elke call komt in de sessielog als `ai`-event met een `callId`, ook de ongebruikte, zodat de kosten volledig zijn.
+- Het `answer`-event vermeldt welke call gebruikt werd (`callId`), welke voor de andere optie was (`otherCallId`), hoe lang de deelnemer nadacht (`thinkMs`) en of het antwoord al klaarstond (`readyAtClick`).
+- Het `shown`-event vermeldt hoe lang de deelnemer echt wachtte, van klik tot volgend scherm (`waitMs`).
+- Na "Vorige" en hetzelfde antwoord krijgt de deelnemer dezelfde volgende vraag terug, zonder nieuwe calls.
+- Wachttijden testen zonder kosten: `CLAUDE_MOCK=1 CLAUDE_MOCK_DELAY_MS=8000 npm run dev`.
+
 **Privacy (PRET G-2026-12288)**
 
 - De naam van de ontvanger blijft in de browser. Claude schrijft `{name}` en de browser vult de naam lokaal in. Een test controleert dat de naam niet in het verzoek zit.

@@ -186,7 +186,7 @@ export async function startSession(req: StartRequest, settings: ServerSettings):
   let state: SessionState;
   let log: AiCallLog;
   try {
-    if (settings.mock) throw new Error('mock');
+    if (settings.mock) await mockCall(settings);
     const r = await callModel(settings, StartSchema, SYSTEM_START, prompt, 8000);
     const applied = applyStart(r.output, pool.map((p) => p.gift.id));
     const question = validateQuestion(r.output.first_question, [], 1) ?? reserveQuestion([]);
@@ -274,7 +274,7 @@ export async function stepSession(prev: SessionState, choice: 0 | 1, settings: S
   let attempts = 0;
 
   try {
-    if (settings.mock) throw new Error('mock');
+    if (settings.mock) await mockCall(settings);
     // The model must first copy the chosen option. If it misread the answer, ask once more;
     // if it is still wrong, this step falls back (weights from the wrong answer are never applied).
     let r: ModelResult<StepOutput> | undefined;
@@ -337,6 +337,12 @@ function fallbackStep(state: SessionState, item: HistoryItem, byId: Map<string, 
     }
   }
   return { updates, weights: { ...state.weights } };
+}
+
+/** Mock mode: no API call, optionally after a delay that imitates the model's thinking time. */
+async function mockCall(settings: ServerSettings): Promise<never> {
+  if (settings.mockDelayMs > 0) await new Promise((r) => setTimeout(r, settings.mockDelayMs));
+  throw new Error('mock');
 }
 
 function reasonOf(e: unknown): string {
