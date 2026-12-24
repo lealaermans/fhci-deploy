@@ -29,11 +29,12 @@ export function StudyFlow() {
     window.scrollTo(0, 0);
   }, [session?.stage, session?.round]);
 
-  // A finished round leaves nothing behind (after this render, so the quiz can't write it back).
+  // A round's progress stays while its questionnaire screen is open (to view the
+  // recommendations again) and is wiped as soon as the participant moves on.
   useEffect(() => {
     if (!session) return;
-    if (session.stage !== 'round' || session.round === 2) studySession.clearRound(1);
-    if (session.stage !== 'round') studySession.clearRound(2);
+    if (session.round === 2 || session.stage === 'done') studySession.clearRound(1);
+    if (session.stage === 'done') studySession.clearRound(2);
   }, [session]);
 
   if (!session) {
@@ -49,8 +50,10 @@ export function StudyFlow() {
   }
 
   const round = roundOf(session.version, session.round);
+  // Recommendations no longer available (storage unavailable): stay on the questionnaire screen.
+  const stage = session.stage === 'review' && !studySession.hasResults(session.round) ? 'questionnaire' : session.stage;
 
-  if (session.stage === 'round') {
+  if (stage === 'round') {
     return (
       <ClaudeQuizFlow
         key={`round-${session.round}`}
@@ -62,7 +65,21 @@ export function StudyFlow() {
     );
   }
 
-  if (session.stage === 'questionnaire') {
+  if (stage === 'review') {
+    return (
+      <ClaudeQuizFlow
+        key={`review-${session.round}`}
+        mode={round.mode}
+        presetName={session.names[round.person - 1]}
+        persistKey={roundStorageKey(session.round)}
+        reviewOnly
+        finishLabel={copy.study.questionnaire.backToQuestionnaire}
+        onFinished={() => update({ ...session, stage: 'questionnaire' })}
+      />
+    );
+  }
+
+  if (stage === 'questionnaire') {
     return (
       <QuestionnaireScreen
         key={session.round}
@@ -70,6 +87,7 @@ export function StudyFlow() {
         code={round.code}
         isLast={session.round === 2}
         onContinue={() => update(session.round === 1 ? { ...session, round: 2, stage: 'round' } : { ...session, stage: 'done' })}
+        onReview={studySession.hasResults(session.round) ? () => update({ ...session, stage: 'review' }) : undefined}
       />
     );
   }

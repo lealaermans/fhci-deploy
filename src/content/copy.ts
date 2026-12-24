@@ -130,6 +130,8 @@ export const copy = {
       confirm: 'Heb je de bevraging helemaal ingevuld? Daarna kun je niet meer terug naar dit scherm.',
       confirmYes: 'Ja, ga verder',
       confirmNo: 'Nee, nog niet',
+      reviewRecommendations: 'De cadeau-aanbevelingen nog eens bekijken',
+      backToQuestionnaire: 'Terug naar de bevraging',
     },
     thanks: {
       title: 'Bedankt voor je deelname!',

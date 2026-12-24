@@ -26,6 +26,13 @@ interface Props {
   presetName?: string;
   /** Study flow: replaces "Opnieuw beginnen" on the results screen with "Ik heb de aanbevelingen gelezen". */
   onFinished?: () => void;
+  /** Label of the results button when onFinished is set (default: "Ik heb de aanbevelingen gelezen"). */
+  finishLabel?: string;
+  /**
+   * Study flow, after the round: only show the saved results again (no "Vorige",
+   * so the recommendations can no longer change). Needs persistKey.
+   */
+  reviewOnly?: boolean;
   /**
    * Study flow: sessionStorage key to keep this round's progress, so a reload
    * returns to the same screen. Holds no name and no AI log, only what is
@@ -66,7 +73,7 @@ const withoutLog = (res: SessionResponse | null) => (res ? { ...res, log: undefi
  *
  * The recipient's name stays in this component (React state) and is never sent.
  */
-export function ClaudeQuizFlow({ mode, presetName, onFinished, persistKey }: Props) {
+export function ClaudeQuizFlow({ mode, presetName, onFinished, finishLabel, reviewOnly = false, persistKey }: Props) {
   const [saved] = useState(() => loadRound(persistKey));
   const [step, setStep] = useState<Step>(saved?.step ?? 'intro');
   const [name, setName] = useState(presetName ?? '');
@@ -278,7 +285,8 @@ export function ClaudeQuizFlow({ mode, presetName, onFinished, persistKey }: Pro
         canGoBack={previous !== null}
         onBack={goBack}
         onRestart={onFinished ?? restart}
-        restartLabel={onFinished ? copy.study.readRecommendations : undefined}
+        restartLabel={onFinished ? finishLabel ?? copy.study.readRecommendations : undefined}
+        showBack={!reviewOnly}
       />
     );
   }

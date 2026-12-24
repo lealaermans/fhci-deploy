@@ -16,10 +16,12 @@ interface Props {
   onRestart: () => void;
   /** Label of the main button (default: "Opnieuw beginnen"). */
   restartLabel?: string;
+  /** false = no "Vorige" button (e.g. looking at the recommendations again after the questionnaire). */
+  showBack?: boolean;
 }
 
 /** End screen (same in both versions): donut + legend, then the top 3 rows. */
-export function ResultsScreen({ recipientName, top, profile, canGoBack, onBack, onRestart, restartLabel = copy.results.restart }: Props) {
+export function ResultsScreen({ recipientName, top, profile, canGoBack, onBack, onRestart, restartLabel = copy.results.restart, showBack = true }: Props) {
   const research = new URLSearchParams(window.location.search).has(config.researchQueryParam);
 
   return (
@@ -43,7 +45,11 @@ export function ResultsScreen({ recipientName, top, profile, canGoBack, onBack, 
       </div>
 
       <BottomBar>
-        <BackButton label={copy.results.back} onClick={onBack} disabled={!canGoBack} disabledHint={copy.quiz.previousLimit} />
+        {showBack ? (
+          <BackButton label={copy.results.back} onClick={onBack} disabled={!canGoBack} disabledHint={copy.quiz.previousLimit} />
+        ) : (
+          <span />
+        )}
         <div className="bottom-bar__right">
           {research && (
             <button type="button" className="btn btn--ghost" onClick={() => studyLog.download()}>

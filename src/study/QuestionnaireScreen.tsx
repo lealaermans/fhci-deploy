@@ -9,10 +9,12 @@ interface Props {
   /** true after round 2: "afronden" instead of "ga verder". */
   isLast: boolean;
   onContinue: () => void;
+  /** Shows the recommendations of this round again; left out when they are no longer available. */
+  onReview?: () => void;
 }
 
 /** Shown after each round, while the participant fills in the researcher's questionnaire. */
-export function QuestionnaireScreen({ participant, code, isLast, onContinue }: Props) {
+export function QuestionnaireScreen({ participant, code, isLast, onContinue, onReview }: Props) {
   const text = copy.study.questionnaire;
   const [confirming, setConfirming] = useState(false);
 
@@ -47,6 +49,9 @@ export function QuestionnaireScreen({ participant, code, isLast, onContinue }: P
             </div>
           ) : (
             <button type="button" className="btn btn--primary" onClick={() => setConfirming(true)}>{text.next}</button>
+          )}
+          {onReview && !confirming && (
+            <button type="button" className="btn btn--ghost" onClick={onReview}>{text.reviewRecommendations}</button>
           )}
         </div>
       </div>
