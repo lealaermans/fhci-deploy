@@ -14,10 +14,12 @@ interface Props {
   canGoBack: boolean;
   onBack: () => void;
   onRestart: () => void;
+  /** Label of the main button (default: "Opnieuw beginnen"). */
+  restartLabel?: string;
 }
 
 /** End screen (same in both versions): donut + legend, then the top 3 rows. */
-export function ResultsScreen({ recipientName, top, profile, canGoBack, onBack, onRestart }: Props) {
+export function ResultsScreen({ recipientName, top, profile, canGoBack, onBack, onRestart, restartLabel = copy.results.restart }: Props) {
   const research = new URLSearchParams(window.location.search).has(config.researchQueryParam);
 
   return (
@@ -49,7 +51,7 @@ export function ResultsScreen({ recipientName, top, profile, canGoBack, onBack, 
             </button>
           )}
           <button type="button" className="btn btn--primary" onClick={onRestart}>
-            {copy.results.restart}
+            {restartLabel}
           </button>
         </div>
       </BottomBar>

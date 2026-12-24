@@ -20,6 +20,41 @@ import { StepPrefetcher } from './stepPrefetcher';
 
 type Step = 'intro' | 'about' | 'quiz';
 
+interface Props {
+  mode: QuizMode;
+  /** Study flow: recipient's name from the start screen (shown read-only on the intro). */
+  presetName?: string;
+  /** Study flow: replaces "Opnieuw beginnen" on the results screen with "Ik heb de aanbevelingen gelezen". */
+  onFinished?: () => void;
+  /**
+   * Study flow: sessionStorage key to keep this round's progress, so a reload
+   * returns to the same screen. Holds no name and no AI log, only what is
+   * needed to show the same screen again; the study flow removes it when the round is done.
+   */
+  persistKey?: string;
+}
+
+/** What is kept for a reload (the name comes from presetName, never stored here). */
+interface SavedRound {
+  step: Step;
+  about: AboutRecipient | null;
+  current: SessionResponse | null;
+  previous: SessionResponse | null;
+  gifts: Gift[];
+}
+
+function loadRound(key: string | undefined): SavedRound | null {
+  if (!key) return null;
+  try {
+    return JSON.parse(sessionStorage.getItem(key) ?? 'null') as SavedRound | null;
+  } catch {
+    return null;
+  }
+}
+
+/** The AI log (prompts, model output) is not needed to show a screen again: leave it out. */
+const withoutLog = (res: SessionResponse | null) => (res ? { ...res, log: undefined as unknown as SessionResponse['log'] } : null);
+
 /**
  * Same screens as the rule-based QuizFlow, but the questions, weights and
  * explanations come from Claude Haiku via our backend. /live and /static make
@@ -31,18 +66,21 @@ type Step = 'intro' | 'about' | 'quiz';
  *
  * The recipient's name stays in this component (React state) and is never sent.
  */
-export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
-  const [step, setStep] = useState<Step>('intro');
-  const [name, setName] = useState('');
-  const [about, setAbout] = useState<AboutRecipient | null>(null);
-  const [gifts, setGifts] = useState<Map<string, Gift>>(new Map());
-  const [current, setCurrent] = useState<SessionResponse | null>(null);
+export function ClaudeQuizFlow({ mode, presetName, onFinished, persistKey }: Props) {
+  const [saved] = useState(() => loadRound(persistKey));
+  const [step, setStep] = useState<Step>(saved?.step ?? 'intro');
+  const [name, setName] = useState(presetName ?? '');
+  const [about, setAbout] = useState<AboutRecipient | null>(saved?.about ?? null);
+  const [gifts, setGifts] = useState<Map<string, Gift>>(() => new Map((saved?.gifts ?? []).map((g) => [g.id, g])));
+  const [current, setCurrent] = useState<SessionResponse | null>(saved?.current ?? null);
   /** Response before the last answer: for arrows/"new" in the live panel and for "Previous" (one step). */
-  const [previous, setPrevious] = useState<SessionResponse | null>(null);
+  const [previous, setPrevious] = useState<SessionResponse | null>(saved?.previous ?? null);
   const [busy, setBusy] = useState<null | { optionId?: string }>(null);
   const [error, setError] = useState<null | { retry: () => void }>(null);
   /** First call to Claude: the loading gift is shown, and briefly finished ("done") before question 1. */
-  const [loader, setLoader] = useState<null | 'running' | 'done'>(null);
+  const [loader, setLoader] = useState<null | 'running' | 'done'>(
+    saved?.step === 'about' && saved.about && !saved.current ? 'running' : null, // reloaded during the first call: resumed below
+  );
   const [showResultsOf, setShowResultsOf] = useState<SessionResponse | null>(null);
   const mounted = useRef(true);
   useEffect(() => {
@@ -51,6 +89,17 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
   }, []);
 
   const recipientName = name || copy.intro.fallbackName;
+
+  // Keep this round's progress for a reload (study flow only).
+  useEffect(() => {
+    if (!persistKey) return;
+    const round: SavedRound = { step, about, current: withoutLog(current), previous: withoutLog(previous), gifts: [...gifts.values()] };
+    try {
+      sessionStorage.setItem(persistKey, JSON.stringify(round));
+    } catch {
+      /* storage full or unavailable: only reload support is lost */
+    }
+  }, [persistKey, step, about, current, previous, gifts]);
 
   const logResponse = (res: SessionResponse) => {
     studyLog.log(mode, 'ai', { ...res.log, callId: 'start' });
@@ -98,6 +147,13 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
       if (mounted.current) setLoader(null);
     }
   };
+
+  const resumed = useRef(false);
+  useEffect(() => {
+    if (resumed.current) return;
+    resumed.current = true;
+    if (saved?.step === 'about' && saved.about && !saved.current) void start(saved.about);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const answer = async (from: SessionResponse, choice: 0 | 1, isRetry = false) => {
     const question = from.question!;
@@ -186,6 +242,7 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
     return (
       <IntroScreen
         mode={mode}
+        presetName={presetName}
         onStart={(n) => {
           studyLog.log(mode, 'start', { hasName: n.trim().length > 0, recommender: 'claude' });
           setName(n.trim());
@@ -220,7 +277,8 @@ export function ClaudeQuizFlow({ mode }: { mode: QuizMode }) {
         profile={view.profile}
         canGoBack={previous !== null}
         onBack={goBack}
-        onRestart={restart}
+        onRestart={onFinished ?? restart}
+        restartLabel={onFinished ? copy.study.readRecommendations : undefined}
       />
     );
   }

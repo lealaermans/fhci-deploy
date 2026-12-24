@@ -8,7 +8,14 @@
 - `npm run dev:shopify:all` gebruikt alle geschikte cadeaus, ook met de gekozen bedragen uit de kolom `prijs_te_gebruiken_eur`.
 - `npm run dev` doet hetzelfde als `npm run dev:shopify:all`. Voor de voorbeeldcadeaus: `npx vite`.
 
-Op de startpagina kun je in beide Shopify-modi de live of statische quiz kiezen.
+De startpagina `/` is de studieflow voor deelnemers: startscherm (persoonsnummer,
+versienummer, twee voornamen) → ronde 1 → vragenlijstscherm → ronde 2 →
+vragenlijstscherm → bedankt. De volgorde per versienummer staat in
+`src/study/studyConfig.ts`. De live en statische quiz los openen kan via `/onderzoek`
+(of rechtstreeks `/live` en `/static`). De studieflow slaat geen gegevens op en stuurt
+geen namen, persoonsnummers of codes naar de server. Alleen de stand van de flow staat
+in `sessionStorage` van het tabblad, zodat herladen op hetzelfde scherm uitkomt;
+"Nieuwe deelnemer" wist alles.
 De export koppelt de prijzen uit `prijzen_werkbestand.xlsx` via de product-ID
 aan de indeling in `data/selectie/cadeaucategorieen.csv`. De
 hoofdcategorie is zichtbaar bij het cadeau op het resultatenscherm. De app

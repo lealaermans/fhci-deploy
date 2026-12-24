@@ -7,7 +7,8 @@ export const copy = {
 
   home: {
     title: 'Cadeauzoeker: onderzoeksversies',
-    intro: 'Kies welke versie van de app je wilt openen.',
+    intro: 'Kies welke versie van de app je wilt openen. Deelnemers starten op de startpagina (/).',
+    study: 'Studieflow voor deelnemers (twee rondes)',
     live: 'Live versie: de aanbevelingen veranderen na elk antwoord',
     static: 'Statische versie: de aanbevelingen verschijnen pas op het einde',
   },
@@ -98,6 +99,43 @@ export const copy = {
     checking: 'Even controleren…',
     wrong: 'Deze code klopt niet. Kijk ze na en probeer opnieuw.',
     error: 'De code kon niet gecontroleerd worden. Probeer het straks opnieuw.',
+  },
+
+  study: {
+    start: {
+      title: 'Cadeauzoeker',
+      lead: 'Vul deze gegevens in voor je begint.',
+      participantLabel: 'Persoonsnummer',
+      participantPlaceholder: 'bv. P07',
+      versionLabel: 'Versienummer',
+      versionPlaceholder: '1, 2, 3 of 4',
+      name1Label: 'Voornaam van persoon 1',
+      name2Label: 'Voornaam van persoon 2',
+      namePlaceholder: 'bv. Emma',
+      submit: 'Starten',
+      errors: {
+        participant: 'Vul een geldig persoonsnummer in: P01 tot en met P40 (of P00 om te testen).',
+        version: 'Vul een geldig versienummer in: 1, 2, 3 of 4.',
+        name1: 'Vul de voornaam van persoon 1 in.',
+        name2: 'Vul de voornaam van persoon 2 in.',
+      },
+    },
+    readRecommendations: 'Ik heb de aanbevelingen gelezen',
+    questionnaire: {
+      instruction: 'Vul nu de bevraging in die je krijgt van de onderzoeker. Sluit dit scherm niet.',
+      participant: 'Je persoonsnummer:',
+      code: 'Vul in bij versie:',
+      next: 'Ik heb de bevraging ingevuld, ga verder',
+      finish: 'Ik heb de bevraging ingevuld, afronden',
+      confirm: 'Heb je de bevraging helemaal ingevuld? Daarna kun je niet meer terug naar dit scherm.',
+      confirmYes: 'Ja, ga verder',
+      confirmNo: 'Nee, nog niet',
+    },
+    thanks: {
+      title: 'Bedankt voor je deelname!',
+      lead: 'Je bent klaar. Geef het toestel terug aan de onderzoeker.',
+      newParticipant: 'Nieuwe deelnemer',
+    },
   },
 
   claude: {

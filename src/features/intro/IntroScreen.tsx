@@ -9,14 +9,16 @@ const heroTiles = ['🪁', '🎨', '📚', '🎧', '🎲', '🌌'];
 interface Props {
   mode: QuizMode;
   onStart: (name: string) => void;
+  /** Study flow: the name is already known (start screen) and shown read-only. */
+  presetName?: string;
 }
 
 /**
  * Not in the paper prototype, but needed: without context testers didn't know
  * what the app was for, how to start, or that they answer *for someone else*.
  */
-export function IntroScreen({ mode, onStart }: Props) {
-  const [name, setName] = useState('');
+export function IntroScreen({ mode, onStart, presetName }: Props) {
+  const [name, setName] = useState(presetName ?? '');
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -54,6 +56,7 @@ export function IntroScreen({ mode, onStart }: Props) {
             id="recipient-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            readOnly={presetName !== undefined}
             placeholder={copy.intro.namePlaceholder}
             autoComplete="off"
             maxLength={40}

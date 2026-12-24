@@ -601,3 +601,24 @@ body { background: var(--page); }
   .gift-loader.is-done .gift-loader__gift { animation: none; }
   .gift-loader.is-done .gift-loader__sparks path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ---------------------------------------------------------
+   Study flow: start screen, questionnaire screen, thanks
+   --------------------------------------------------------- */
+.study-start { gap: 0.9rem; }
+.study-start__field { display: grid; gap: 0.35rem; }
+.study-start__field label { font-weight: 600; }
+.study-start__field input[aria-invalid='true'] { border-color: var(--down); }
+.intro__form input[readonly] { background: var(--surface-2); color: var(--text); }
+.study-questionnaire__instruction { font-weight: 600; }
+.study-codes { margin-block: 0; display: grid; gap: 0.75rem; }
+.study-codes > div { background: var(--card); border: 1.5px solid var(--text); border-radius: 20px; padding: 1rem 1.25rem; }
+.study-codes dt { font-size: 1.15rem; font-weight: 600; }
+.study-codes dd { margin: 0.15rem 0 0; font-size: 3rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.study-actions { display: grid; gap: 0.75rem; }
+.study-actions .btn { padding: 0.75rem 1.1rem; font-size: 1rem; }
+.study-actions .btn--primary { background: var(--accent); color: #fff; }
+.study-actions .btn--primary:hover { background: #b04630; }
+.study-confirm { background: var(--butter); border-radius: var(--radius); padding: 1rem; display: grid; gap: 0.75rem; }
+.study-confirm p { font-weight: 600; }
+.study-confirm__buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
