@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { AboutRecipient, Gift } from '../src/types';
 import { asLine, hobbyScore, interestsText, LINE_FORMAT } from './prefilter';
-import { isBroadQuestion, SYSTEM_START, systemStep } from './prompts';
+import { isBroadQuestion, leadersFor, SYSTEM_START, systemStep } from './prompts';
+import { leaders } from './session';
 
 const gift = (id: string, productLabelWeights: Record<string, number>): Gift =>
   ({ id, name: id, price: 20, description: 'Omschrijving', categories: {}, productLabelWeights }) as unknown as Gift;
@@ -39,7 +40,14 @@ describe('what the model sees', () => {
     expect(isBroadQuestion(4)).toBe(true);
     expect(isBroadQuestion(5)).toBe(false);
     expect(systemStep('', false, 3)).toContain('RUIME vraag');
-    expect(systemStep('', false, 6)).toContain('huidige koplopers');
+    expect(systemStep('', false, 6)).toContain('de top 10');
+    expect(systemStep('', false, 9)).toContain('de top 5');
     expect(systemStep('', true, 11)).not.toContain('next_question');
+  });
+  it('narrows the focus: all 40, then the top 10, then the top 5', () => {
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(leadersFor)).toEqual([0, 0, 0, 0, 10, 10, 10, 10, 5, 5]);
+  });
+  it('computes the leaders in code, highest weight first', () => {
+    expect(leaders({ a: 40, b: 60, c: 50, d: 60 }, 3)).toEqual(['b', 'd', 'c']);
   });
 });

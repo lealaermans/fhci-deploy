@@ -4,7 +4,7 @@
  * The API key is only ever read here, on the server: never in code under src/.
  */
 export const N_QUESTIONS = 10;
-export const N_CANDIDATES = 25;
+export const N_CANDIDATES = 40;
 /** Max. items from the catalog that go into the first prompt. */
 export const PREFILTER_LIMIT = 250;
 /** Code-side rules: the model only proposes, these bounds are enforced by us. */
@@ -15,6 +15,10 @@ export const MAX_WEIGHT = 100;
 export const START_MAX_WEIGHT = 60;
 /** The first questions are broad (which kinds of gifts?); after that they sort the leaders. */
 export const N_BROAD_QUESTIONS = 4;
+/** After the broad questions the focus narrows: questions 5-8 compare the top 10, questions 9-10 the top 5. */
+export const LEADERS_WIDE = 10;
+export const LEADERS_FINAL = 5;
+export const FINAL_FROM_QUESTION = 9;
 /** Prefilter: extra score per additional chosen hobby a gift touches (0.25 = +25%). */
 export const COMBO_BONUS = 0.25;
 /** Number of gifts the model writes an explanation for after each answer (fewer = faster). */
@@ -24,7 +28,7 @@ export const N_EXPLANATIONS = 3;
  * Bump this whenever a system prompt or a rule above changes, so every
  * logged call can be traced back to the exact prompt version (methodesectie).
  */
-export const PROMPT_VERSION = 'studie-v3-2026-12-24';
+export const PROMPT_VERSION = 'studie-v4-2026-12-24';
 
 export interface ServerSettings {
   apiKey: string | undefined;

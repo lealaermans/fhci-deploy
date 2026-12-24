@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MAX_DELTA, N_BROAD_QUESTIONS, N_CANDIDATES, N_EXPLANATIONS, N_QUESTIONS, START_MAX_WEIGHT } from './config.js';
+import { FINAL_FROM_QUESTION, LEADERS_FINAL, LEADERS_WIDE, MAX_DELTA, N_BROAD_QUESTIONS, N_CANDIDATES, N_EXPLANATIONS, N_QUESTIONS, START_MAX_WEIGHT } from './config.js';
 import { LINE_FORMAT } from './prefilter.js';
 
 /*
@@ -15,7 +15,7 @@ const QUESTION_RULES = `Regels voor een dit-of-dat-vraag:
 - "prompt": één korte vraag (max. 12 woorden) over de ontvanger. Schrijf {name} waar de naam van de ontvanger hoort, bv. "Wat doet {name} liever op zondag?". Gebruik nooit een echte naam.
 - twee opties met elk: "label" (max. 5 woorden), "emoji" (precies één emoji) en "info" (één korte zin die de optie toelicht).
 - Geen productnamen of merken in de opties. De opties moeten echt van elkaar verschillen en passen bij de leeftijd van de ontvanger.
-- "rationale": intern, één zin over wat deze vraag je leert over de ontvanger en welke kandidaten erdoor verschuiven.`;
+- "rationale": intern, één zin over wat deze vraag je leert over de ontvanger en welke groep kandidaten stijgt bij optie A en welke bij optie B.`;
 
 const INTERESTS_RULE = `Over de kolom "interesses": dat is onze eigen schatting van waar een cadeau over gaat (bv. "Puzzelen 60%, Honden 40%"). Gebruik ze als hulp om te zien welke hobby's een cadeau raakt, maar vertrouw vooral op de titel en de omschrijving.`;
 
@@ -24,11 +24,24 @@ export function isBroadQuestion(questionNumber: number): boolean {
   return questionNumber <= N_BROAD_QUESTIONS;
 }
 
-const BROAD_QUESTION = `een RUIME vraag. Doel: ontdekken welke soorten cadeaus de ontvanger allemaal leuk vindt, nog niet de volgorde van de koplopers. Kijk naar ALLE kandidaten, niet alleen de hoogste gewichten.
-   Laat de twee opties kiezen tussen twee soorten cadeaus die allebei bij een groep kandidaten passen: bv. tussen twee hobby's van de ontvanger ("liever puzzelen of lezen?") of tussen twee soorten cadeaus ("iets om te doen of iets om naar te kijken?"). Kies bij voorkeur hobby's of soorten waar nog niet naar gevraagd is.
-   Geen vage persoonlijkheidsvragen: bij elke optie moet duidelijk zijn welke kandidaten erdoor stijgen.`;
+/** How many leaders a sorting question compares: 40 -> top 10 -> top 5. 0 = broad question. */
+export function leadersFor(questionNumber: number): number {
+  if (isBroadQuestion(questionNumber)) return 0;
+  return questionNumber >= FINAL_FROM_QUESTION ? LEADERS_FINAL : LEADERS_WIDE;
+}
 
-const NARROW_QUESTION = `een vraag die het best onderscheid maakt tussen de huidige koplopers, zodat de beste cadeaus bovenaan komen.`;
+const BROAD_QUESTION = `een RUIME vraag over de ontvanger als persoon: wat doet die graag, waar geniet die van, hoe brengt die de tijd door. Doel: een beter beeld krijgen van de persoon, nog niet de volgorde van de koplopers bepalen. Maar de vraag moet tegelijk zoveel mogelijk vertellen over de kandidaten.
+   Werkwijze: verdeel eerst in gedachten ALLE kandidaten (niet alleen de hoogste gewichten) in twee groepen soorten cadeaus, bv. cadeaus om iets te maken tegenover cadeaus om te ontspannen, of cadeaus voor de ene hobby tegenover die voor de andere. Stel dan een vraag over de persoon waarbij elk antwoord duidelijk bij één van die groepen past.
+   Elke optie moet bij minstens 5 kandidaten passen; vraag niet naar iets waar geen kandidaat bij past. Hoe gelijker de twee groepen, hoe beter. Kies groepen waar nog niet naar gevraagd is.
+   Voorbeelden van goede vragen: "Hoe ontspant {name} het liefst na een drukke dag?" (iets maken / iets lezen), "Waar is {name} het liefst in het weekend?" (in de keuken / buiten).
+   Fout: een vage persoonlijkheidsvraag zonder duidelijke groep cadeaus, of een vraag over een productkenmerk.`;
+
+const narrowQuestion = (k: number) => `een vraag die het best onderscheid maakt tussen de KOPLOPERS: de top ${k} (zie KOPLOPERS in het bericht). Doel: bepalen welke van die ${k} cadeaus het best passen, zodat de beste bovenaan komen. Kijk dus naar alle ${k}, niet alleen naar de top 3. Past het antwoord ook bij cadeaus buiten de top ${k}, dan mag je die ook aanpassen.`;
+
+function questionTask(questionNumber: number): string {
+  const k = leadersFor(questionNumber);
+  return k ? narrowQuestion(k) : BROAD_QUESTION;
+}
 
 const EXPLANATION_RULES = `Regels voor een uitleg ("explanation"):
 - 1 à 2 zinnen voor de deelnemer, die uitleggen waarom het cadeau bij de ontvanger past.
@@ -46,7 +59,7 @@ Taken:
    Een cadeau dat meerdere hobby's tegelijk raakt (bv. een puzzel met dieren voor iemand die van dieren en puzzelen houdt) mag iets hoger scoren, maar alleen als het ook echt een goed cadeau is.
    Kies alleen cadeaus die passen bij de leeftijd van de ontvanger.
 3. "top_explanations": schrijf voor de 3 cadeaus met het hoogste gewicht een "explanation". Verwijs concreet naar de leeftijd, hobby's of het budget.
-4. "first_question": bedenk de eerste dit-of-dat-vraag: ${isBroadQuestion(1) ? BROAD_QUESTION : NARROW_QUESTION}
+4. "first_question": bedenk de eerste dit-of-dat-vraag: ${questionTask(1)}
 
 ${INTERESTS_RULE}
 
@@ -65,7 +78,7 @@ Taken:
 1. "gekozen_optie": schrijf eerst letterlijk over wat onder GEKOZEN staat.
 2. "weight_updates": pas gewichten aan op basis van alleen het laatste antwoord; de eerdere antwoorden zijn al verwerkt. Geef een positieve "delta" aan cadeaus die passen bij de GEKOZEN optie en een negatieve "delta" aan cadeaus die vooral passen bij de NIET GEKOZEN optie, telkens tussen -${MAX_DELTA} en +${MAX_DELTA}. Geef alleen aanpassingen voor cadeaus waarop het antwoord echt invloed heeft. De "reason" vertrekt van de GEKOZEN optie; je mag de niet-gekozen optie als contrast noemen (bv. "Koos liever samen spelen dan alleen trainen").
 3. "top_explanations": bepaal welke ${N_EXPLANATIONS} cadeaus na jouw aanpassingen het hoogste gewicht hebben en schrijf voor elk een "explanation" die verwijst naar de hobby's en de gegeven antwoorden.
-${isLast ? '' : `4. "next_question": bedenk vraag ${nextQuestion} van ${N_QUESTIONS}: ${isBroadQuestion(nextQuestion) ? BROAD_QUESTION : NARROW_QUESTION}
+${isLast ? '' : `4. "next_question": bedenk vraag ${nextQuestion} van ${N_QUESTIONS}: ${questionTask(nextQuestion)}
    Kies een onderwerp dat nog niet bij ONDERWERPEN AL GEVRAAGD staat, en stel niet opnieuw dezelfde tegenstelling in andere woorden.
 `}
 ${INTERESTS_RULE}

@@ -1,6 +1,6 @@
 import { ageGroupById, budgetSlider, hobbyById } from '../src/data/about.js';
 import type { AboutRecipient, Gift, ProductLabelWeights } from '../src/types';
-import { COMBO_BONUS, PREFILTER_LIMIT } from './config.js';
+import { COMBO_BONUS, N_CANDIDATES, PREFILTER_LIMIT } from './config.js';
 
 /** Labels we never offer to minors, whatever the model says. */
 const ADULT_ONLY_LABELS = new Set(['Bar & cocktails']);
@@ -65,7 +65,7 @@ const categoryOf = (g: Gift) => g.primaryGiftCategory ?? Object.keys(g.productLa
 export function prefilter(catalog: Gift[], about: AboutRecipient, limit = PREFILTER_LIMIT): { gift: Gift; score: number }[] {
   let eligible = catalog.filter((g) => fitsAgeAndBudget(g, about));
   // Very small pool (e.g. low budget + young age): drop the lower price bound only.
-  if (eligible.length < 25 && about.budgetMax !== null) {
+  if (eligible.length < N_CANDIDATES && about.budgetMax !== null) {
     const max = priceWindow(about.budgetMax)!.max;
     eligible = catalog.filter((g) => fitsAgeAndBudget(g, { ...about, budgetMax: null }) && g.price <= max);
   }

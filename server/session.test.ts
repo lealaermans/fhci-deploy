@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readSettings } from './config';
+import { N_CANDIDATES, readSettings } from './config';
 import { handleApi } from './http';
 import { applyStart, applyStep, echoMatches, parseStartRequest, validateQuestion, withNamePlaceholder } from './session';
 import type { SessionState } from './state';
@@ -68,7 +68,7 @@ describe('full session in mock mode (no API calls)', () => {
     const start = await handleApi('session/start', 'POST', { about, mode: 'static' }, mockEnv);
     expect(start.status).toBe(200);
     let res = start.body as SessionResponse;
-    expect(res.gifts!.length).toBe(25);
+    expect(res.gifts!.length).toBe(N_CANDIDATES);
     expect(res.log.fallback).toBe(true);
     expect(res.question?.prompt).toContain('{name}');
 

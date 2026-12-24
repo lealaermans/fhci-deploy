@@ -12,7 +12,7 @@ import {
 } from './config.js';
 import { asLine, labelOverlap, LINE_FORMAT, prefilter } from './prefilter.js';
 import {
-  LastStepSchema, StartSchema, StepSchema, SYSTEM_START, stepLabel, systemStep,
+  LastStepSchema, leadersFor, StartSchema, StepSchema, SYSTEM_START, stepLabel, systemStep,
   type ModelQuestion, type StartOutput, type StepOutput,
 } from './prompts.js';
 import type { HistoryItem, SessionState, StoredQuestion } from './state.js';
@@ -20,6 +20,11 @@ import type { HistoryItem, SessionState, StoredQuestion } from './state.js';
 export class BadRequest extends Error {}
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+/** The k gifts with the highest weight (ties: by id), computed in code so the model does not have to sort 40 numbers. */
+export function leaders(weights: Record<string, number>, k: number): string[] {
+  return Object.entries(weights).sort(([a, wa], [b, wb]) => wb - wa || a.localeCompare(b)).slice(0, k).map(([id]) => id);
+}
 const clip = (s: string, n: number) => s.replace(/\s+/g, ' ').trim().slice(0, n);
 
 /* ---------- input validation ---------- */
@@ -265,6 +270,9 @@ export async function stepSession(prev: SessionState, choice: 0 | 1, settings: S
     `EERDERE ANTWOORDEN (al verwerkt in de gewichten):\n${earlier.length
       ? earlier.map((h, i) => `${i + 1}. ${asked(h)} — "${h.a}" of "${h.b}" → gekozen: "${h.chosen === 0 ? h.a : h.b}"`).join('\n')
       : 'geen'}`,
+    ...(leadersFor(answered + 1) && !isLast
+      ? [`KOPLOPERS (top ${leadersFor(answered + 1)} vóór dit antwoord, hoogste gewicht eerst; jouw aanpassingen kunnen dit nog licht verschuiven):\n${leaders(state.weights, leadersFor(answered + 1)).map((id, i) => `${i + 1}. ${id} | ${byId.get(id)?.name ?? ''}`).join('\n')}`]
+      : []),
     ...(isLast ? [] : [`ONDERWERPEN AL GEVRAAGD: ${state.history.map((h) => h.topic || asked(h)).join('; ')}`]),
     `LAATSTE ANTWOORD (${stepLabel(answered)}):\nVraag: ${asked(item)}\nGEKOZEN: "${chosenLabel}"\nNIET GEKOZEN: "${otherLabel}"${isLast ? '\n\nDit was de laatste vraag: bedenk geen nieuwe vraag.' : ''}`,
   ].join('\n\n');

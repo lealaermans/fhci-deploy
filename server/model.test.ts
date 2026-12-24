@@ -1,5 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { afterEach, describe, expect, it } from 'vitest';
+import { N_CANDIDATES } from './config';
 import { handleApi } from './http';
 import { setClientForTests } from './session';
 import type { SessionResponse } from '../shared/apiTypes';
@@ -106,6 +107,6 @@ describe('model path (fake API)', () => {
     expect(res.log.fallback).toBe(true);
     expect(res.log.fallbackReason).toBeTruthy();
     expect(res.question?.id).toBe('q-free-time');
-    expect(res.ranking.length).toBe(25);
+    expect(res.ranking.length).toBe(N_CANDIDATES);
   });
 });
