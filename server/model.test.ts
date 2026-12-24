@@ -39,7 +39,7 @@ describe('model path (fake API)', () => {
         ids = [...msg.matchAll(/^(shopify_\d+) \|/gm)].map((m) => m[1]);
         return {
           profile_summary: 'Bakt graag.',
-          candidates: ids.slice(0, 25).map((id, k) => ({ gift_id: id, weight: 80 - k, reason: 'Past bij bakken' })),
+          candidates: ids.slice(0, 25).map((id, k) => ({ gift_id: id, weight: 60 - k, reason: 'Past bij bakken' })),
           top_explanations: [{ gift_id: ids[0], explanation: '{name} bakt graag.' }],
           first_question: question,
         };
@@ -61,7 +61,7 @@ describe('model path (fake API)', () => {
     const step = (await handleApi('session/step', 'POST', { token: s.token, choice: 0 }, env)).body as SessionResponse;
     expect(step.log.fallback).toBe(false);
     const moved = step.ranking.find((r) => r.giftId === ids[5])!;
-    expect(moved.weight).toBe(75 + 20); // 80-5 plus the clamped delta
+    expect(moved.weight).toBe(55 + 20); // 60-5 plus the clamped delta
     expect(moved.reasons[0]).toMatchObject({ optionLabel: 'Taart', contribution: 20 });
     const stepPrompt = (seen[1].messages as { content: string }[])[0].content;
     expect(stepPrompt).toContain('GEKOZEN: "Taart"');

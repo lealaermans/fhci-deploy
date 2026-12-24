@@ -11,6 +11,12 @@ export const PREFILTER_LIMIT = 250;
 export const MAX_DELTA = 20;
 export const MIN_WEIGHT = 0;
 export const MAX_WEIGHT = 100;
+/** Start weights stay close together, so the first answers can still reshape the top 3. */
+export const START_MAX_WEIGHT = 60;
+/** The first questions are broad (which kinds of gifts?); after that they sort the leaders. */
+export const N_BROAD_QUESTIONS = 4;
+/** Prefilter: extra score per additional chosen hobby a gift touches (0.25 = +25%). */
+export const COMBO_BONUS = 0.25;
 /** Number of gifts the model writes an explanation for after each answer (fewer = faster). */
 export const N_EXPLANATIONS = 3;
 
@@ -18,7 +24,7 @@ export const N_EXPLANATIONS = 3;
  * Bump this whenever a system prompt or a rule above changes, so every
  * logged call can be traced back to the exact prompt version (methodesectie).
  */
-export const PROMPT_VERSION = 'studie-v2-2026-12-20';
+export const PROMPT_VERSION = 'studie-v3-2026-12-24';
 
 export interface ServerSettings {
   apiKey: string | undefined;

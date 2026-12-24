@@ -1,6 +1,6 @@
 import { ageGroupById, budgetSlider, hobbyById } from '../src/data/about.js';
 import type { AboutRecipient, Gift, ProductLabelWeights } from '../src/types';
-import { PREFILTER_LIMIT } from './config.js';
+import { COMBO_BONUS, PREFILTER_LIMIT } from './config.js';
 
 /** Labels we never offer to minors, whatever the model says. */
 const ADULT_ONLY_LABELS = new Set(['Bar & cocktails']);
@@ -39,6 +39,21 @@ export function labelOverlap(gift: Gift, preferences: ProductLabelWeights): numb
   return Object.entries(gift.productLabelWeights ?? {}).reduce((t, [label, w]) => t + w * (preferences[label] ?? 0), 0);
 }
 
+/**
+ * Hobby match for the prefilter. A gift that touches several chosen hobbies through
+ * different interests (e.g. Puzzelen + Honden for puzzles and animals) gets a small bonus:
+ * extra points, not a guaranteed place.
+ */
+export function hobbyScore(gift: Gift, about: AboutRecipient): number {
+  const base = labelOverlap(gift, hobbyLabels(about));
+  if (base === 0) return 0;
+  const interests = Object.keys(gift.productLabelWeights ?? {});
+  const hobbiesTouched = about.hobbyIds.filter((id) => interests.some((l) => (hobbyById[id]?.productLabels ?? {})[l]));
+  const interestsMatched = interests.filter((l) => about.hobbyIds.some((id) => (hobbyById[id]?.productLabels ?? {})[l]));
+  const extra = interestsMatched.length >= 2 ? Math.min(hobbiesTouched.length, interestsMatched.length) - 1 : 0;
+  return base * (1 + COMBO_BONUS * extra);
+}
+
 const categoryOf = (g: Gift) => g.primaryGiftCategory ?? Object.keys(g.productLabelWeights ?? {})[0] ?? 'Overig';
 
 /**
@@ -55,8 +70,7 @@ export function prefilter(catalog: Gift[], about: AboutRecipient, limit = PREFIL
     eligible = catalog.filter((g) => fitsAgeAndBudget(g, { ...about, budgetMax: null }) && g.price <= max);
   }
 
-  const prefs = hobbyLabels(about);
-  const scored = eligible.map((gift) => ({ gift, score: labelOverlap(gift, prefs) }));
+  const scored = eligible.map((gift) => ({ gift, score: hobbyScore(gift, about) }));
   const byIdThenPrice = (a: { gift: Gift }, b: { gift: Gift }) => a.gift.price - b.gift.price || a.gift.id.localeCompare(b.gift.id);
 
   const matching = scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score || byIdThenPrice(a, b));
@@ -81,8 +95,18 @@ export function prefilter(catalog: Gift[], about: AboutRecipient, limit = PREFIL
   return picked;
 }
 
-/** One compact line per gift for the prompt (~30 tokens). */
+/** Our own estimate of what a gift is about, e.g. "Puzzelen 60%, Honden 40%". */
+export function interestsText(gift: Gift): string {
+  const entries = Object.entries(gift.productLabelWeights ?? {}).sort(([, a], [, b]) => b - a);
+  const total = entries.reduce((t, [, w]) => t + w, 0);
+  return total ? entries.map(([label, w]) => `${label} ${Math.round((100 * w) / total)}%`).join(', ') : 'onbekend';
+}
+
+/** Header that goes with asLine, used in every prompt. */
+export const LINE_FORMAT = 'id | titel | prijs | categorie | interesses | omschrijving';
+
+/** One compact line per gift for the prompt (~40 tokens). */
 export function asLine(gift: Gift): string {
   const desc = gift.description.replace(/\s+/g, ' ').slice(0, 160);
-  return `${gift.id} | ${gift.name} | €${Math.round(gift.price)} | ${categoryOf(gift)} | ${desc}`;
+  return `${gift.id} | ${gift.name} | €${Math.round(gift.price)} | ${categoryOf(gift)} | ${interestsText(gift)} | ${desc}`;
 }

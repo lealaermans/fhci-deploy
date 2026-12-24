@@ -26,7 +26,7 @@ describe('code-side rules', () => {
       candidates: [{ gift_id: 'a', weight: 140, reason: 'r' }, { gift_id: 'zzz', weight: 50, reason: '' }, { gift_id: 'a', weight: 10, reason: '' }],
       top_explanations: [{ gift_id: 'a', explanation: 'Voor {name}.' }],
     }, ['a', 'b', 'c']);
-    expect(out.weights).toEqual({ a: 100, b: 20, c: 20 });
+    expect(out.weights).toEqual({ a: 60, b: 20, c: 20 });
     expect(out.explanations.a).toBe('Voor {name}.');
   });
 

@@ -8,9 +8,9 @@ import type { AboutRecipient, Gift, Question, QuizMode } from '../src/types';
 import type { AiCallLog, RankedCandidate, SessionResponse, StartRequest } from '../shared/apiTypes';
 import { loadCatalog } from './catalog.js';
 import {
-  MAX_DELTA, MAX_WEIGHT, MIN_WEIGHT, N_CANDIDATES, N_EXPLANATIONS, N_QUESTIONS, PROMPT_VERSION, type ServerSettings,
+  MAX_DELTA, MAX_WEIGHT, MIN_WEIGHT, START_MAX_WEIGHT, N_CANDIDATES, N_EXPLANATIONS, N_QUESTIONS, PROMPT_VERSION, type ServerSettings,
 } from './config.js';
-import { asLine, labelOverlap, prefilter } from './prefilter.js';
+import { asLine, labelOverlap, LINE_FORMAT, prefilter } from './prefilter.js';
 import {
   LastStepSchema, StartSchema, StepSchema, SYSTEM_START, stepLabel, systemStep,
   type ModelQuestion, type StartOutput, type StepOutput,
@@ -179,7 +179,7 @@ export async function startSession(req: StartRequest, settings: ServerSettings):
   if (pool.length === 0) throw new BadRequest('geen cadeaus binnen deze leeftijd en dit budget');
 
   const sessionId = randomUUID();
-  const prompt = `ONTVANGER:\n${aboutText(req.about)}\n\nCADEAUS (id | titel | prijs | categorie | omschrijving):\n${pool.map((p) => asLine(p.gift)).join('\n')}`;
+  const prompt = `ONTVANGER:\n${aboutText(req.about)}\n\nCADEAUS (${LINE_FORMAT}):\n${pool.map((p) => asLine(p.gift)).join('\n')}`;
   const base = { sessionId, mode: req.mode, step: 'start', model: settings.model, promptVersion: PROMPT_VERSION };
   const t0 = Date.now();
 
@@ -202,14 +202,14 @@ export async function startSession(req: StartRequest, settings: ServerSettings):
   return { state, log, gifts };
 }
 
-/** Code rules on the first answer: known ids only, no duplicates, weights within 0..100. */
+/** Code rules on the first answer: known ids only, no duplicates, weights within 0..START_MAX_WEIGHT. */
 export function applyStart(out: StartOutput, poolIds: string[]) {
   const allowed = new Set(poolIds);
   const weights: Record<string, number> = {};
   const explanations: Record<string, string> = {};
   for (const c of out.candidates) {
     if (!allowed.has(c.gift_id) || c.gift_id in weights || Object.keys(weights).length >= N_CANDIDATES) continue;
-    weights[c.gift_id] = clamp(Math.round(c.weight), MIN_WEIGHT, MAX_WEIGHT);
+    weights[c.gift_id] = clamp(Math.round(c.weight), MIN_WEIGHT, START_MAX_WEIGHT);
     if (c.reason) explanations[c.gift_id] = withNamePlaceholder(clip(c.reason, 300));
   }
   // Model chose too few valid ids: top up from the prefilter order (marked by a low weight).
@@ -228,7 +228,7 @@ function fallbackStart(sessionId: string, req: StartRequest, pool: { gift: Gift;
   const weights: Record<string, number> = {};
   const explanations: Record<string, string> = {};
   for (const c of chosen) {
-    weights[c.gift.id] = top > 0 ? Math.round(30 + 50 * (c.score / top)) : 50;
+    weights[c.gift.id] = top > 0 ? Math.round(30 + (START_MAX_WEIGHT - 30) * (c.score / top)) : 45;
     explanations[c.gift.id] = c.score > 0
       ? 'Past bij de hobby’s die je voor {name} koos.'
       : 'Past bij de leeftijd van {name} en binnen je budget.';
@@ -257,7 +257,7 @@ export async function stepSession(prev: SessionState, choice: 0 | 1, settings: S
   const asked = (h: HistoryItem) => h.prompt.split('{name}').join('de ontvanger');
 
   const candidateLines = Object.keys(state.weights).map((id) => byId.get(id)).filter((g): g is Gift => !!g).map(asLine).join('\n');
-  const system = systemStep(candidateLines, isLast);
+  const system = systemStep(candidateLines, isLast, answered + 1);
   const earlier = state.history.slice(0, -1);
   const prompt = [
     `PROFIEL: ${state.profile}`,
